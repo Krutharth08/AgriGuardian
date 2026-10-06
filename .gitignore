@@ -1,0 +1,57 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Datasets
+datasets/raw/*
+datasets/processed/*
+datasets/annotations/*
+
+# Model weights
+models/pretrained/*
+models/fine_tuned/*
+models/experiments/*
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# Logs
+*.log
+# Python tooling / caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local databases / runtime data
+*.sqlite
+*.sqlite3
+
+# Node / frontend dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Secrets / credentials
+*.pem
+*.key
+credentials.json
+service-account*.json
+
+# Temporary files
+*.tmp
+*.temp
+*.bak

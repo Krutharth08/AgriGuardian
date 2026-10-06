@@ -1,0 +1,17 @@
+original_label,normalized_label,category,crop
+01_maydis_leaf_blight,Maydis Leaf Blight,Disease,Maize
+02_turcicum_leaf_blight,Turcicum Leaf Blight,Disease,Maize
+03_curvularia_leaf_spot,Curvularia Leaf Spot,Disease,Maize
+04_sorghum_downy_mildew,Sorghum Downy Mildew,Disease,Maize
+01_aphid,Aphid,Pest,Maize
+02_fall_armyworm,Fall Armyworm,Pest,Maize
+03_FAW_symptoms,Fall Armyworm Symptoms,Pest,Maize
+01_Bacterial_leaf_blight,Bacterial Leaf Blight,Disease,Rice
+02_Brown_spot,Brown Spot,Disease,Rice
+03_False_smut,False Smut,Disease,Rice
+04_leaf_sheath_blight,Leaf Sheath Blight,Disease,Rice
+05_Leaf_folder,Leaf Folder,Pest,Rice
+06_Rice_skipper,Rice Skipper,Pest,Rice
+07_White_stem_borer,White Stem Borer,Pest,Rice
+08_Yellow_stem_borer,Yellow Stem Borer,Pest,Rice
+Healthy,Healthy,Healthy,Maize|Rice

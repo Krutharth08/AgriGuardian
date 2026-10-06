@@ -1,0 +1,32 @@
+
+AGRIGUARDIAN V2 HEALTH GATE
+============================
+
+Model:
+EfficientNet-B0
+
+Dataset:
+Train       : 1284
+Validation  : 276
+Test        : 275
+
+Best epoch:
+17
+
+Best validation Macro F1:
+0.7236
+
+Test Accuracy:
+0.8400
+
+Test Macro Precision:
+0.7630
+
+Test Macro Recall:
+0.7565
+
+Test Macro F1:
+0.7597
+
+STATUS:
+TRAINING COMPLETE

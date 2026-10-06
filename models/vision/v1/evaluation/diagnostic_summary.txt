@@ -1,0 +1,178 @@
+======================================================================
+AGRIGUARDIAN V1 PREDICTION DIAGNOSTIC
+======================================================================
+
+MODEL
+----------------------------------------------------------------------
+Architecture: EfficientNet-B0
+Checkpoint: C:\Users\Krutharth's PC\AgriGuardian\models\vision\v1\checkpoints\agriguardian_v1_best.pth
+Device: cuda
+Classes: 26
+
+DATASET
+----------------------------------------------------------------------
+Test images: 228
+
+ACCURACY
+----------------------------------------------------------------------
+Top-1 Accuracy: 0.5526 (55.26%)
+Top-2 Accuracy: 0.7061 (70.61%)
+Top-3 Accuracy: 0.7456 (74.56%)
+
+CONFIDENCE
+----------------------------------------------------------------------
+Mean: 0.5670
+Median: 0.5293
+Minimum: 0.1339
+Maximum: 0.9956
+
+CONFIDENCE DISTRIBUTION
+----------------------------------------------------------------------
+0.00-0.09: 0 images (0.00%)
+0.10-0.19: 13 images (5.70%)
+0.20-0.29: 28 images (12.28%)
+0.30-0.39: 38 images (16.67%)
+0.40-0.49: 25 images (10.96%)
+0.50-0.59: 24 images (10.53%)
+0.60-0.69: 15 images (6.58%)
+0.70-0.79: 24 images (10.53%)
+0.80-0.89: 32 images (14.04%)
+0.90-1.00: 29 images (12.72%)
+
+CLASS PERFORMANCE
+----------------------------------------------------------------------
+Mosaic Virus: N=2, Correct=0, Accuracy=0.0000, AvgConfidence=0.3700
+Thrips: N=6, Correct=1, Accuracy=0.1667, AvgConfidence=0.3092
+Mites: N=5, Correct=1, Accuracy=0.2000, AvgConfidence=0.3374
+Anthracnose: N=4, Correct=1, Accuracy=0.2500, AvgConfidence=0.3904
+Aphids: N=7, Correct=2, Accuracy=0.2857, AvgConfidence=0.4868
+Powdery Mildew: N=7, Correct=2, Accuracy=0.2857, AvgConfidence=0.4894
+Leaf Miner: N=3, Correct=1, Accuracy=0.3333, AvgConfidence=0.5326
+Leaf Curl Virus: N=8, Correct=3, Accuracy=0.3750, AvgConfidence=0.4734
+Healthy: N=60, Correct=24, Accuracy=0.4000, AvgConfidence=0.4582
+Turcicum Leaf Blight: N=8, Correct=4, Accuracy=0.5000, AvgConfidence=0.5394
+Bacterial Leaf Blight: N=8, Correct=4, Accuracy=0.5000, AvgConfidence=0.5557
+Sorghum Downy Mildew: N=7, Correct=4, Accuracy=0.5714, AvgConfidence=0.6299
+Leaf Sheath Blight: N=7, Correct=4, Accuracy=0.5714, AvgConfidence=0.4965
+Curvularia Leaf Spot: N=7, Correct=4, Accuracy=0.5714, AvgConfidence=0.6305
+Brown Spot: N=7, Correct=4, Accuracy=0.5714, AvgConfidence=0.5473
+Fall Armyworm: N=15, Correct=10, Accuracy=0.6667, AvgConfidence=0.6512
+Shoot and Fruit Borer: N=3, Correct=2, Accuracy=0.6667, AvgConfidence=0.4707
+Papaya Ring Spot Virus: N=3, Correct=2, Accuracy=0.6667, AvgConfidence=0.7888
+False Smut: N=7, Correct=5, Accuracy=0.7143, AvgConfidence=0.6191
+Maydis Leaf Blight: N=7, Correct=5, Accuracy=0.7143, AvgConfidence=0.6212
+Leaf Folder: N=8, Correct=6, Accuracy=0.7500, AvgConfidence=0.6347
+Yellow Stem Borer: N=8, Correct=7, Accuracy=0.8750, AvgConfidence=0.8254
+Rice Skipper: N=9, Correct=8, Accuracy=0.8889, AvgConfidence=0.7064
+Fall Armyworm Symptoms: N=7, Correct=7, Accuracy=1.0000, AvgConfidence=0.8637
+Aphid: N=8, Correct=8, Accuracy=1.0000, AvgConfidence=0.8641
+White Stem Borer: N=7, Correct=7, Accuracy=1.0000, AvgConfidence=0.8012
+
+SOURCE PERFORMANCE
+----------------------------------------------------------------------
+DigitalGreen: N=104, Correct=36, Accuracy=0.3462, AvgConfidence=0.4763
+ICAR: N=124, Correct=90, Accuracy=0.7258, AvgConfidence=0.6431
+
+TOP CONFUSION PAIRS
+----------------------------------------------------------------------
+Healthy -> Fall Armyworm: 4
+Healthy -> Aphids: 4
+Healthy -> Anthracnose: 4
+Healthy -> Mosaic Virus: 4
+Healthy -> Yellow Stem Borer: 4
+Healthy -> Mites: 3
+Healthy -> Leaf Folder: 3
+Powdery Mildew -> Anthracnose: 3
+Bacterial Leaf Blight -> Leaf Folder: 2
+Fall Armyworm -> Fall Armyworm Symptoms: 2
+Healthy -> Leaf Miner: 2
+Healthy -> Thrips: 2
+Healthy -> Powdery Mildew: 2
+Healthy -> Shoot and Fruit Borer: 2
+Leaf Curl Virus -> Thrips: 2
+Mites -> Shoot and Fruit Borer: 2
+Sorghum Downy Mildew -> Fall Armyworm Symptoms: 2
+Thrips -> Healthy: 2
+Turcicum Leaf Blight -> Curvularia Leaf Spot: 2
+Anthracnose -> Thrips: 1
+Anthracnose -> Mosaic Virus: 1
+Anthracnose -> Powdery Mildew: 1
+Aphids -> Shoot and Fruit Borer: 1
+Aphids -> Rice Skipper: 1
+Aphids -> Leaf Miner: 1
+Aphids -> Mosaic Virus: 1
+Aphids -> Powdery Mildew: 1
+Bacterial Leaf Blight -> False Smut: 1
+Bacterial Leaf Blight -> Brown Spot: 1
+Brown Spot -> False Smut: 1
+
+LOW-CONFIDENCE WRONG PREDICTIONS
+----------------------------------------------------------------------
+Actual=Fall Armyworm | Predicted=Turcicum Leaf Blight | Confidence=0.1339 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Maize\Insect-pests\02_fall_armyworm\Fall_Army_Worm148.jpg
+Actual=Anthracnose | Predicted=Thrips | Confidence=0.1470 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00455.jpg
+Actual=Maydis Leaf Blight | Predicted=Leaf Miner | Confidence=0.1475 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Maize\Disease\01_maydis_leaf_blight\0f7affcb-3e0a-4397-9904-311b212f8367.Jpg
+Actual=Leaf Miner | Predicted=Healthy | Confidence=0.1626 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00921.jpg
+Actual=Leaf Folder | Predicted=White Stem Borer | Confidence=0.1653 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Rice\Insect-pests\05_Leaf_folder\4aa60676-b273-41b6-8f1a-a27edd9a4961.Jpg
+Actual=Brown Spot | Predicted=False Smut | Confidence=0.1661 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Rice\Disease\02_Brown_spot\3ce70592-b99a-4288-82df-2dc1864f9814.Jpg
+Actual=Powdery Mildew | Predicted=Anthracnose | Confidence=0.1785 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00118.jpg
+Actual=Mites | Predicted=Thrips | Confidence=0.1808 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00259.jpg
+Actual=Healthy | Predicted=Powdery Mildew | Confidence=0.1892 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00914.jpg
+Actual=False Smut | Predicted=Bacterial Leaf Blight | Confidence=0.1900 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Rice\Disease\03_False_smut\3cb4b860-d98b-442d-9cde-91923378de23.Jpg
+Actual=Sorghum Downy Mildew | Predicted=Fall Armyworm | Confidence=0.1964 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Maize\Disease\04_sorghum_downy_mildew\35d86c3e-26e3-405d-bf23-16c87e4f2726.Jpg
+Actual=Rice Skipper | Predicted=Yellow Stem Borer | Confidence=0.2065 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Rice\Insect-pests\06_Rice_skipper\08d3c364-438c-49a6-96d2-281f4c02bbcd.Jpg
+Actual=Leaf Folder | Predicted=Bacterial Leaf Blight | Confidence=0.2076 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Rice\Insect-pests\05_Leaf_folder\3fc63e5f-1fe4-44f3-adcf-28f08ce608da.Jpg
+Actual=Aphids | Predicted=Rice Skipper | Confidence=0.2131 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00127.jpg
+Actual=Healthy | Predicted=Leaf Folder | Confidence=0.2216 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Rice\Healthy\0f375562-1dfc-47f3-9477-3f24a2130d49.Jpg
+Actual=Thrips | Predicted=Healthy | Confidence=0.2218 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00098.jpg
+Actual=Maydis Leaf Blight | Predicted=Fall Armyworm | Confidence=0.2422 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Maize\Disease\01_maydis_leaf_blight\0fada18d-caa1-4510-a398-127bc01b75ea.Jpg
+Actual=Healthy | Predicted=Fall Armyworm | Confidence=0.2461 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Maize\Healthy\5dd6cc01-c39a-4462-879b-d8e0dc319b8c.Jpg
+Actual=Thrips | Predicted=Mosaic Virus | Confidence=0.2504 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00592.jpg
+Actual=Aphids | Predicted=Leaf Miner | Confidence=0.2590 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00096.jpg
+Actual=Bacterial Leaf Blight | Predicted=Leaf Folder | Confidence=0.2656 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Rice\Disease\01_Bacterial_leaf_blight\8e75f880-60e6-40aa-a51e-8888806cb757.Jpg
+Actual=Healthy | Predicted=Aphids | Confidence=0.2666 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00793.jpg
+Actual=Leaf Curl Virus | Predicted=Aphids | Confidence=0.2672 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00573.jpg
+Actual=Thrips | Predicted=Leaf Curl Virus | Confidence=0.2715 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00864.jpg
+Actual=Healthy | Predicted=Anthracnose | Confidence=0.2765 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00666.jpg
+Actual=Fall Armyworm | Predicted=Healthy | Confidence=0.2804 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00263.jpg
+Actual=Healthy | Predicted=Leaf Miner | Confidence=0.2850 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00021.jpg
+Actual=Healthy | Predicted=Yellow Stem Borer | Confidence=0.2859 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00817.jpg
+Actual=Mites | Predicted=Shoot and Fruit Borer | Confidence=0.3036 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00830.jpg
+Actual=Aphids | Predicted=Powdery Mildew | Confidence=0.3080 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00059.jpg
+
+HIGH-CONFIDENCE WRONG PREDICTIONS
+----------------------------------------------------------------------
+Actual=Powdery Mildew | Predicted=Anthracnose | Confidence=0.9720 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00279.jpg
+Actual=Healthy | Predicted=Anthracnose | Confidence=0.9679 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00547.jpg
+Actual=Leaf Curl Virus | Predicted=Mosaic Virus | Confidence=0.9439 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00033.jpg
+Actual=Leaf Miner | Predicted=Mites | Confidence=0.9395 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00533.jpg
+Actual=Anthracnose | Predicted=Powdery Mildew | Confidence=0.9139 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00449.jpg
+Actual=Healthy | Predicted=Thrips | Confidence=0.8529 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00487.jpg
+Actual=Healthy | Predicted=Yellow Stem Borer | Confidence=0.8524 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00703.jpg
+Actual=Aphids | Predicted=Mosaic Virus | Confidence=0.8434 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00626.jpg
+Actual=Healthy | Predicted=Mosaic Virus | Confidence=0.8160 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00884.jpg
+Actual=Turcicum Leaf Blight | Predicted=Fall Armyworm | Confidence=0.8155 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00389.jpg
+Actual=Healthy | Predicted=Fall Armyworm | Confidence=0.7986 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00321.jpg
+Actual=Papaya Ring Spot Virus | Predicted=Powdery Mildew | Confidence=0.7847 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00109.jpg
+Actual=Healthy | Predicted=Mosaic Virus | Confidence=0.7631 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00281.jpg
+Actual=Aphids | Predicted=Shoot and Fruit Borer | Confidence=0.7384 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00352.jpg
+Actual=Healthy | Predicted=Fall Armyworm | Confidence=0.7080 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00231.jpg
+Actual=Bacterial Leaf Blight | Predicted=Leaf Folder | Confidence=0.6892 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Rice\Disease\01_Bacterial_leaf_blight\01_Bacterial_leaf_blight_115.jpg
+Actual=Yellow Stem Borer | Predicted=Rice Skipper | Confidence=0.6874 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Rice\Insect-pests\08_Yellow_stem_borer\8bffed73-c517-4fe0-9d80-51f156493860.Jpg
+Actual=Healthy | Predicted=Mites | Confidence=0.6658 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00088.jpg
+Actual=Healthy | Predicted=Leaf Folder | Confidence=0.6581 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Rice\Healthy\2adc00ec-5c26-4166-b474-1ea847da9abd.Jpg
+Actual=Healthy | Predicted=Thrips | Confidence=0.6545 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00571.jpg
+Actual=Healthy | Predicted=Leaf Folder | Confidence=0.6420 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Rice\Healthy\0a9ff5a1-4fed-411a-8f35-6b6531417c4d.Jpg
+Actual=Healthy | Predicted=Fall Armyworm Symptoms | Confidence=0.6395 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Maize\Healthy\5c5db952-de56-4da9-9149-eb54830fa4d2.Jpg
+Actual=Fall Armyworm | Predicted=Fall Armyworm Symptoms | Confidence=0.6254 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00873.jpg
+Actual=Leaf Sheath Blight | Predicted=Bacterial Leaf Blight | Confidence=0.6070 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Rice\Disease\04_leaf_sheath_blight\9e449038-55ca-4396-b42b-05405ceaf2ab.Jpg
+Actual=Sorghum Downy Mildew | Predicted=Fall Armyworm Symptoms | Confidence=0.6029 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Maize\Disease\04_sorghum_downy_mildew\8e0646bd-b1e7-452f-b149-4aa93d150c0a.Jpg
+Actual=Healthy | Predicted=Yellow Stem Borer | Confidence=0.5976 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00160.jpg
+Actual=Sorghum Downy Mildew | Predicted=Fall Armyworm Symptoms | Confidence=0.5953 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\icAR\Maize\Disease\04_sorghum_downy_mildew\036bb577-540c-4afb-a66b-84625e4086f8.Jpg
+Actual=Healthy | Predicted=Leaf Curl Virus | Confidence=0.5927 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00760.jpg
+Actual=Healthy | Predicted=Aphids | Confidence=0.5683 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00063.jpg
+Actual=Healthy | Predicted=Shoot and Fruit Borer | Confidence=0.5582 | Image=C:\Users\Krutharth's PC\AgriGuardian\datasets\raw\digital_green\images\00492.jpg
+
+INTERPRETATION FLAGS
+----------------------------------------------------------------------
+Wrong predictions >=80% confidence: 10
+Wrong predictions <50% confidence: 64

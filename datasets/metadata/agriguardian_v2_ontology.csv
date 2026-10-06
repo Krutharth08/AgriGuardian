@@ -1,0 +1,99 @@
+canonical_condition,canonical_category,original_labels,single_condition_images,multi_condition_occurrences,total_occurrences,crop_count,source_count,sources,training_role,multilabel_role,eligibility,reason
+Healthy,Healthy,Healthy,394,5,399,52,2,DigitalGreen; ICAR,health_gate,available_for_multilabel_model,production,Core Healthy/Unhealthy health-gate class.
+Fall Armyworm,Pest,Fall Armyworm,95,5,100,1,2,DigitalGreen; ICAR,condition_classifier,available_for_multilabel_model,production,95 clean single-condition images meet production threshold 15.
+Aphid,Pest,Aphid; Aphids,92,16,108,18,2,DigitalGreen; ICAR,condition_classifier,available_for_multilabel_model,production,92 clean single-condition images meet production threshold 15.
+Leaf Curl Virus,Disease,Leaf Curl Virus,55,27,82,2,1,DigitalGreen,condition_classifier,available_for_multilabel_model,production,55 clean single-condition images meet production threshold 15.
+Turcicum Leaf Blight,Disease,Turcicum Leaf Blight,54,1,55,1,2,DigitalGreen; ICAR,condition_classifier,available_for_multilabel_model,production,54 clean single-condition images meet production threshold 15.
+White Stem Borer,Pest,White Stem Borer,52,0,52,1,1,ICAR,condition_classifier,none,production,52 clean single-condition images meet production threshold 15.
+Brown Spot,Disease,Brown Spot,51,0,51,1,2,DigitalGreen; ICAR,condition_classifier,none,production,51 clean single-condition images meet production threshold 15.
+Bacterial Leaf Blight,Disease,Bacterial Leaf Blight,50,0,50,1,1,ICAR,condition_classifier,none,production,50 clean single-condition images meet production threshold 15.
+Curvularia Leaf Spot,Disease,Curvularia Leaf Spot,50,0,50,1,1,ICAR,condition_classifier,none,production,50 clean single-condition images meet production threshold 15.
+Fall Armyworm Symptoms,Pest,Fall Armyworm Symptoms,50,0,50,1,1,ICAR,condition_classifier,none,production,50 clean single-condition images meet production threshold 15.
+False Smut,Disease,False Smut,50,0,50,1,1,ICAR,condition_classifier,none,production,50 clean single-condition images meet production threshold 15.
+Leaf Folder,Pest,Leaf Folder,50,0,50,1,1,ICAR,condition_classifier,none,production,50 clean single-condition images meet production threshold 15.
+Leaf Sheath Blight,Disease,Leaf Sheath Blight,50,0,50,1,1,ICAR,condition_classifier,none,production,50 clean single-condition images meet production threshold 15.
+Maydis Leaf Blight,Disease,Maydis Leaf Blight,50,0,50,1,1,ICAR,condition_classifier,none,production,50 clean single-condition images meet production threshold 15.
+Rice Skipper,Pest,Rice Skipper,50,0,50,1,1,ICAR,condition_classifier,none,production,50 clean single-condition images meet production threshold 15.
+Sorghum Downy Mildew,Disease,Sorghum Downy Mildew,50,0,50,1,1,ICAR,condition_classifier,none,production,50 clean single-condition images meet production threshold 15.
+Yellow Stem Borer,Pest,Yellow Stem Borer,50,0,50,1,1,ICAR,condition_classifier,none,production,50 clean single-condition images meet production threshold 15.
+Powdery Mildew,Disease,Powdery Mildew,42,6,48,17,1,DigitalGreen,condition_classifier,available_for_multilabel_model,production,42 clean single-condition images meet production threshold 15.
+Thrips,Pest,Thrips,41,24,65,8,1,DigitalGreen,condition_classifier,available_for_multilabel_model,production,41 clean single-condition images meet production threshold 15.
+Mites,Pest,Mites; Spider Mites,30,18,48,4,1,DigitalGreen,condition_classifier,available_for_multilabel_model,production,30 clean single-condition images meet production threshold 15.
+Anthracnose,Disease,Anthracnose,26,6,32,4,1,DigitalGreen,condition_classifier,available_for_multilabel_model,production,26 clean single-condition images meet production threshold 15.
+Shoot and Fruit Borer,Pest,Shoot and Fruit Borer,25,5,30,3,1,DigitalGreen,condition_classifier,available_for_multilabel_model,production,25 clean single-condition images meet production threshold 15.
+Mosaic Virus,Disease,Mosaic Virus,17,7,24,9,1,DigitalGreen,condition_classifier,available_for_multilabel_model,production,17 clean single-condition images meet production threshold 15.
+Leaf Miner,Pest,Leaf Miner,15,4,19,5,1,DigitalGreen,condition_classifier,available_for_multilabel_model,production,15 clean single-condition images meet production threshold 15.
+Papaya Ring Spot Virus,Disease,Papaya Ring Spot Virus,15,2,17,1,1,DigitalGreen,condition_classifier,available_for_multilabel_model,production,15 clean single-condition images meet production threshold 15.
+Early Blight,Disease,Early Blight,13,2,15,2,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,13 clean single-condition images are below production threshold.
+Nitrogen Deficiency,Nutrient Deficiency,Nitrogen Deficiency,13,7,20,13,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,13 clean single-condition images are below production threshold.
+Wilt,Disease,Wilt,11,5,16,1,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,11 clean single-condition images are below production threshold.
+Late Blight,Disease,Late Blight,10,2,12,3,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,10 clean single-condition images are below production threshold.
+Downy Mildew,Disease,Downy Mildew,9,2,11,8,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,9 clean single-condition images are below production threshold.
+Tobacco Mosaic Virus,Disease,Tobacco Mosaic Virus,9,3,12,1,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,9 clean single-condition images are below production threshold.
+Bacterial Wilt,Disease,Bacterial Wilt,8,3,11,2,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,8 clean single-condition images are below production threshold.
+Leaf Spot,Disease,Leaf Spot,8,6,14,2,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,8 clean single-condition images are below production threshold.
+Mango Hopper,Pest,Mango Hopper,7,3,10,1,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,7 clean single-condition images are below production threshold.
+Potassium Deficiency,Nutrient Deficiency,Potassium Deficiency,7,3,10,8,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,7 clean single-condition images are below production threshold.
+Blast,Disease,Blast,6,1,7,1,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,6 clean single-condition images are below production threshold.
+Common Scab,Disease,Common Scab,6,2,8,1,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,6 clean single-condition images are below production threshold.
+Mealybugs,Pest,Mealybugs,6,2,8,2,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,6 clean single-condition images are below production threshold.
+Stem Borer,Pest,Stem Borer,6,5,11,3,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,6 clean single-condition images are below production threshold.
+Papaya Mealybug,Pest,Papaya Mealybug,5,2,7,1,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,5 clean single-condition images are below production threshold.
+Phomopsis Blight,Disease,Phomopsis Blight,5,8,13,1,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,5 clean single-condition images are below production threshold.
+Rust,Disease,Rust,5,0,5,2,1,DigitalGreen,auxiliary,none,research,5 clean single-condition images are below production threshold.
+Sigatoka Leaf Spot,Disease,Sigatoka Leaf Spot,5,4,9,1,1,DigitalGreen,auxiliary,available_for_multilabel_model,research,5 clean single-condition images are below production threshold.
+Boron Deficiency,Nutrient Deficiency,Boron Deficiency,4,2,6,3,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 4 clean single-condition images.
+Citrus Psyllid,Pest,Citrus Psyllid,4,2,6,2,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 4 clean single-condition images.
+Phosphorus Deficiency,Nutrient Deficiency,Phosphorus Deficiency,4,2,6,4,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 4 clean single-condition images.
+Scale Insects,Pest,Scale Insects,4,1,5,5,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 4 clean single-condition images.
+Whiteflies,Pest,Whiteflies,4,9,13,5,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 4 clean single-condition images.
+Black Rot,Disease,Black Rot,3,0,3,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 3 clean single-condition images.
+Calcium Deficiency,Nutrient Deficiency,Calcium Deficiency,3,0,3,2,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 3 clean single-condition images.
+Collar Rot,Disease,Collar Rot,3,1,4,1,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 3 clean single-condition images.
+Cutworms,Pest,Cutworms,3,3,6,4,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 3 clean single-condition images.
+Jassids,Pest,Jassids,3,1,4,2,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 3 clean single-condition images.
+Panama Wilt,Disease,Panama Wilt,3,1,4,1,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 3 clean single-condition images.
+Alternaria Blight,Disease,Alternaria Blight,2,0,2,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 2 clean single-condition images.
+Banded Leaf and Sheath Blight,Disease,Banded Leaf and Sheath Blight,2,0,2,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 2 clean single-condition images.
+Botrytis Gray Mold,Disease,Botrytis Gray Mold,2,2,4,1,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 2 clean single-condition images.
+Cucumber Beetle,Pest,Cucumber Beetle,2,0,2,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 2 clean single-condition images.
+Diamondback Moth,Pest,Diamondback Moth,2,2,4,1,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 2 clean single-condition images.
+Fruit Borer,Pest,Fruit Borer,2,3,5,1,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 2 clean single-condition images.
+Fruit Fly,Pest,Fruit Fly,2,3,5,3,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 2 clean single-condition images.
+Fusarium Wilt,Disease,Fusarium Wilt,2,0,2,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 2 clean single-condition images.
+Pod Borer,Pest,Pod Borer,2,2,4,2,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 2 clean single-condition images.
+Rice Bug,Pest,Rice Bug,2,1,3,1,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 2 clean single-condition images.
+Armyworm,Pest,Armyworm,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+Ascochyta Blight,Disease,Ascochyta Blight,1,1,2,1,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 1 clean single-condition images.
+Bacterial Blight,Disease,Bacterial Blight,1,1,2,2,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 1 clean single-condition images.
+Bacterial Canker,Disease,Bacterial Canker,1,3,4,1,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 1 clean single-condition images.
+Banana Aphid,Pest,Banana Aphid,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+Banana Weevil,Pest,Banana Weevil,1,4,5,1,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 1 clean single-condition images.
+Bark Eating Caterpillar,Pest,Bark Eating Caterpillar,1,1,2,1,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 1 clean single-condition images.
+Bollworm,Pest,Bollworm,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+Cabbage Looper,Pest,Cabbage Looper,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+Cercospora Leaf Spot,Disease,Cercospora Leaf Spot,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+Citrus Canker,Disease,Citrus Canker,1,1,2,1,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 1 clean single-condition images.
+Dry Root Rot,Disease,Dry Root Rot,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+Loose Smut,Disease,Loose Smut,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+Magnesium Deficiency,Nutrient Deficiency,Magnesium Deficiency,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+Phytophthora Blight,Disease,Phytophthora Blight,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+Purple Blotch,Disease,Purple Blotch,1,2,3,1,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 1 clean single-condition images.
+Red Pumpkin Beetle,Pest,Red Pumpkin Beetle,1,1,2,2,1,DigitalGreen,future_data_collection,available_for_multilabel_model,insufficient_data,Only 1 clean single-condition images.
+Root Rot,Disease,Root Rot,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+Smut,Disease,Smut,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+Squash Bug,Pest,Squash Bug,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+Sterility Mosaic,Disease,Sterility Mosaic,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+Stripe Rust,Disease,Stripe Rust,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+Tobacco Caterpillar,Pest,Tobacco Caterpillar,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+White Rust,Disease,White Rust,1,0,1,1,1,DigitalGreen,future_data_collection,none,insufficient_data,Only 1 clean single-condition images.
+Bean Beetle,Unresolved,Bean Beetle,0,1,1,1,1,DigitalGreen,manual_review,available_for_multilabel_model,review_required,Single-condition records contain conflicting categories.
+Grain Mold,Unresolved,Grain Mold,0,1,1,1,1,DigitalGreen,manual_review,available_for_multilabel_model,review_required,Single-condition records contain conflicting categories.
+Leaf Hopper,Unresolved,Leaf Hopper,0,1,1,1,1,DigitalGreen,manual_review,available_for_multilabel_model,review_required,Single-condition records contain conflicting categories.
+Melanose,Unresolved,Melanose,0,1,1,1,1,DigitalGreen,manual_review,available_for_multilabel_model,review_required,Single-condition records contain conflicting categories.
+Onion Maggot,Unresolved,Onion Maggot,0,1,1,1,1,DigitalGreen,manual_review,available_for_multilabel_model,review_required,Single-condition records contain conflicting categories.
+Potato Tuber Moth,Unresolved,Potato Tuber Moth,0,1,1,1,1,DigitalGreen,manual_review,available_for_multilabel_model,review_required,Single-condition records contain conflicting categories.
+Scab,Unresolved,Scab,0,1,1,1,1,DigitalGreen,manual_review,available_for_multilabel_model,review_required,Single-condition records contain conflicting categories.
+Sheath Blight,Unresolved,Sheath Blight,0,2,2,1,1,DigitalGreen,manual_review,available_for_multilabel_model,review_required,Single-condition records contain conflicting categories.
+Sooty Mold,Unresolved,Sooty Mold,0,1,1,1,1,DigitalGreen,manual_review,available_for_multilabel_model,review_required,Single-condition records contain conflicting categories.
+Stemphylium Blight,Unresolved,Stemphylium Blight,0,1,1,1,1,DigitalGreen,manual_review,available_for_multilabel_model,review_required,Single-condition records contain conflicting categories.

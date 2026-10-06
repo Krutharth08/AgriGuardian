@@ -1,0 +1,93 @@
+AGRIGUARDIAN V2 ONTOLOGY AUDIT
+================================================================================
+
+Manifest records: 1840
+Single-condition records: 1725
+Multi-condition records: 115
+Canonical conditions: 98
+Production: 25
+Research: 18
+Insufficient: 45
+Review required: 10
+
+CROP NORMALIZATION
+--------------------------------------------------------------------------------
+Arhar -> Pigeon Pea
+Broad bean -> Bean
+Chili -> Chilli
+Gram -> Chickpea
+Green gram -> Moong
+Kidney bean -> Bean
+Okra -> Bhindi
+Paddy -> Rice
+Pea -> Peas
+Red gram -> Pigeon Pea
+
+CONDITION NORMALIZATION
+--------------------------------------------------------------------------------
+Aphids -> Aphid
+Spider Mites -> Mites
+
+PRODUCTION CONDITIONS
+--------------------------------------------------------------------------------
+Healthy | Healthy | single=394 | multi=5 | crops=52 | sources=DigitalGreen; ICAR
+Fall Armyworm | Pest | single=95 | multi=5 | crops=1 | sources=DigitalGreen; ICAR
+Aphid | Pest | single=92 | multi=16 | crops=18 | sources=DigitalGreen; ICAR
+Leaf Curl Virus | Disease | single=55 | multi=27 | crops=2 | sources=DigitalGreen
+Turcicum Leaf Blight | Disease | single=54 | multi=1 | crops=1 | sources=DigitalGreen; ICAR
+White Stem Borer | Pest | single=52 | multi=0 | crops=1 | sources=ICAR
+Brown Spot | Disease | single=51 | multi=0 | crops=1 | sources=DigitalGreen; ICAR
+Bacterial Leaf Blight | Disease | single=50 | multi=0 | crops=1 | sources=ICAR
+Curvularia Leaf Spot | Disease | single=50 | multi=0 | crops=1 | sources=ICAR
+Fall Armyworm Symptoms | Pest | single=50 | multi=0 | crops=1 | sources=ICAR
+False Smut | Disease | single=50 | multi=0 | crops=1 | sources=ICAR
+Leaf Folder | Pest | single=50 | multi=0 | crops=1 | sources=ICAR
+Leaf Sheath Blight | Disease | single=50 | multi=0 | crops=1 | sources=ICAR
+Maydis Leaf Blight | Disease | single=50 | multi=0 | crops=1 | sources=ICAR
+Rice Skipper | Pest | single=50 | multi=0 | crops=1 | sources=ICAR
+Sorghum Downy Mildew | Disease | single=50 | multi=0 | crops=1 | sources=ICAR
+Yellow Stem Borer | Pest | single=50 | multi=0 | crops=1 | sources=ICAR
+Powdery Mildew | Disease | single=42 | multi=6 | crops=17 | sources=DigitalGreen
+Thrips | Pest | single=41 | multi=24 | crops=8 | sources=DigitalGreen
+Mites | Pest | single=30 | multi=18 | crops=4 | sources=DigitalGreen
+Anthracnose | Disease | single=26 | multi=6 | crops=4 | sources=DigitalGreen
+Shoot and Fruit Borer | Pest | single=25 | multi=5 | crops=3 | sources=DigitalGreen
+Mosaic Virus | Disease | single=17 | multi=7 | crops=9 | sources=DigitalGreen
+Leaf Miner | Pest | single=15 | multi=4 | crops=5 | sources=DigitalGreen
+Papaya Ring Spot Virus | Disease | single=15 | multi=2 | crops=1 | sources=DigitalGreen
+
+RESEARCH CONDITIONS
+--------------------------------------------------------------------------------
+Early Blight | Disease | single=13 | multi=2
+Nitrogen Deficiency | Nutrient Deficiency | single=13 | multi=7
+Wilt | Disease | single=11 | multi=5
+Late Blight | Disease | single=10 | multi=2
+Downy Mildew | Disease | single=9 | multi=2
+Tobacco Mosaic Virus | Disease | single=9 | multi=3
+Bacterial Wilt | Disease | single=8 | multi=3
+Leaf Spot | Disease | single=8 | multi=6
+Mango Hopper | Pest | single=7 | multi=3
+Potassium Deficiency | Nutrient Deficiency | single=7 | multi=3
+Blast | Disease | single=6 | multi=1
+Common Scab | Disease | single=6 | multi=2
+Mealybugs | Pest | single=6 | multi=2
+Stem Borer | Pest | single=6 | multi=5
+Papaya Mealybug | Pest | single=5 | multi=2
+Phomopsis Blight | Disease | single=5 | multi=8
+Rust | Disease | single=5 | multi=0
+Sigatoka Leaf Spot | Disease | single=5 | multi=4
+
+REVIEW REQUIRED
+--------------------------------------------------------------------------------
+Bean Beetle | Unresolved | single=0 | Single-condition records contain conflicting categories.
+Grain Mold | Unresolved | single=0 | Single-condition records contain conflicting categories.
+Leaf Hopper | Unresolved | single=0 | Single-condition records contain conflicting categories.
+Melanose | Unresolved | single=0 | Single-condition records contain conflicting categories.
+Onion Maggot | Unresolved | single=0 | Single-condition records contain conflicting categories.
+Potato Tuber Moth | Unresolved | single=0 | Single-condition records contain conflicting categories.
+Scab | Unresolved | single=0 | Single-condition records contain conflicting categories.
+Sheath Blight | Unresolved | single=0 | Single-condition records contain conflicting categories.
+Sooty Mold | Unresolved | single=0 | Single-condition records contain conflicting categories.
+Stemphylium Blight | Unresolved | single=0 | Single-condition records contain conflicting categories.
+
+STATUS: COMPLETE

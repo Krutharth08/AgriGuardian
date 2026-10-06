@@ -1,0 +1,89 @@
+original_diagnosis,normalized_label,category
+Healthy,Healthy,Healthy
+Leaf Curl Virus,Leaf Curl Virus,Disease
+Fall Armyworm,Fall Armyworm,Pest
+Aphids,Aphids,Pest
+Thrips,Thrips,Pest
+Powdery Mildew,Powdery Mildew,Disease
+Mites,Mites,Pest
+Shoot and Fruit Borer,Shoot and Fruit Borer,Pest
+Anthracnose,Anthracnose,Disease
+Mosaic Virus,Mosaic Virus,Disease
+Leaf Miner,Leaf Miner,Pest
+Nitrogen Deficiency,Nitrogen Deficiency,Nutrient Deficiency
+Papaya Ring Spot Virus,Papaya Ring Spot Virus,Disease
+Early Blight,Early Blight,Disease
+Wilt,Wilt,Disease
+Tobacco Mosaic Virus,Tobacco Mosaic Virus,Disease
+Late Blight,Late Blight,Disease
+Downy Mildew,Downy Mildew,Disease
+Leaf Spot,Leaf Spot,Disease
+Bacterial Wilt,Bacterial Wilt,Disease
+Potassium Deficiency,Potassium Deficiency,Nutrient Deficiency
+Mealybugs,Mealybugs,Pest
+Common Scab,Common Scab,Disease
+Phomopsis Blight,Phomopsis Blight,Disease
+Mango Hopper,Mango Hopper,Pest
+Blast,Blast,Disease
+Stem Borer,Stem Borer,Pest
+Sigatoka Leaf Spot,Sigatoka Leaf Spot,Disease
+Phosphorus Deficiency,Phosphorus Deficiency,Nutrient Deficiency
+Rust,Rust,Disease
+Papaya Mealybug,Papaya Mealybug,Pest
+Boron Deficiency,Boron Deficiency,Nutrient Deficiency
+Whiteflies,Whiteflies,Pest
+Cutworms,Cutworms,Pest
+Collar Rot,Collar Rot,Disease
+Citrus Psyllid,Citrus Psyllid,Pest
+Scale Insects,Scale Insects,Pest
+Turcicum Leaf Blight,Turcicum Leaf Blight,Disease
+Calcium Deficiency,Calcium Deficiency,Nutrient Deficiency
+Panama Wilt,Panama Wilt,Disease
+Black Rot,Black Rot,Disease
+Diamondback Moth,Diamondback Moth,Pest
+Jassids,Jassids,Pest
+Botrytis Gray Mold,Botrytis Gray Mold,Disease
+Cucumber Beetle,Cucumber Beetle,Pest
+Alternaria Blight,Alternaria Blight,Disease
+Fusarium Wilt,Fusarium Wilt,Disease
+Red Pumpkin Beetle,Red Pumpkin Beetle,Pest
+Bacterial Canker,Bacterial Canker,Disease
+Rice Bug,Rice Bug,Pest
+Fruit Borer,Fruit Borer,Pest
+Pod Borer,Pod Borer,Pest
+Banded Leaf and Sheath Blight,Banded Leaf and Sheath Blight,Disease
+Fruit Fly,Fruit Fly,Pest
+White Rust,White Rust,Disease
+Sterility Mosaic,Sterility Mosaic,Disease
+Magnesium Deficiency,Magnesium Deficiency,Nutrient Deficiency
+Phytophthora Blight,Phytophthora Blight,Disease
+Armyworm,Armyworm,Pest
+Loose Smut,Loose Smut,Disease
+Leaf Hopper,Leaf Hopper,Pest
+Bark Eating Caterpillar,Bark Eating Caterpillar,Pest
+Root Rot,Root Rot,Disease
+Cabbage Looper,Cabbage Looper,Pest
+Squash Bug,Squash Bug,Pest
+Potato Tuber Moth,Potato Tuber Moth,Pest
+Brown Spot,Brown Spot,Disease
+Stripe Rust,Stripe Rust,Disease
+Cercospora Leaf Spot,Cercospora Leaf Spot,Disease
+Dry Root Rot,Dry Root Rot,Disease
+Banana Weevil,Banana Weevil,Pest
+Spider Mites,Spider Mites,Pest
+Bollworm,Bollworm,Pest
+Melanose,Melanose,Disease
+Citrus Canker,Citrus Canker,Disease
+Bacterial Blight,Bacterial Blight,Disease
+Purple Blotch,Purple Blotch,Disease
+Stemphylium Blight,Stemphylium Blight,Disease
+Smut,Smut,Disease
+Sooty Mold,Sooty Mold,Disease
+Bean Beetle,Bean Beetle,Pest
+Ascochyta Blight,Ascochyta Blight,Disease
+Tobacco Caterpillar,Tobacco Caterpillar,Pest
+Scab,Scab,Disease
+Banana Aphid,Banana Aphid,Pest
+Onion Maggot,Onion Maggot,Pest
+Grain Mold,Grain Mold,Disease
+Sheath Blight,Sheath Blight,Disease

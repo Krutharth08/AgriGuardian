@@ -1,0 +1,28 @@
+{
+  "model": "EfficientNet-B0",
+  "pretrained": true,
+  "image_size": 224,
+  "batch_size": 32,
+  "epochs_requested": 25,
+  "best_epoch": 17,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "label_smoothing": 0.05,
+  "seed": 42,
+  "classes": [
+    "Healthy",
+    "Unhealthy"
+  ],
+  "source_weights": {
+    "ICAR": 1.0,
+    "DigitalGreen": 2.0
+  },
+  "device": "cuda",
+  "best_validation_macro_f1": 0.7236241288151886,
+  "test_metrics": {
+    "accuracy": 0.84,
+    "macro_precision": 0.7630371801062288,
+    "macro_recall": 0.7564736346516008,
+    "macro_f1": 0.7596535833465756
+  }
+}

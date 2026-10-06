@@ -1,0 +1,65 @@
+AGRIGUARDIAN VISION V1 EVALUATION SUMMARY
+================================================================================
+
+MODEL
+--------------------------------------------------------------------------------
+Architecture: EfficientNet-B0
+Checkpoint: C:\Users\Krutharth's PC\AgriGuardian\models\vision\v1\checkpoints\agriguardian_v1_best.pth
+Device: cuda
+Test samples: 228
+
+OVERALL METRICS
+--------------------------------------------------------------------------------
+Accuracy: 0.552632
+Macro Precision: 0.541620
+Macro Recall: 0.558639
+Macro F1: 0.533061
+
+BEST CLASSES BY F1
+--------------------------------------------------------------------------------
+Aphid: F1=1.0000, Precision=1.0000, Recall=1.0000, Support=8
+White Stem Borer: F1=0.9333, Precision=0.8750, Recall=1.0000, Support=7
+Rice Skipper: F1=0.8421, Precision=0.8000, Recall=0.8889, Support=9
+Maydis Leaf Blight: F1=0.7692, Precision=0.8333, Recall=0.7143, Support=7
+Fall Armyworm Symptoms: F1=0.7368, Precision=0.5833, Recall=1.0000, Support=7
+False Smut: F1=0.7143, Precision=0.7143, Recall=0.7143, Support=7
+Yellow Stem Borer: F1=0.7000, Precision=0.5833, Recall=0.8750, Support=8
+Brown Spot: F1=0.6667, Precision=0.8000, Recall=0.5714, Support=7
+Leaf Sheath Blight: F1=0.6667, Precision=0.8000, Recall=0.5714, Support=7
+Papaya Ring Spot Virus: F1=0.6667, Precision=0.6667, Recall=0.6667, Support=3
+
+LOWEST CLASSES BY F1
+--------------------------------------------------------------------------------
+Mosaic Virus: F1=0.0000, Precision=0.0000, Recall=0.0000, Support=2
+Thrips: F1=0.1429, Precision=0.1250, Recall=0.1667, Support=6
+Anthracnose: F1=0.1538, Precision=0.1111, Recall=0.2500, Support=4
+Mites: F1=0.1818, Precision=0.1667, Recall=0.2000, Support=5
+Leaf Miner: F1=0.2222, Precision=0.1667, Recall=0.3333, Support=3
+Powdery Mildew: F1=0.2500, Precision=0.2222, Recall=0.2857, Support=7
+Aphids: F1=0.2857, Precision=0.2857, Recall=0.2857, Support=7
+Shoot and Fruit Borer: F1=0.4000, Precision=0.2857, Recall=0.6667, Support=3
+Leaf Curl Virus: F1=0.4615, Precision=0.6000, Recall=0.3750, Support=8
+Healthy: F1=0.5275, Precision=0.7742, Recall=0.4000, Support=60
+
+TOP CONFUSIONS
+--------------------------------------------------------------------------------
+Actual: Healthy -> Predicted: Anthracnose (4)
+Actual: Healthy -> Predicted: Aphids (4)
+Actual: Healthy -> Predicted: Fall Armyworm (4)
+Actual: Healthy -> Predicted: Mosaic Virus (4)
+Actual: Healthy -> Predicted: Yellow Stem Borer (4)
+Actual: Healthy -> Predicted: Leaf Folder (3)
+Actual: Healthy -> Predicted: Mites (3)
+Actual: Powdery Mildew -> Predicted: Anthracnose (3)
+Actual: Bacterial Leaf Blight -> Predicted: Leaf Folder (2)
+Actual: Fall Armyworm -> Predicted: Fall Armyworm Symptoms (2)
+Actual: Healthy -> Predicted: Leaf Miner (2)
+Actual: Healthy -> Predicted: Powdery Mildew (2)
+Actual: Healthy -> Predicted: Shoot and Fruit Borer (2)
+Actual: Healthy -> Predicted: Thrips (2)
+Actual: Leaf Curl Virus -> Predicted: Thrips (2)
+Actual: Mites -> Predicted: Shoot and Fruit Borer (2)
+Actual: Sorghum Downy Mildew -> Predicted: Fall Armyworm Symptoms (2)
+Actual: Thrips -> Predicted: Healthy (2)
+Actual: Turcicum Leaf Blight -> Predicted: Curvularia Leaf Spot (2)
+Actual: Anthracnose -> Predicted: Mosaic Virus (1)

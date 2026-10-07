@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, Float, ForeignKey, String, Text
+from sqlalchemy import DateTime, Float, ForeignKey, JSON, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base import Base
@@ -15,9 +15,9 @@ class Analysis(Base):
         default=uuid4,
     )
 
-    field_id: Mapped[UUID] = mapped_column(
+    field_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("fields.id"),
-        nullable=False,
+        nullable=True,
         index=True,
     )
 
@@ -78,9 +78,22 @@ class Analysis(Base):
         nullable=True,
     )
 
+    health_status: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    top_predictions: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    inference_ms: Mapped[float | None] = mapped_column(Float, nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=datetime.utcnow,
+        nullable=False,
+    )
+
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=datetime.utcnow,
+        onupdate=datetime.utcnow,
         nullable=False,
     )
 

@@ -66,10 +66,14 @@ class V21ConditionClassifier:
         image_path = Path(image)
         if not image_path.is_file():
             raise FileNotFoundError(image_path)
+        with Image.open(image_path) as opened:
+            return self.predict_image_topk(opened, k)
+
+    @torch.inference_mode()
+    def predict_image_topk(self, image: Image.Image, k: int = 5) -> list[dict[str, float | str]]:
         if k < 1:
             raise ValueError("k must be at least 1")
-        with Image.open(image_path) as opened:
-            tensor = self.transform(opened.convert("RGB")).unsqueeze(0).to(self.device)
+        tensor = self.transform(image.convert("RGB")).unsqueeze(0).to(self.device)
         probabilities = torch.softmax(self.model(tensor), dim=1)[0]
         values, indices = probabilities.topk(min(k, len(self.class_names)))
         return [

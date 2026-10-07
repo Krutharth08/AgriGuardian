@@ -28,3 +28,16 @@ class AnalysisResponse(BaseModel):
     model_version: str | None
 
     created_at: datetime
+
+
+class LiveAnalysisResponse(BaseModel):
+    analysis_id: UUID
+    status: str
+    health_status: str | None
+    health_confidence: float | None = None
+    condition: str | None
+    confidence: float | None
+    top_predictions: list[dict[str, str | float]]
+    model: dict[str, str]
+    inference_ms: float | None
+    abstained: bool = False

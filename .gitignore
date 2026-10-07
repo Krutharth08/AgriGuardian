@@ -38,6 +38,7 @@ models/experiments/*
 # Local databases / runtime data
 *.sqlite
 *.sqlite3
+/uploads/analyses/
 
 # Node / frontend dependencies
 node_modules/

@@ -92,7 +92,9 @@ class LiveAIIntegrationTests(unittest.TestCase):
         self.assertEqual(code, 413, payload)
 
     def test_api_endpoint_and_postgres_persistence_with_real_image(self):
-        body, content_type = multipart_image(REAL_CROP_IMAGE.read_bytes())
+        # Simulate browser multipart metadata that says PNG for valid JPEG bytes.
+        # The server must validate the decoded image format and store it as JPEG.
+        body, content_type = multipart_image(REAL_CROP_IMAGE.read_bytes(), "image/png")
         code, raw, _ = http_request(
             f"{API}/api/v1/analyses", "POST", body, {"Content-Type": content_type}
         )
@@ -118,6 +120,7 @@ class LiveAIIntegrationTests(unittest.TestCase):
             self.assertEqual(record.model_version, payload["model"]["version"])
             self.assertEqual(record.inference_ms, payload["inference_ms"])
             self.assertTrue(record.image_path and Path(record.image_path).is_file())
+            self.assertTrue(record.image_path.lower().endswith(".jpg"))
             self.assertIsNotNone(record.created_at)
             self.assertIsNotNone(record.updated_at)
         finally:

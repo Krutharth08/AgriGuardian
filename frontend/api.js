@@ -34,8 +34,9 @@ export class ApiClient {
   createField(field) { return this.request('/api/v1/fields', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(field) }); }
 
   async analyze({ file, fieldId, cropCycleId, notes }) {
+    if (!(file instanceof File)) throw new TypeError('Analysis upload must be the original File object.');
     const body = new FormData();
-    body.append('image', file);
+    body.append('image', file, file.name);
     if (fieldId) body.append('field_id', fieldId);
     if (cropCycleId) body.append('crop_cycle_id', cropCycleId);
     if (notes) body.append('notes', notes);

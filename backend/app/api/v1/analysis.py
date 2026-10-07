@@ -30,11 +30,7 @@ live_router = APIRouter(prefix="/analyses", tags=["AI Analysis"])
 
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 UPLOAD_DIR = Path(os.getenv("AGRIGUARDIAN_UPLOAD_DIR", str(Path(__file__).resolve().parents[4] / "uploads/analyses")))
-ALLOWED_IMAGE_TYPES = {
-    "image/jpeg": {"JPEG": ".jpg"},
-    "image/png": {"PNG": ".png"},
-    "image/webp": {"WEBP": ".webp"},
-}
+IMAGE_SUFFIX_BY_FORMAT = {"JPEG": ".jpg", "PNG": ".png", "WEBP": ".webp"}
 
 
 @live_router.post("", response_model=LiveAnalysisResponse, status_code=status.HTTP_201_CREATED)
@@ -45,7 +41,8 @@ async def create_live_analysis(
     notes: str | None = Form(None),
     db: Session = Depends(get_db),
 ):
-    if image.content_type not in ALLOWED_IMAGE_TYPES:
+    declared_content_type = (image.content_type or "").split(";", 1)[0].strip().lower()
+    if not (declared_content_type.startswith("image/") or declared_content_type == "application/octet-stream"):
         raise HTTPException(status_code=400, detail="Upload a JPEG, PNG, or WEBP image.")
 
     field = db.get(Field, field_id) if field_id else None
@@ -67,9 +64,8 @@ async def create_live_analysis(
         with Image.open(BytesIO(payload)) as decoded:
             image_format = decoded.format
             decoded.verify()
-        expected_format = next(iter(ALLOWED_IMAGE_TYPES[image.content_type]))
-        if image_format != expected_format:
-            raise HTTPException(status_code=400, detail="Image contents do not match the declared MIME type.")
+        if image_format not in IMAGE_SUFFIX_BY_FORMAT:
+            raise HTTPException(status_code=400, detail="Detected image bytes are not JPEG, PNG, or WEBP.")
         with Image.open(BytesIO(payload)) as decoded:
             decoded.load()
             rgb_image = decoded.convert("RGB")
@@ -79,7 +75,9 @@ async def create_live_analysis(
         raise HTTPException(status_code=400, detail="Uploaded file is not a valid, decodable image.") from exc
 
     analysis_id = uuid4()
-    suffix = ALLOWED_IMAGE_TYPES[image.content_type][image_format]
+    # Multipart Content-Type comes from the browser and can be missing or stale.
+    # The decoded file signature is authoritative for the stored format.
+    suffix = IMAGE_SUFFIX_BY_FORMAT[image_format]
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     stored_path = UPLOAD_DIR / f"{analysis_id}{suffix}"
     stored_path.write_bytes(payload)

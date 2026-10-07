@@ -1,4 +1,4 @@
-import { ApiClient, demoMode } from './api.js?v=live2';
+import { ApiClient, demoMode } from './api.js?v=live3';
 import { languages, translations } from './i18n.js';
 
 const api = new ApiClient();

@@ -1,0 +1,18 @@
+{
+  "dataset": "AgriGuardian V2.1 derived fixed-input condition dataset",
+  "source": "datasets/processed/agri_guardian_v2/condition_classifier",
+  "split_counts": {
+    "train": 760,
+    "validation": 178,
+    "test": 172
+  },
+  "unique_sha256_groups": 1090,
+  "cross_split_sha256_leakage_groups": 0,
+  "source_csv_sha256": {
+    "train": "87f53fb99923981c6c972faffc0e47c9a95e7fc989c15e585b1db194a898dbb2",
+    "validation": "94f2426c3e6e1e09574074c00bfed955a59f4c6a469c0bcb3592d17dc8be4396",
+    "test": "22d67fc5c64437c78e82f9ea2d6eb0c6662c4a1cfe643b71a836ab5677a57295"
+  },
+  "split_policy": "No resplitting; exact V2 train/validation/test membership preserved.",
+  "training_input_copy": "datasets/processed/agri_guardian_v2_1/condition_classifier/"
+}

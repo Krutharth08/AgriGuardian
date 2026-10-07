@@ -1,0 +1,74 @@
+[
+  {
+    "experiment": "V2",
+    "name": "EfficientNet-B0 baseline",
+    "accuracy": 0.6627906977,
+    "macro_precision": 0.589316,
+    "macro_recall": 0.590625,
+    "macro_f1": 0.575814,
+    "weighted_f1": 0.662905,
+    "delta_macro_f1": 0.0,
+    "best_validation_macro_f1": null,
+    "best_epoch": null
+  },
+  {
+    "experiment": "A",
+    "name": "crop_hierarchical",
+    "accuracy": 0.6569767441860465,
+    "macro_precision": 0.6066558441558442,
+    "macro_recall": 0.5770833333333333,
+    "macro_f1": 0.5694922268277532,
+    "weighted_f1": 0.656843950962678,
+    "delta_macro_f1": -0.006321773172246803,
+    "best_validation_macro_f1": 0.687615229269641,
+    "best_epoch": 13
+  },
+  {
+    "experiment": "B",
+    "name": "source_balanced",
+    "accuracy": 0.6104651162790697,
+    "macro_precision": 0.5741833398083398,
+    "macro_recall": 0.5365575396825397,
+    "macro_f1": 0.5259863045737658,
+    "weighted_f1": 0.6085553144545872,
+    "delta_macro_f1": -0.04982769542623422,
+    "best_validation_macro_f1": 0.6125977494727494,
+    "best_epoch": 6
+  },
+  {
+    "experiment": "C",
+    "name": "minority_effective_number_focal",
+    "accuracy": 0.6453488372093024,
+    "macro_precision": 0.585630641145347,
+    "macro_recall": 0.561111111111111,
+    "macro_f1": 0.5529589487310075,
+    "weighted_f1": 0.6466786291683693,
+    "delta_macro_f1": -0.022855051268992566,
+    "best_validation_macro_f1": 0.6545802315732656,
+    "best_epoch": 10
+  },
+  {
+    "experiment": "D",
+    "name": "convnext_tiny",
+    "accuracy": 0.7093023255813954,
+    "macro_precision": 0.6264295889295889,
+    "macro_recall": 0.6184523809523809,
+    "macro_f1": 0.616484328126485,
+    "weighted_f1": 0.7119732037481695,
+    "delta_macro_f1": 0.04067032812648497,
+    "best_validation_macro_f1": 0.6683112754324391,
+    "best_epoch": 21
+  },
+  {
+    "experiment": "E",
+    "name": "combined_crop_domain_minority_convnext",
+    "accuracy": 0.6569767441860465,
+    "macro_precision": 0.586954365079365,
+    "macro_recall": 0.5712301587301587,
+    "macro_f1": 0.5661344203370066,
+    "weighted_f1": 0.6541361917063601,
+    "delta_macro_f1": -0.009679579662993487,
+    "best_validation_macro_f1": 0.6772049960908656,
+    "best_epoch": 16
+  }
+]

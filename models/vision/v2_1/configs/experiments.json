@@ -1,0 +1,75 @@
+{
+  "seed": 42,
+  "image_size": 224,
+  "epochs": 25,
+  "early_stopping_patience": 6,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "selection_metric": "validation_macro_f1",
+  "test_policy": "Fixed V2 test rows, deterministic resize/normalize only, one final evaluation per prespecified experiment; never tune against test.",
+  "experiments": {
+    "A": {
+      "name": "crop_hierarchical",
+      "backbone": "efficientnet_b0",
+      "pretrained": true,
+      "crop_auxiliary": true,
+      "category_auxiliary": true,
+      "crop_loss_weight": 0.25,
+      "category_loss_weight": 0.2,
+      "source_balanced_sampler": false,
+      "effective_number_focal_loss": false,
+      "batch_size": 32
+    },
+    "B": {
+      "name": "source_balanced",
+      "backbone": "efficientnet_b0",
+      "pretrained": true,
+      "crop_auxiliary": false,
+      "category_auxiliary": false,
+      "source_balanced_sampler": "equal source contribution within class, preserving original class sampling mass",
+      "effective_number_focal_loss": false,
+      "batch_size": 32
+    },
+    "C": {
+      "name": "minority_effective_number_focal",
+      "backbone": "efficientnet_b0",
+      "pretrained": true,
+      "crop_auxiliary": false,
+      "category_auxiliary": false,
+      "source_balanced_sampler": false,
+      "effective_number_focal_loss": {
+        "beta": 0.999,
+        "gamma": 1.5
+      },
+      "batch_size": 32
+    },
+    "D": {
+      "name": "convnext_tiny",
+      "backbone": "convnext_tiny",
+      "pretrained": true,
+      "crop_auxiliary": false,
+      "category_auxiliary": false,
+      "source_balanced_sampler": false,
+      "effective_number_focal_loss": false,
+      "batch_size": 16,
+      "mixed_precision": true
+    },
+    "E": {
+      "name": "combined_crop_domain_minority_convnext",
+      "backbone": "convnext_tiny",
+      "pretrained": true,
+      "crop_auxiliary": true,
+      "category_auxiliary": true,
+      "crop_loss_weight": 0.25,
+      "category_loss_weight": 0.2,
+      "source_balanced_sampler": "equal source contribution within class, preserving original class sampling mass",
+      "effective_number_focal_loss": {
+        "beta": 0.999,
+        "gamma": 1.5
+      },
+      "batch_size": 16,
+      "mixed_precision": true
+    }
+  }
+}

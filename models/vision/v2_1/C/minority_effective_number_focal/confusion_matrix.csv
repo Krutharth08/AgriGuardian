@@ -1,0 +1,25 @@
+,Anthracnose,Aphid,Bacterial Leaf Blight,Brown Spot,Curvularia Leaf Spot,Fall Armyworm,Fall Armyworm Symptoms,False Smut,Leaf Curl Virus,Leaf Folder,Leaf Miner,Leaf Sheath Blight,Maydis Leaf Blight,Mites,Mosaic Virus,Papaya Ring Spot Virus,Powdery Mildew,Rice Skipper,Shoot and Fruit Borer,Sorghum Downy Mildew,Thrips,Turcicum Leaf Blight,White Stem Borer,Yellow Stem Borer
+Anthracnose,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0
+Aphid,0,7,0,0,0,0,0,0,2,0,0,0,0,1,0,0,2,0,1,0,1,0,0,0
+Bacterial Leaf Blight,0,0,5,0,0,0,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Brown Spot,0,0,0,7,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Curvularia Leaf Spot,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0
+Fall Armyworm,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Fall Armyworm Symptoms,0,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+False Smut,0,0,1,1,0,0,0,5,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Leaf Curl Virus,0,1,0,0,0,0,0,0,3,0,0,0,0,2,1,0,1,0,0,0,0,0,0,0
+Leaf Folder,0,0,1,0,0,0,0,0,0,5,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+Leaf Miner,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0
+Leaf Sheath Blight,0,0,1,0,0,0,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0
+Maydis Leaf Blight,0,0,0,0,3,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,2,0,0
+Mites,0,0,0,0,0,0,0,0,0,0,1,0,0,4,0,0,0,0,0,0,0,0,0,0
+Mosaic Virus,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0
+Papaya Ring Spot Virus,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Powdery Mildew,1,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,0,1,0,0,0,0,0
+Rice Skipper,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,1,0,0,0,0,0
+Shoot and Fruit Borer,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0
+Sorghum Downy Mildew,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0
+Thrips,1,0,1,0,0,0,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0
+Turcicum Leaf Blight,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,0,0
+White Stem Borer,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0
+Yellow Stem Borer,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6

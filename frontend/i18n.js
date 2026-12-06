@@ -1,3 +1,6 @@
+import { droneEnglish, droneHindi } from './drone/strings.js';
+import { farmEnglish, farmHindi } from './farm/strings.js';
+
 export const languages = [
   { code:'en', native:'English', english:'English' }, { code:'as', native:'অসমীয়া', english:'Assamese' }, { code:'bn', native:'বাংলা', english:'Bengali' },
   { code:'brx', native:'बड़ो', english:'Bodo' }, { code:'doi', native:'डोगरी', english:'Dogri' }, { code:'gu', native:'ગુજરાતી', english:'Gujarati' },
@@ -49,6 +52,13 @@ const copy = {
   te:{signIn:'సైన్ ఇన్',exploreDemo:'డెమో చూడండి',landingTitle:'ప్రతి పొలం స్పష్టంగా కనిపించేలా.',landingBody:'మీ పొలాలు, పంట పరిశీలనలు, సాగు కాలాలను ఒకచోట చేర్చండి—ప్రతి నిర్ణయం మరింత అవగాహనతో తీసుకోండి.',loginTitle:'మీ కార్యస్థలానికి సైన్ ఇన్ చేయండి',emailLabel:'ఇమెయిల్ చిరునామా',passwordLabel:'పాస్‌వర్డ్',continueDemo:'డెమో కొనసాగించండి',backHome:'ముఖ్య పేజీకి తిరిగి వెళ్లండి',navOverview:'సారాంశం',navFarms:'పొలాలు మరియు భూములు',navHealth:'పంట ఆరోగ్యం',navAnalysis:'చిత్ర విశ్లేషణ',navRecommendations:'సిఫార్సులు',navMemory:'పొలం చరిత్ర',navReports:'నివేదికలు',languageLabel:'భాష'},
   ur:{signIn:'سائن اِن کریں',exploreDemo:'ڈیمو دیکھیں',landingTitle:'ہر کھیت کا واضح منظر۔',landingBody:'اپنے کھیت، فصل کے مشاہدات اور موسم ایک جگہ رکھیں—تاکہ ہر فیصلہ بہتر سمجھ کے ساتھ ہو۔',loginTitle:'اپنے ورک اسپیس میں سائن اِن کریں',emailLabel:'ای میل پتہ',passwordLabel:'پاس ورڈ',continueDemo:'ڈیمو جاری رکھیں',backHome:'گھر واپس جائیں',navOverview:'جائزہ',navFarms:'کھیت اور زمینیں',navHealth:'فصل کی صحت',navAnalysis:'تصویر کا تجزیہ',navRecommendations:'تجاویز',navMemory:'کھیت کی تاریخ',navReports:'رپورٹس',languageLabel:'زبان'}
 };
+
+// Drone spraying screens (frontend/drone/strings.js).
+Object.assign(english, droneEnglish);
+Object.assign(copy.hi, droneHindi);
+// Farm planning screens (frontend/farm/strings.js).
+Object.assign(english, farmEnglish);
+Object.assign(copy.hi, farmHindi);
 
 export const translations = Object.fromEntries(Object.entries(copy).map(([code, values]) => [code, { ...english, ...values }]));
 translations.en = english;

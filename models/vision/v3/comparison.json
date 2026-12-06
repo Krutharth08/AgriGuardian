@@ -1,0 +1,82 @@
+{
+  "health_gate": {
+    "test_v2_frozen": {
+      "production": {
+        "accuracy": 0.8363636363636363,
+        "macro_precision": 0.7573494358811378,
+        "macro_recall": 0.7541588198367859,
+        "macro_f1": 0.7557292591934625,
+        "weighted_f1": 0.8358532922043316,
+        "n": 275
+      },
+      "v3": {
+        "accuracy": 0.7745454545454545,
+        "macro_precision": 0.6938080495356037,
+        "macro_recall": 0.7456057752667922,
+        "macro_f1": 0.7083675424192666,
+        "weighted_f1": 0.7876800019903467,
+        "n": 275
+      }
+    },
+    "test_external": {
+      "production": {
+        "accuracy": 0.676923076923077,
+        "macro_precision": 0.674450463914316,
+        "macro_recall": 0.6674436674436675,
+        "macro_f1": 0.6682666018591652,
+        "weighted_f1": 0.6736253721368248,
+        "n": 260
+      },
+      "v3": {
+        "accuracy": 0.9538461538461539,
+        "macro_precision": 0.9525536595516975,
+        "macro_recall": 0.9549339549339549,
+        "macro_f1": 0.9535133202217057,
+        "weighted_f1": 0.9539066690505991,
+        "n": 260
+      }
+    },
+    "deployable": false,
+    "rule": "v3 Macro F1 must exceed production on both test_v2_frozen and test_external"
+  },
+  "condition_classifier": {
+    "test_v2_frozen": {
+      "production": {
+        "accuracy": 0.7093023255813954,
+        "macro_precision": 0.6264295889295889,
+        "macro_recall": 0.6184523809523809,
+        "macro_f1": 0.616484328126485,
+        "weighted_f1": 0.7119732037481695,
+        "n": 172
+      },
+      "v3": {
+        "accuracy": 0.6395348837209303,
+        "macro_precision": 0.5800204425204425,
+        "macro_recall": 0.5626488095238095,
+        "macro_f1": 0.5550115571123498,
+        "weighted_f1": 0.6382699907052781,
+        "n": 172
+      }
+    },
+    "test_external": {
+      "production": {
+        "accuracy": 0.2875,
+        "macro_precision": 0.11619728273940232,
+        "macro_recall": 0.09115572174691411,
+        "macro_f1": 0.09298950879960684,
+        "weighted_f1": 0.3079278185302308,
+        "n": 240
+      },
+      "v3": {
+        "accuracy": 0.8583333333333333,
+        "macro_precision": 0.2609569928513635,
+        "macro_recall": 0.2561566147232441,
+        "macro_f1": 0.2569391880210002,
+        "weighted_f1": 0.8680189292293048,
+        "n": 240
+      }
+    },
+    "deployable": false,
+    "rule": "v3 Macro F1 must exceed production on both test_v2_frozen and test_external"
+  }
+}

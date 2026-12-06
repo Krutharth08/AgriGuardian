@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "crop": "Chilli",
+  "entries": [
+    {
+      "id": "chilli.thrips.fipronil.5_sc",
+      "type": "chemical",
+      "target_condition": "Thrips",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Fipronil",
+        "formulation": "5 % SC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1.5,
+        "max": 1.5,
+        "unit": "ml/L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University (TNAU Agritech Portal)",
+          "publisher_type": "SAU",
+          "title": "TNAU Agritech Portal - Crop Protection - Chillies: pests and diseases",
+          "url": "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop_insect-veg_chillies_pest&disease.html",
+          "accessed_on": "2026-12-03",
+          "section": "Chilli thrips: Scirtothrips dorsalis - insecticide/dose table"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source states a single value; stored as min = max (no range invented). Source table: 'Fipronil 5 % SC 1.5 ml/lit.' PHI and water volume not stated in source. No CIB&RC/DPPQS drone approval found for this product/target, so approved_for_drone=false. Check current CIB&RC label for this crop/target before verifying."
+      }
+    },
+    {
+      "id": "chilli.mites.fenazaquin.10_ec",
+      "type": "chemical",
+      "target_condition": "Mites",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Fenazaquin",
+        "formulation": "10 % EC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 2.0,
+        "max": 2.0,
+        "unit": "ml/L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University (TNAU Agritech Portal)",
+          "publisher_type": "SAU",
+          "title": "TNAU Agritech Portal - Crop Protection - Chillies: pests and diseases",
+          "url": "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop_insect-veg_chillies_pest&disease.html",
+          "accessed_on": "2026-12-03",
+          "section": "Yellow mite or muranai mite: Polyphagotarsonemus latus - insecticide/dose table"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source states a single value; stored as min = max (no range invented). Source table: 'Fenazaquin 10 % EC 2.0 ml/lit.' Model label 'Mites' assumed to cover chilli yellow mite; reviewer to confirm. PHI and water volume not stated in source. No CIB&RC/DPPQS drone approval found for this product/target, so approved_for_drone=false. Check current CIB&RC label for this crop/target before verifying."
+      }
+    }
+  ]
+}

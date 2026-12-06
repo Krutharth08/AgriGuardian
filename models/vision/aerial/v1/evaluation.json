@@ -1,0 +1,151 @@
+{
+  "model_key": "aerial_spot_detector",
+  "model_name": "LR-ASPP MobileNetV3-Large (binary)",
+  "model_version": "AERIAL-V1",
+  "arch": "lraspp_mobilenet_v3_large",
+  "detects": "weed",
+  "cell_m": 5.0,
+  "status": "evaluated",
+  "releasable": false,
+  "not_releasable_reason": "patch_precision 0.5495 vs bar 0.6; pixel_iou_positive 0.0231 vs bar 0.5; abstention_rate 0.2436 vs bar 0.2; no Indian-field test set meets recall >= 0.80 with enough positive patches; training GSD unknown, so the input GSD range cannot be enforced",
+  "release_bar": {
+    "patch_recall_min": 0.85,
+    "patch_precision_min": 0.6,
+    "pixel_iou_positive_min": 0.5,
+    "abstention_rate_max": 0.2,
+    "indian_test_recall_min": 0.8,
+    "indian_test_min_positive_patches": 30,
+    "test_min_positive_patches": 30,
+    "test_min_negative_patches": 30,
+    "all_training_data_commercial_ok": true,
+    "training_gsd_known": true,
+    "level": "patch = grid cell of cell_m metres at the image GSD; threshold and abstain band chosen on validation only"
+  },
+  "operating_threshold": 0.14,
+  "abstain_band": [
+    0.065,
+    0.215
+  ],
+  "threshold_selection": "highest precision with validation recall >= 0.85",
+  "gsd_cm_range": null,
+  "input_checks": {
+    "min_sharpness": 263.527,
+    "mean_luma": [
+      0.08,
+      0.92
+    ],
+    "max_clipped_fraction": 0.3
+  },
+  "patch_definition": {
+    "score": "0.95 quantile of pixel probabilities",
+    "positive_if_positive_pixel_fraction_at_least": 0.01,
+    "ignored_if_labelled_fraction_below": 0.5,
+    "unknown_gsd": "whole image = one patch"
+  },
+  "dataset_licences": {
+    "weedsgalore": {
+      "licence": "CC BY 4.0",
+      "commercial_ok": true,
+      "research_only": false,
+      "url": "https://doidata.gfz.de/weedsgalore_e_celikkan_2024/weedsgalore-dataset.zip",
+      "attribution": "E. Celikkan et al., WeedsGalore, WACV 2025, arXiv:2502.13103; data: GFZ Data Services",
+      "images": {
+        "train": 0,
+        "val": 0,
+        "test": 156
+      },
+      "used_for_training": false
+    },
+    "cofly": {
+      "licence": "CC BY 4.0",
+      "commercial_ok": true,
+      "research_only": false,
+      "url": "https://zenodo.org/records/6697343/files/CoFly-WeedDB.zip?download=1",
+      "attribution": "M. Krestenitis et al., CoFly-WeedDB, Data in Brief 2022; doi:10.5281/zenodo.6697343",
+      "images": {
+        "train": 172,
+        "val": 29,
+        "test": 0
+      },
+      "used_for_training": true
+    }
+  },
+  "test_split_sha256": "cc007b92db0e80744bb6b9408a3d6ae0d35eacd97d202316563cf458fb2b0e17",
+  "test_sites": [
+    "weedsgalore/maize-field"
+  ],
+  "checkpoint_sha256": "6cd370e28eb492a6005b40e0e0df5ddc7d73794b44e7850da2ce4fb1e7d8bf04",
+  "training": {
+    "arch": "lraspp_mobilenet_v3_large",
+    "detects": "weed",
+    "cell_m": 5.0,
+    "agriguardian_version": "AERIAL-V1",
+    "pretrained_backbone": "torchvision MobileNet_V3_Large_Weights.IMAGENET1K_V1",
+    "recipe": {
+      "epochs": 60,
+      "patience": 12,
+      "batch": 8,
+      "crop": 512,
+      "samples_per_epoch": 800,
+      "lr": 0.0003
+    },
+    "best_epoch": 9,
+    "best_val_pixel_iou_at_0_5": 0.4192,
+    "train_images": 172,
+    "val_images": 29,
+    "device": "cuda",
+    "minutes": 18.6
+  },
+  "metrics": {
+    "validation": {
+      "patch_recall": 0.96,
+      "patch_precision": 0.96,
+      "abstention_rate": 0.069,
+      "patches": 29,
+      "positive_patches": 27,
+      "tp": 24,
+      "fp": 1,
+      "fn": 1,
+      "tn": 1,
+      "abstained_patches": 2,
+      "pixel_iou_positive": 0.324
+    },
+    "test": {
+      "patch_recall": 0.8971,
+      "patch_precision": 0.5495,
+      "abstention_rate": 0.2436,
+      "patches": 156,
+      "positive_patches": 80,
+      "tp": 61,
+      "fp": 50,
+      "fn": 7,
+      "tn": 0,
+      "abstained_patches": 38,
+      "pixel_iou_positive": 0.0231,
+      "images": 156,
+      "rejected_images": 0
+    }
+  },
+  "per_dataset": {
+    "test:weedsgalore": {
+      "split": "test",
+      "source": "weedsgalore",
+      "indian": false,
+      "images": 156,
+      "gsd_known": true,
+      "patch_recall": 0.8971,
+      "patch_precision": 0.5495,
+      "abstention_rate": 0.2436,
+      "patches": 156,
+      "positive_patches": 80,
+      "tp": 61,
+      "fp": 50,
+      "fn": 7,
+      "tn": 0,
+      "abstained_patches": 38
+    }
+  },
+  "pre_registered_at": "2026-12-03T03:30:16+00:00",
+  "note": "Metrics come only from scripts/aerial/evaluate_aerial.py on the frozen test split. Release still needs human review of this file.",
+  "evaluated_at": "2026-12-03T03:30:28+00:00"
+}

@@ -1,0 +1,95 @@
+/* Drone spraying screens. Uses the variables from ../styles.css. Mobile first: farmers use phones. */
+.drone-page{display:grid;gap:14px;min-width:0}
+.drone-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.drone-head h1{margin:4px 0}
+.drone-head-actions{display:flex;flex-wrap:wrap;gap:8px}
+.drone-panel{display:grid;gap:10px;min-width:0}
+.drone-panel h2{margin:0}
+.drone-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.drone-card{border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px;background:#fff;min-width:0}
+.drone-card h3{margin:0;font-size:14px}
+.drone-form{margin:0}
+.drone-form .drone-wide,.drone-wide{grid-column:1/-1}
+.drone-hint{color:var(--muted);font-size:12px}
+.drone-field-error{color:#a3402b;font-size:12px;min-height:0}
+.drone-field-error:empty{display:none}
+.drone-check{display:flex!important;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.drone-check input{width:20px;height:20px;margin-top:1px;flex:none}
+.drone-check span{flex:1;min-width:200px}
+.drone-check small{flex-basis:100%;padding-left:28px}
+.drone-message{margin:0;padding:9px 12px;border-radius:7px;border:1px solid #e9d3c9;background:#fbf2ee}
+.drone-warn{border-color:#e9e3d1;background:#faf8f1;color:#584d37}
+.drone-info{border-color:#d6e4d3;background:#f2f7f0;color:#2f4a35}
+.drone-loading{color:var(--muted)}
+.drone-dl{display:grid;grid-template-columns:minmax(110px,max-content) 1fr;gap:4px 12px;margin:0}
+.drone-dl dt{color:var(--muted)}
+.drone-dl dd{margin:0;overflow-wrap:anywhere}
+.drone-status-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.drone-badge{display:inline-block;border-radius:12px;padding:4px 9px;font-size:11px;font-weight:700;letter-spacing:.2px;background:#eef1ed;color:#4b5a50}
+.drone-badge-ok{background:#e2efd9;color:#2f5f2a}
+.drone-badge-info{background:#e5eef7;color:#24507a}
+.drone-badge-live{background:#e0f1f7;color:#0b5f7e}
+.drone-badge-warn{background:#faf1e7;color:#8a6326}
+.drone-badge-bad{background:#f8e3dd;color:#8f2f1b}
+.drone-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.drone-step{display:flex;gap:7px;align-items:center;padding:7px 8px;border-radius:7px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.drone-step-dot{width:10px;height:10px;border-radius:50%;background:#d5dbd4;flex:none}
+.drone-step-done{color:var(--ink)}
+.drone-step-done .drone-step-dot{background:var(--leaf)}
+.drone-step-current{color:var(--ink);border-color:var(--leaf);font-weight:700}
+.drone-step-current .drone-step-dot{background:#fff;border:3px solid var(--leaf)}
+.drone-step-blocked,.drone-step-cancelled{color:#8f2f1b;border-color:#e9c4b8;font-weight:700}
+.drone-step-blocked .drone-step-dot,.drone-step-cancelled .drone-step-dot{background:#c8432f}
+.drone-timeline{margin:0;padding-left:18px;display:grid;gap:8px}
+.drone-timeline li{display:grid;gap:2px}
+.drone-timeline time,.drone-timeline small{color:var(--muted);font-size:11px}
+.drone-timeline p{margin:0}
+.drone-list{display:grid;gap:6px}
+.drone-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.drone-row>div{display:grid;gap:3px;flex:1;min-width:180px}
+.drone-row small{color:var(--muted)}
+.drone-row-link{text-decoration:none;color:inherit}
+.drone-row-link:hover,.drone-row-link:focus{border-color:var(--leaf)}
+.drone-sources{margin:0;padding-left:18px;display:grid;gap:4px}
+.drone-sources li{display:grid;gap:1px;overflow-wrap:anywhere}
+.drone-sources small{color:var(--muted)}
+.drone-quote blockquote{margin:4px 0;padding:6px 10px;border-left:3px solid var(--leaf);background:var(--cream)}
+.drone-quote h4,.drone-card h4{margin:4px 0 0}
+.drone-kvk{font-size:16px;font-weight:700;color:#584d37;margin:0}
+.drone-disclaimer{margin:0;min-height:0}
+.drone-safety{margin:0;padding-left:18px;display:grid;gap:6px}
+.drone-map{height:360px;width:100%;border-radius:8px;border:1px solid var(--line);z-index:0}
+.drone-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:var(--muted)}
+.drone-legend-item{display:inline-flex;gap:5px;align-items:center}
+.drone-legend-item i{display:inline-block;width:16px;height:10px;border-radius:2px}
+.drone-location{border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:8px;min-width:0}
+.drone-location legend{font-weight:700;padding:0 4px}
+.drone-location .drone-map{height:280px}
+.drone-inline{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.drone-inline label{display:grid;gap:5px;flex:1;min-width:140px}
+.drone-stock{display:grid;gap:8px}
+.drone-banner{display:grid;gap:4px;padding:12px 14px;border-radius:8px;border:2px solid #24507a;background:#eef4fa;color:#1d3f61;font-size:14px}
+.drone-banner-warn{border-color:#c99b47;background:#faf6ea;color:#5d4614}
+.drone-banner-bad{border-color:#c8432f;background:#fbeee9;color:#7a2716}
+.drone-pre{max-height:320px;overflow:auto;background:#f4f6f3;padding:10px;border-radius:6px;font-size:11px;white-space:pre}
+.drone-result{display:grid;gap:8px;padding:10px;border-radius:8px;border:1px solid var(--line)}
+.drone-result-pass{border-color:#9cc28f;background:#f3f9f0}
+.drone-result-blocked{border-color:#e0a596;background:#fcf1ed}
+.drone-reasons{margin:0;padding-left:18px;color:#7a2716}
+.drone-plain{margin:0;padding-left:18px}
+.drone-checklist{display:grid;gap:8px}
+.drone-checklist h3{margin:6px 0 0}
+.drone-push{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border:1px dashed var(--line);border-radius:8px}
+.drone-push small{flex:1;min-width:200px;color:var(--muted)}
+.drone-danger{border-color:#e0a596!important;color:#8f2f1b!important}
+.drone-how{margin:0;padding-left:18px;display:grid;gap:6px}
+.drone-page .button{min-height:40px}
+.drone-page progress{width:100%;height:12px}
+@media(max-width:650px){
+  .drone-map{height:300px}
+  .drone-dl{grid-template-columns:1fr}
+  .drone-dl dt{margin-top:4px}
+  .drone-head-actions{width:100%}
+  .drone-page .button{min-height:44px}
+  .drone-steps{grid-template-columns:1fr 1fr}
+}

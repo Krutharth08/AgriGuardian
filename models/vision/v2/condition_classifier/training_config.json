@@ -1,0 +1,17 @@
+{
+  "model": "EfficientNet-B0",
+  "dataset": "AgriGuardian V2 Condition Classifier",
+  "train_samples": 760,
+  "validation_samples": 178,
+  "test_samples": 172,
+  "num_classes": 24,
+  "image_size": 224,
+  "batch_size": 32,
+  "epochs": 30,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "label_smoothing": 0.1,
+  "early_stopping_patience": 6,
+  "seed": 42,
+  "device": "cuda"
+}

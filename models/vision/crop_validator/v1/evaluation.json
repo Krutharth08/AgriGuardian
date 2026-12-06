@@ -1,0 +1,35 @@
+{
+  "classes": [
+    "Brinjal",
+    "Chilli",
+    "Maize",
+    "Mango",
+    "Papaya",
+    "Potato",
+    "Rice",
+    "Tomato",
+    "Other"
+  ],
+  "release_bar": {
+    "accuracy": 0.85,
+    "macro_f1": 0.75
+  },
+  "min_field_train_images": 30,
+  "test_v2_frozen": {
+    "accuracy": 0.8145454545454546,
+    "macro_precision": 0.7173170292372408,
+    "macro_recall": 0.7448150882933491,
+    "macro_f1": 0.7018801842742768,
+    "weighted_f1": 0.8047266305636089,
+    "n": 275
+  },
+  "test_external": {
+    "accuracy": 0.8884615384615384,
+    "macro_precision": 0.4445192643027824,
+    "macro_recall": 0.465370461572136,
+    "macro_f1": 0.4485214106139836,
+    "weighted_f1": 0.9010646283566364,
+    "n": 260
+  },
+  "releasable": false
+}

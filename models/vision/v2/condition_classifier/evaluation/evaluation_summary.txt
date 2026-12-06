@@ -1,0 +1,34 @@
+AGRIGUARDIAN V2 CONDITION CLASSIFIER
+=====================================
+
+Model:
+EfficientNet-B0
+
+Dataset:
+Train       : 760
+Validation  : 178
+Test        : 172
+
+Classes:
+24
+
+Best epoch:
+21
+
+Best validation Macro F1:
+0.6565
+
+Test Accuracy:
+0.6628
+
+Test Macro Precision:
+0.5893
+
+Test Macro Recall:
+0.5906
+
+Test Macro F1:
+0.5758
+
+STATUS:
+TRAINING COMPLETE

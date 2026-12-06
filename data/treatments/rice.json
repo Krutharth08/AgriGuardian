@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "crop": "Rice",
+  "entries": [
+    {
+      "id": "rice.leaf_sheath_blight.carbendazim.50_wp",
+      "type": "chemical",
+      "target_condition": "Leaf Sheath Blight",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Carbendazim",
+        "formulation": "50 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 500,
+        "max": 500,
+        "unit": "g/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University, Dept. of Plant Pathology (P. Renukadevi, S. Nakkeeran, D. Alice)",
+          "publisher_type": "SAU",
+          "title": "Management of diseases of important Agriculture Crops of Tamil Nadu",
+          "url": "https://agritech.tnau.ac.in/pdf/8.pdf",
+          "accessed_on": "2026-12-03",
+          "section": "Rice - 4. Sheath blight (Rhizoctonia solani), chemical management, p.251"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source states a single value; stored as min = max (no range invented). Source line: 'Carbendazim 50 WP @ 500g/ha'. Assumes model label 'Leaf Sheath Blight' = rice sheath blight (R. solani); reviewer to confirm. PHI and water volume not stated in source. No CIB&RC/DPPQS drone approval found for this product/target, so approved_for_drone=false. Check current CIB&RC label for this crop/target before verifying."
+      }
+    },
+    {
+      "id": "rice.bacterial_leaf_blight.copper_hydroxide.77_wp",
+      "type": "chemical",
+      "target_condition": "Bacterial Leaf Blight",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Copper hydroxide",
+        "formulation": "77 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1.25,
+        "max": 1.25,
+        "unit": "kg/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University, Dept. of Plant Pathology (P. Renukadevi, S. Nakkeeran, D. Alice)",
+          "publisher_type": "SAU",
+          "title": "Management of diseases of important Agriculture Crops of Tamil Nadu",
+          "url": "https://agritech.tnau.ac.in/pdf/8.pdf",
+          "accessed_on": "2026-12-03",
+          "section": "Rice - 9. Bacterial leaf blight (Xanthomonas oryzae pv oryzae), p.253"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source states a single value; stored as min = max (no range invented). Source: two sprays at 30 DAP and 45 DAP. PHI and water volume not stated in source. No CIB&RC/DPPQS drone approval found for this product/target, so approved_for_drone=false. Check current CIB&RC label for this crop/target before verifying."
+      }
+    },
+    {
+      "id": "rice.false_smut.propiconazole.25_ec",
+      "type": "chemical",
+      "target_condition": "False Smut",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Propiconazole",
+        "formulation": "25 EC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 500,
+        "max": 500,
+        "unit": "ml/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University, Dept. of Plant Pathology (P. Renukadevi, S. Nakkeeran, D. Alice)",
+          "publisher_type": "SAU",
+          "title": "Management of diseases of important Agriculture Crops of Tamil Nadu",
+          "url": "https://agritech.tnau.ac.in/pdf/8.pdf",
+          "accessed_on": "2026-12-03",
+          "section": "Rice - 6. False smut (Lakshmi Disease) (Ustilaginoidea virens), p.252"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source states a single value; stored as min = max (no range invented). Source: two sprayings at boot leaf and 50% flowering. PHI and water volume not stated in source. No CIB&RC/DPPQS drone approval found for this product/target, so approved_for_drone=false. Check current CIB&RC label for this crop/target before verifying."
+      }
+    },
+    {
+      "id": "rice.brown_spot.mancozeb.75_wp",
+      "type": "chemical",
+      "target_condition": "Brown Spot",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Mancozeb",
+        "formulation": "75 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1.5,
+        "max": 1.5,
+        "unit": "g/L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "ICAR-Central Rice Research Institute, Cuttack",
+          "publisher_type": "ICAR",
+          "title": "Agro-Advisory Service: Strategies for First Fortnight of August, 2026",
+          "url": "https://icar-crri.in/wp-content/uploads/2026/08/AAS_August-_2026_I_English.pdf",
+          "accessed_on": "2026-12-03",
+          "section": "Transplanted Rice - brown spot"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source states a single value; stored as min = max (no range invented). Source sentence lists 'Mancozeb 75 WP or Carbendazim 64% + Mancozeb 8% 75WP ... @ 1.5 g per litre of water'; the 1.5 g/L reads as applying to both products - reviewer to confirm it applies to Mancozeb 75 WP. Seasonal agro-advisory (Aug 2026). PHI and water volume not stated in source. No CIB&RC/DPPQS drone approval found for this product/target, so approved_for_drone=false. Check current CIB&RC label for this crop/target before verifying."
+      }
+    },
+    {
+      "id": "rice.yellow_stem_borer.chlorantraniliprole.18_5_sc",
+      "type": "chemical",
+      "target_condition": "Yellow Stem Borer",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Chlorantraniliprole",
+        "formulation": "18.5 SC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 150,
+        "max": 150,
+        "unit": "ml/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "ICAR-National Rice Research Institute, Cuttack",
+          "publisher_type": "ICAR",
+          "title": "Integrated Pest Management Strategies for Rice (Technology Brief No. 6, Sept 2019)",
+          "url": "https://krishi.icar.gov.in/jspui/bitstream/123456789/44422/1/TB6_Integrated%20Pest%20Management_SD%20Mahapatra.pdf",
+          "accessed_on": "2026-12-03",
+          "section": "Yellow stem borer - reproductive stage spray"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source states a single value; stored as min = max (no range invented). ICAR-CRRI Aug 2026 advisory gives 60 ml/acre for the same product; not converted or merged. PHI and water volume not stated in source. No CIB&RC/DPPQS drone approval found for this product/target, so approved_for_drone=false. Check current CIB&RC label for this crop/target before verifying."
+      }
+    },
+    {
+      "id": "rice.leaf_folder.chlorantraniliprole.18_5_sc",
+      "type": "chemical",
+      "target_condition": "Leaf Folder",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Chlorantraniliprole",
+        "formulation": "18.5 SC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 150,
+        "max": 150,
+        "unit": "ml/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "ICAR-National Rice Research Institute, Cuttack",
+          "publisher_type": "ICAR",
+          "title": "Integrated Pest Management Strategies for Rice (Technology Brief No. 6, Sept 2019)",
+          "url": "https://krishi.icar.gov.in/jspui/bitstream/123456789/44422/1/TB6_Integrated%20Pest%20Management_SD%20Mahapatra.pdf",
+          "accessed_on": "2026-12-03",
+          "section": "Leaf folder - reproductive stage spray"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source states a single value; stored as min = max (no range invented). Source gives 3 ml/10 lit at vegetative stage (not stored; unit not in schema and conversion not allowed). PHI and water volume not stated in source. No CIB&RC/DPPQS drone approval found for this product/target, so approved_for_drone=false. Check current CIB&RC label for this crop/target before verifying."
+      }
+    }
+  ]
+}

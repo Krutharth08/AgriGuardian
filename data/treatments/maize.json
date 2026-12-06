@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "crop": "Maize",
+  "entries": [
+    {
+      "id": "maize.turcicum_leaf_blight.mancozeb.75_wp",
+      "type": "chemical",
+      "target_condition": "Turcicum Leaf Blight",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Mancozeb",
+        "formulation": "75% WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1.5,
+        "max": 2,
+        "unit": "kg/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "ICAR-Indian Institute of Maize Research",
+          "publisher_type": "ICAR",
+          "title": "Disease management - Leaf Blight diseases (Turcicum leaf blight & Maydis leaf blight) - Control measures",
+          "url": "https://iimr.icar.gov.in/?p=1223",
+          "accessed_on": "2026-12-03",
+          "section": "Leaf Blight diseases (Turcicum leaf blight & Maydis leaf blight) - Control measures"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Mancozeb75%WP @1.5-2kg/ha' (range as stated). Source covers Turcicum and Maydis leaf blight together. PHI and water volume not stated in source. No CIB&RC/DPPQS drone approval found for this product/target, so approved_for_drone=false. Check current CIB&RC label for this crop/target before verifying."
+      }
+    },
+    {
+      "id": "maize.maydis_leaf_blight.mancozeb.75_wp",
+      "type": "chemical",
+      "target_condition": "Maydis Leaf Blight",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Mancozeb",
+        "formulation": "75% WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1.5,
+        "max": 2,
+        "unit": "kg/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "ICAR-Indian Institute of Maize Research",
+          "publisher_type": "ICAR",
+          "title": "Disease management - Leaf Blight diseases (Turcicum leaf blight & Maydis leaf blight) - Control measures",
+          "url": "https://iimr.icar.gov.in/?p=1223",
+          "accessed_on": "2026-12-03",
+          "section": "Leaf Blight diseases (Turcicum leaf blight & Maydis leaf blight) - Control measures"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Mancozeb75%WP @1.5-2kg/ha' (range as stated). Source covers Turcicum and Maydis leaf blight together. PHI and water volume not stated in source. No CIB&RC/DPPQS drone approval found for this product/target, so approved_for_drone=false. Check current CIB&RC label for this crop/target before verifying."
+      }
+    },
+    {
+      "id": "maize.fall_armyworm.spinetoram.11_7_sc",
+      "type": "chemical",
+      "target_condition": "Fall Armyworm",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Spinetoram",
+        "formulation": "11.7% SC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 0.5,
+        "max": 0.5,
+        "unit": "ml/L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "ICAR-Central Coastal Agricultural Research Institute, Old Goa",
+          "publisher_type": "ICAR",
+          "title": "Integrated Management of invasive Fall armyworm Spodoptera frugiperda (Extension Folder No. 111, 2023)",
+          "url": "https://ccari.icar.gov.in/Extension%20Folder%20No.%20111.pdf",
+          "accessed_on": "2026-12-03",
+          "section": "Mid- to late-whorl stage"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source states a single value; stored as min = max (no range invented). Mid- to late-whorl stage; source advises against insecticides at tasseling/post-tasseling. PHI and water volume not stated in source. No CIB&RC/DPPQS drone approval found for this product/target, so approved_for_drone=false. Check current CIB&RC label for this crop/target before verifying."
+      }
+    }
+  ]
+}

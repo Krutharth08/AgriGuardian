@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import unittest
+from time import sleep
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -18,6 +19,7 @@ from database.session import SessionLocal
 ROOT = Path(__file__).resolve().parents[1]
 API = os.getenv("AGRIGUARDIAN_TEST_API", "http://127.0.0.1:8000").rstrip("/")
 FRONTEND = os.getenv("AGRIGUARDIAN_TEST_FRONTEND", "http://127.0.0.1:4173").rstrip("/")
+ACCESS_TOKEN = os.getenv("AGRIGUARDIAN_TEST_ACCESS_TOKEN")
 REAL_CROP_IMAGE = ROOT / "datasets/raw/icAR/Rice/Insect-pests/08_Yellow_stem_borer/9e9eab8e-f20f-4032-b14d-31d8bace0c2a.Jpg"
 MAX_BYTES = 10 * 1024 * 1024
 
@@ -77,29 +79,53 @@ class LiveAIIntegrationTests(unittest.TestCase):
             self.assertEqual(result["top_predictions"], [])
 
     def test_invalid_image_rejected(self):
+        if not ACCESS_TOKEN:
+            self.skipTest("Set AGRIGUARDIAN_TEST_ACCESS_TOKEN to a real Supabase session token for protected API tests.")
         body, content_type = multipart_image(b"not an image")
         code, payload, _ = http_request(
-            f"{API}/api/v1/analyses", "POST", body, {"Content-Type": content_type}
+            f"{API}/api/v1/analyses", "POST", body, {"Content-Type": content_type, "Authorization": f"Bearer {ACCESS_TOKEN}"}
         )
         self.assertEqual(code, 400, payload)
         self.assertIn(b"decodable", payload)
 
     def test_oversized_image_rejected(self):
+        if not ACCESS_TOKEN:
+            self.skipTest("Set AGRIGUARDIAN_TEST_ACCESS_TOKEN to a real Supabase session token for protected API tests.")
         body, content_type = multipart_image(b"x" * (MAX_BYTES + 1), "image/png")
         code, payload, _ = http_request(
-            f"{API}/api/v1/analyses", "POST", body, {"Content-Type": content_type}
+            f"{API}/api/v1/analyses", "POST", body, {"Content-Type": content_type, "Authorization": f"Bearer {ACCESS_TOKEN}"}
         )
         self.assertEqual(code, 413, payload)
 
     def test_api_endpoint_and_postgres_persistence_with_real_image(self):
+        if not ACCESS_TOKEN:
+            self.skipTest("Set AGRIGUARDIAN_TEST_ACCESS_TOKEN to a real Supabase session token for protected API tests.")
         # Simulate browser multipart metadata that says PNG for valid JPEG bytes.
         # The server must validate the decoded image format and store it as JPEG.
         body, content_type = multipart_image(REAL_CROP_IMAGE.read_bytes(), "image/png")
         code, raw, _ = http_request(
-            f"{API}/api/v1/analyses", "POST", body, {"Content-Type": content_type}
+            f"{API}/api/v1/analyses", "POST", body, {"Content-Type": content_type, "Authorization": f"Bearer {ACCESS_TOKEN}"}
         )
-        self.assertEqual(code, 201, raw)
-        payload = json.loads(raw)
+        self.assertEqual(code, 202, raw)
+        queued = json.loads(raw)
+        self.assertEqual(queued["status"], "QUEUED")
+        self.assertTrue(queued["job_id"])
+        payload = None
+        for _ in range(120):
+            job_code, job_raw, _ = http_request(
+                f"{API}/api/v1/jobs/{queued['job_id']}",
+                headers={"Authorization": f"Bearer {ACCESS_TOKEN}"},
+            )
+            self.assertEqual(job_code, 200, job_raw)
+            job = json.loads(job_raw)
+            if job["status"] == "COMPLETED":
+                payload = job["result"]
+                break
+            if job["status"] == "FAILED":
+                self.fail(f"Inference job failed: {job['error']}")
+            sleep(0.5)
+        self.assertIsNotNone(payload, "Inference job did not complete within one minute")
+        self.assertEqual(payload["analysis_id"], queued["analysis_id"])
         self.assertEqual(payload["status"], "completed")
         self.assertIn(payload["health_status"], {"healthy", "unhealthy", "uncertain"})
         self.assertIn(payload["model"]["version"], {"V2", "V2 + V2.1"})
@@ -136,6 +162,12 @@ class LiveAIIntegrationTests(unittest.TestCase):
         self.assertEqual(body["models"]["condition_classifier"], "ready")
         self.assertIn("cuda_available", body)
 
+    def test_user_data_routes_require_authentication(self):
+        for path in ("/api/v1/users/me", "/api/v1/farms", "/api/v1/crops", "/api/v1/analyses"):
+            with self.subTest(path=path):
+                code, payload, _ = http_request(f"{API}{path}")
+                self.assertEqual(code, 401, payload)
+
     def test_cors_allows_local_frontend_without_credentials(self):
         code, _, headers = http_request(
             f"{API}/api/v1/analyses",
@@ -153,12 +185,14 @@ class LiveAIIntegrationTests(unittest.TestCase):
         code, page, _ = http_request(f"{FRONTEND}/?mode=live&api={API}")
         self.assertEqual(code, 200)
         self.assertIn(b"app.js", page)
-        code, app_js, _ = http_request(f"{FRONTEND}/app.js?v=live2")
+        code, app_js, _ = http_request(f"{FRONTEND}/app.js?v=auth2")
         self.assertEqual(code, 200)
         self.assertIn(b"Uploading image", app_js)
-        code, api_js, _ = http_request(f"{FRONTEND}/api.js?v=live2")
+        code, api_js, _ = http_request(f"{FRONTEND}/api.js?v=auth2")
         self.assertEqual(code, 200)
         self.assertIn(b"/api/v1/analyses", api_js)
+        self.assertIn(b"body.append('image', file, file.name)", api_js)
+        self.assertIn(b"/auth/v1/authorize", api_js)
 
 
 if __name__ == "__main__":

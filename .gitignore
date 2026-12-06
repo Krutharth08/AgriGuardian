@@ -3,8 +3,10 @@
 __pycache__/
 *.pyc
 
-# Environment
+# Environment (`vercel env pull` / `vercel link` write .env.local with live database credentials)
 .env
+.env.*
+!.env.example
 
 # IDE
 .vscode/
@@ -39,6 +41,7 @@ models/experiments/*
 *.sqlite
 *.sqlite3
 /uploads/analyses/
+/uploads/drone/
 
 # Node / frontend dependencies
 node_modules/
@@ -56,3 +59,5 @@ service-account*.json
 *.tmp
 *.temp
 *.bak
+/logs/
+.vercel/

@@ -1,0 +1,20 @@
+{
+  "recipe": {
+    "backbone": "efficientnet_b0",
+    "epochs": 25,
+    "patience": 6,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "batch_size": 32,
+    "label_smoothing": 0.05
+  },
+  "classes": [
+    "Healthy",
+    "Unhealthy"
+  ],
+  "best_epoch": 3,
+  "best_validation_macro_f1": 0.8665146909827761,
+  "train_rows": 2373,
+  "validation_rows": 527,
+  "device": "cuda"
+}

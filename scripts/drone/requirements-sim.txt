@@ -1,0 +1,5 @@
+# SITL-only dependencies for scripts/drone/sitl_run_mission.py (not needed by the API).
+# The script talks only to a simulator (PX4 SITL + Gazebo) on localhost.
+# mavsdk 3.17.4 is the last gRPC-based MAVSDK-Python under the "mavsdk" name; v4+ is a
+# different (native) API. The same code is published as "mavsdk-grpc" (import mavsdk_grpc).
+mavsdk==3.17.4

@@ -1,0 +1,59 @@
+2026-11-24T07:33:38+00:00 Device: NVIDIA GeForce RTX 5060 Laptop GPU; torch 2.14.1+cu132
+2026-11-24T07:33:38+00:00 Caching 2875 resized training/validation images (one-time)
+2026-11-24T07:33:40+00:00   cached 250/2875
+2026-11-24T07:33:42+00:00   cached 500/2875
+2026-11-24T07:33:44+00:00   cached 750/2875
+2026-11-24T07:33:45+00:00   cached 1000/2875
+2026-11-24T07:33:47+00:00   cached 1250/2875
+2026-11-24T07:33:47+00:00   cached 1500/2875
+2026-11-24T07:33:47+00:00   cached 1750/2875
+2026-11-24T07:33:49+00:00   cached 2000/2875
+2026-11-24T07:33:49+00:00   cached 2250/2875
+2026-11-24T07:33:51+00:00   cached 2500/2875
+2026-11-24T07:33:52+00:00   cached 2750/2875
+2026-11-24T07:33:52+00:00 [health_gate] train=2373 val=527 classes=2 recipe={'backbone': 'efficientnet_b0', 'epochs': 25, 'patience': 6, 'lr': 0.0003, 'weight_decay': 0.0001, 'batch_size': 32, 'label_smoothing': 0.05}
+2026-11-24T07:34:16+00:00 [health_gate] epoch 01 loss=0.4995 val_macro_f1=0.8304 val_acc=0.8406 (23s)
+2026-11-24T07:34:22+00:00 [health_gate] epoch 02 loss=0.3819 val_macro_f1=0.8499 val_acc=0.8577 (6s)
+2026-11-24T07:34:28+00:00 [health_gate] epoch 03 loss=0.3337 val_macro_f1=0.8665 val_acc=0.8748 (6s)
+2026-11-24T07:34:35+00:00 [health_gate] epoch 04 loss=0.3007 val_macro_f1=0.8600 val_acc=0.8672 (7s)
+2026-11-24T07:34:41+00:00 [health_gate] epoch 05 loss=0.2708 val_macro_f1=0.8631 val_acc=0.8691 (7s)
+2026-11-24T07:34:48+00:00 [health_gate] epoch 06 loss=0.2522 val_macro_f1=0.8630 val_acc=0.8710 (7s)
+2026-11-24T07:34:54+00:00 [health_gate] epoch 07 loss=0.2413 val_macro_f1=0.8466 val_acc=0.8558 (6s)
+2026-11-24T07:35:01+00:00 [health_gate] epoch 08 loss=0.2344 val_macro_f1=0.8475 val_acc=0.8577 (7s)
+2026-11-24T07:35:07+00:00 [health_gate] epoch 09 loss=0.2169 val_macro_f1=0.8632 val_acc=0.8748 (6s)
+2026-11-24T07:35:07+00:00 [health_gate] early stop at epoch 9; best epoch 3
+2026-11-24T07:35:07+00:00 [health_gate] done: best validation Macro F1 0.8665 at epoch 3
+2026-11-24T07:35:25+00:00 [health_gate] test_v2_frozen: production macro F1 0.7557 acc 0.8364 | v3 macro F1 0.7084 acc 0.7745 (n=275)
+2026-11-24T07:35:36+00:00 [health_gate] test_external: production macro F1 0.6683 acc 0.6769 | v3 macro F1 0.9535 acc 0.9538 (n=260)
+2026-11-24T07:35:36+00:00 [health_gate] deployable: False
+2026-11-24T07:35:36+00:00 Caching 955 resized training/validation images (one-time)
+2026-11-24T07:35:38+00:00   cached 250/955
+2026-11-24T07:35:39+00:00   cached 500/955
+2026-11-24T07:35:40+00:00   cached 750/955
+2026-11-24T07:35:42+00:00 [condition_classifier] train=1763 val=359 classes=24 recipe={'backbone': 'convnext_tiny', 'epochs': 30, 'patience': 7, 'lr': 0.0003, 'weight_decay': 0.0001, 'batch_size': 16, 'label_smoothing': 0.1}
+2026-11-24T07:36:06+00:00 [condition_classifier] epoch 01 loss=2.7254 val_macro_f1=0.4726 val_acc=0.5710 (24s)
+2026-11-24T07:36:13+00:00 [condition_classifier] epoch 02 loss=2.0484 val_macro_f1=0.5985 val_acc=0.6880 (7s)
+2026-11-24T07:36:21+00:00 [condition_classifier] epoch 03 loss=1.7508 val_macro_f1=0.6244 val_acc=0.6908 (7s)
+2026-11-24T07:36:28+00:00 [condition_classifier] epoch 04 loss=1.6268 val_macro_f1=0.6670 val_acc=0.7214 (7s)
+2026-11-24T07:36:35+00:00 [condition_classifier] epoch 05 loss=1.4749 val_macro_f1=0.6884 val_acc=0.7354 (7s)
+2026-11-24T07:36:42+00:00 [condition_classifier] epoch 06 loss=1.3576 val_macro_f1=0.6669 val_acc=0.7437 (7s)
+2026-11-24T07:36:50+00:00 [condition_classifier] epoch 07 loss=1.3316 val_macro_f1=0.6783 val_acc=0.7604 (7s)
+2026-11-24T07:36:57+00:00 [condition_classifier] epoch 08 loss=1.2667 val_macro_f1=0.7125 val_acc=0.7799 (7s)
+2026-11-24T07:37:04+00:00 [condition_classifier] epoch 09 loss=1.2085 val_macro_f1=0.6938 val_acc=0.7549 (7s)
+2026-11-24T07:37:11+00:00 [condition_classifier] epoch 10 loss=1.1814 val_macro_f1=0.7138 val_acc=0.7744 (7s)
+2026-11-24T07:37:18+00:00 [condition_classifier] epoch 11 loss=1.1506 val_macro_f1=0.6892 val_acc=0.7632 (7s)
+2026-11-24T07:37:26+00:00 [condition_classifier] epoch 12 loss=1.1244 val_macro_f1=0.7424 val_acc=0.7994 (7s)
+2026-11-24T07:37:33+00:00 [condition_classifier] epoch 13 loss=1.1054 val_macro_f1=0.7483 val_acc=0.7967 (7s)
+2026-11-24T07:37:40+00:00 [condition_classifier] epoch 14 loss=1.0839 val_macro_f1=0.7443 val_acc=0.8106 (7s)
+2026-11-24T07:37:47+00:00 [condition_classifier] epoch 15 loss=1.0756 val_macro_f1=0.7411 val_acc=0.8050 (7s)
+2026-11-24T07:37:54+00:00 [condition_classifier] epoch 16 loss=1.0766 val_macro_f1=0.7340 val_acc=0.8078 (7s)
+2026-11-24T07:38:02+00:00 [condition_classifier] epoch 17 loss=1.0630 val_macro_f1=0.7317 val_acc=0.8078 (7s)
+2026-11-24T07:38:09+00:00 [condition_classifier] epoch 18 loss=1.0561 val_macro_f1=0.7434 val_acc=0.8022 (7s)
+2026-11-24T07:38:16+00:00 [condition_classifier] epoch 19 loss=1.0542 val_macro_f1=0.7441 val_acc=0.8217 (7s)
+2026-11-24T07:38:23+00:00 [condition_classifier] epoch 20 loss=1.0354 val_macro_f1=0.7419 val_acc=0.8217 (7s)
+2026-11-24T07:38:23+00:00 [condition_classifier] early stop at epoch 20; best epoch 13
+2026-11-24T07:38:23+00:00 [condition_classifier] done: best validation Macro F1 0.7483 at epoch 13
+2026-11-24T07:38:40+00:00 [condition_classifier] test_v2_frozen: production macro F1 0.6165 acc 0.7093 | v3 macro F1 0.5550 acc 0.6395 (n=172)
+2026-11-24T07:38:51+00:00 [condition_classifier] test_external: production macro F1 0.0930 acc 0.2875 | v3 macro F1 0.2569 acc 0.8583 (n=240)
+2026-11-24T07:38:51+00:00 [condition_classifier] deployable: False
+2026-11-24T07:38:51+00:00 ALL DONE

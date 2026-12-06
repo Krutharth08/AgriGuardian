@@ -1,0 +1,15 @@
+# Test and offline ML tooling. The API does not need these at runtime.
+-r requirements.txt
+
+# Optional runner; the tests are plain unittest and also run with
+# `python -m unittest discover -s tests`.
+pytest
+
+# Used by scripts/training and scripts/dataset (versions from the existing .venv).
+numpy==2.5.2
+pandas==3.0.6
+scikit-learn==1.9.1
+tqdm==4.70.1
+
+# scripts/aerial (aerial spot model) and the video tests need no packages beyond
+# requirements.txt (torch, torchvision, numpy, pillow, and av/PyAV for video).

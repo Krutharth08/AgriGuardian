@@ -1,0 +1,28 @@
+2026-12-03T03:11:33+00:00 device NVIDIA GeForce RTX 5060 Laptop GPU 8.0 GB; torch 2.14.1+cu132
+2026-12-03T03:11:38+00:00 train=172 val=29 images; positive pixel fraction 0.0492; pos_weight 19.33
+2026-12-03T03:12:23+00:00 epoch 001 loss 1.5342 val_pixel_iou@0.5 0.2159 (0.8 min)
+2026-12-03T03:13:16+00:00 epoch 002 loss 1.2434 val_pixel_iou@0.5 0.2445 (1.6 min)
+2026-12-03T03:14:08+00:00 epoch 003 loss 1.1164 val_pixel_iou@0.5 0.3156 (2.5 min)
+2026-12-03T03:15:00+00:00 epoch 004 loss 1.0554 val_pixel_iou@0.5 0.3380 (3.4 min)
+2026-12-03T03:15:54+00:00 epoch 005 loss 0.9839 val_pixel_iou@0.5 0.2867 (4.3 min)
+2026-12-03T03:16:45+00:00 epoch 006 loss 0.9998 val_pixel_iou@0.5 0.3016 (5.1 min)
+2026-12-03T03:17:36+00:00 epoch 007 loss 0.9536 val_pixel_iou@0.5 0.2912 (6.0 min)
+2026-12-03T03:18:27+00:00 epoch 008 loss 0.8946 val_pixel_iou@0.5 0.3564 (6.8 min)
+2026-12-03T03:19:23+00:00 epoch 009 loss 0.9698 val_pixel_iou@0.5 0.4192 (7.7 min)
+2026-12-03T03:20:17+00:00 epoch 010 loss 0.8937 val_pixel_iou@0.5 0.2824 (8.7 min)
+2026-12-03T03:21:11+00:00 epoch 011 loss 0.8278 val_pixel_iou@0.5 0.3492 (9.6 min)
+2026-12-03T03:22:06+00:00 epoch 012 loss 0.8306 val_pixel_iou@0.5 0.3173 (10.5 min)
+2026-12-03T03:23:01+00:00 epoch 013 loss 0.7981 val_pixel_iou@0.5 0.3599 (11.4 min)
+2026-12-03T03:23:55+00:00 epoch 014 loss 0.7982 val_pixel_iou@0.5 0.3876 (12.3 min)
+2026-12-03T03:24:49+00:00 epoch 015 loss 0.7783 val_pixel_iou@0.5 0.3753 (13.2 min)
+2026-12-03T03:25:42+00:00 epoch 016 loss 0.7309 val_pixel_iou@0.5 0.3493 (14.1 min)
+2026-12-03T03:26:35+00:00 epoch 017 loss 0.6764 val_pixel_iou@0.5 0.3980 (15.0 min)
+2026-12-03T03:27:27+00:00 epoch 018 loss 0.6938 val_pixel_iou@0.5 0.3697 (15.8 min)
+2026-12-03T03:28:19+00:00 epoch 019 loss 0.6615 val_pixel_iou@0.5 0.3696 (16.7 min)
+2026-12-03T03:29:11+00:00 epoch 020 loss 0.6542 val_pixel_iou@0.5 0.3427 (17.5 min)
+2026-12-03T03:30:04+00:00 epoch 021 loss 0.6558 val_pixel_iou@0.5 0.3841 (18.4 min)
+2026-12-03T03:30:05+00:00 best validation pixel IoU 0.4192 at epoch 9
+2026-12-03T03:30:16+00:00 pre-registered: threshold 0.14 band [0.065, 0.215] gsd_range None (highest precision with validation recall >= 0.85)
+2026-12-03T03:30:19+00:00 evaluating 156 frozen test images at threshold 0.14, band [0.065, 0.215]
+2026-12-03T03:30:28+00:00 test: recall 0.8971 precision 0.5495 pixel IoU 0.0231 abstention 0.2436 (patches 156, positives 80)
+2026-12-03T03:30:28+00:00 releasable=False because: patch_precision 0.5495 vs bar 0.6; pixel_iou_positive 0.0231 vs bar 0.5; abstention_rate 0.2436 vs bar 0.2; no Indian-field test set meets recall >= 0.80 with enough positive patches; training GSD unknown, so the input GSD range cannot be enforced

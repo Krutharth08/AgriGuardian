@@ -1,0 +1,268 @@
+"""Curated treatment knowledge base loader and validator (spec §D.6, §E.2).
+
+- Reads `data/treatments/*.json` (except schema.json) from AGRIGUARDIAN_TREATMENT_KB_DIR.
+- Validates each file against `schema.json` plus semantic rules the schema cannot
+  express (label_dose min <= max, unique ids, id prefix = crop slug).
+- Invalid entries are excluded and logged; they never crash the API.
+- Reloads when any file's mtime/size changes (checked on every access, cheap stat calls).
+- `kb_version` = SHA-256 over the sorted file bytes.
+- Only entries whose review.status == "verified" are ever served to users.
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import logging
+import os
+import re
+import threading
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+
+logger = logging.getLogger("agriguardian.treatment_kb")
+ROOT = Path(__file__).resolve().parents[3]
+NO_VERIFIED_MESSAGE = "No verified recommendation — contact your local KVK/agriculture officer."
+OPERATOR_DOSE_SENTENCE = "Final dose is set by the licensed operator according to the label and SOP."
+
+
+def kb_dir() -> Path:
+    path = Path(os.getenv("AGRIGUARDIAN_TREATMENT_KB_DIR", "data/treatments"))
+    return path if path.is_absolute() else ROOT / path
+
+
+def slug(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", value.strip().lower()).strip("_")
+
+
+@dataclass
+class KBEntry:
+    crop: str
+    file_name: str
+    file_sha256: str
+    data: dict
+
+    @property
+    def product_key(self) -> str:
+        return self.data["id"]
+
+    @property
+    def verified(self) -> bool:
+        return self.data["review"]["status"] == "verified"
+
+
+@dataclass
+class KBState:
+    signature: tuple = ()
+    version: str = hashlib.sha256(b"").hexdigest()
+    entries: dict[str, KBEntry] = field(default_factory=dict)
+    invalid: list[dict] = field(default_factory=list)
+
+
+def _load_schema(directory: Path) -> dict | None:
+    schema_path = directory / "schema.json"
+    if not schema_path.is_file():
+        # Fall back to the schema shipped with the repository.
+        schema_path = ROOT / "data/treatments/schema.json"
+    try:
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        return schema
+    except Exception:  # noqa: BLE001 - a broken schema must not crash the API
+        logger.exception("Treatment KB schema could not be loaded; no entries will be served")
+        return None
+
+
+def validate_document(document, schema: dict) -> tuple[list[dict], list[dict]]:
+    """Return (valid_entries, invalid) for one parsed KB file.
+
+    A file whose top level is invalid yields no entries. Each entry is validated
+    on its own so one bad entry does not hide the others.
+    """
+    validator = Draft202012Validator(schema)
+    invalid: list[dict] = []
+    if not isinstance(document, dict):
+        return [], [{"id": None, "errors": ["file must be a JSON object"]}]
+    top = dict(document)
+    entries = top.get("entries") if isinstance(top.get("entries"), list) else None
+    top["entries"] = []
+    top_errors = [error.message for error in validator.iter_errors(top)]
+    if top_errors or entries is None:
+        return [], [{"id": None, "errors": top_errors or ["entries must be a list"]}]
+    entry_validator = Draft202012Validator({"$schema": schema.get("$schema"), "$defs": schema["$defs"], "$ref": "#/$defs/entry"})
+    crop_slug = slug(top["crop"])
+    valid: list[dict] = []
+    for entry in entries:
+        entry_id = entry.get("id") if isinstance(entry, dict) else None
+        errors = [f"{'/'.join(map(str, error.absolute_path)) or '(entry)'}: {error.message}"
+                  for error in entry_validator.iter_errors(entry)]
+        if not errors:
+            dose = entry.get("label_dose")
+            if dose and dose["min"] > dose["max"]:
+                errors.append("label_dose: min is greater than max")
+            if not entry["id"].startswith(crop_slug + "."):
+                errors.append(f"id must start with the crop slug '{crop_slug}.'")
+            for source in entry["sources"]:
+                if not source["url"].startswith("https://"):
+                    errors.append("sources: url must be https")
+        if errors:
+            invalid.append({"id": entry_id, "errors": errors})
+        else:
+            valid.append(entry)
+    return valid, invalid
+
+
+class TreatmentKB:
+    def __init__(self, directory: Path | None = None) -> None:
+        self._directory = directory
+        self._lock = threading.Lock()
+        self._state = KBState(signature=("<unloaded>",))
+
+    @property
+    def directory(self) -> Path:
+        return self._directory or kb_dir()
+
+    def _files(self) -> list[Path]:
+        directory = self.directory
+        if not directory.is_dir():
+            return []
+        return sorted(path for path in directory.glob("*.json") if path.name != "schema.json" and path.is_file())
+
+    def _signature(self, files: list[Path]) -> tuple:
+        signature = [str(self.directory)]
+        for path in files:
+            try:
+                stat = path.stat()
+            except OSError:
+                continue
+            signature.append((path.name, stat.st_mtime_ns, stat.st_size))
+        schema = self.directory / "schema.json"
+        if schema.is_file():
+            stat = schema.stat()
+            signature.append(("schema.json", stat.st_mtime_ns, stat.st_size))
+        return tuple(signature)
+
+    def state(self) -> KBState:
+        files = self._files()
+        signature = self._signature(files)
+        with self._lock:
+            if signature != self._state.signature:
+                self._state = self._reload(files, signature)
+            return self._state
+
+    def _reload(self, files: list[Path], signature: tuple) -> KBState:
+        state = KBState(signature=signature)
+        schema = _load_schema(self.directory)
+        digest = hashlib.sha256()
+        for path in files:
+            try:
+                raw = path.read_bytes()
+            except OSError:
+                logger.exception("Treatment KB file unreadable: %s", path.name)
+                continue
+            digest.update(raw)
+            if schema is None:
+                continue
+            file_sha = hashlib.sha256(raw).hexdigest()
+            try:
+                document = json.loads(raw.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                state.invalid.append({"file": path.name, "id": None, "errors": [f"invalid JSON: {exc}"]})
+                logger.warning("Treatment KB file %s is not valid JSON; excluded", path.name)
+                continue
+            valid, invalid = validate_document(document, schema)
+            for item in invalid:
+                state.invalid.append({"file": path.name, **item})
+                logger.warning("Treatment KB entry excluded file=%s id=%s errors=%s", path.name, item.get("id"), item["errors"])
+            for entry in valid:
+                if entry["id"] in state.entries:
+                    state.invalid.append({"file": path.name, "id": entry["id"], "errors": ["duplicate id"]})
+                    logger.warning("Treatment KB duplicate id %s in %s; excluded", entry["id"], path.name)
+                    continue
+                state.entries[entry["id"]] = KBEntry(crop=document["crop"], file_name=path.name, file_sha256=file_sha, data=entry)
+        state.version = digest.hexdigest()
+        return state
+
+    # ---- queries (verified only unless stated) ----
+    @property
+    def version(self) -> str:
+        return self.state().version
+
+    def get(self, product_key: str, *, verified_only: bool = True) -> KBEntry | None:
+        entry = self.state().entries.get(product_key)
+        if entry is None or (verified_only and not entry.verified):
+            return None
+        return entry
+
+    def verified_for(self, crop: str, condition: str) -> list[KBEntry]:
+        crop_key, condition_key = crop.strip().casefold(), condition.strip().casefold()
+        return [
+            entry for entry in self.state().entries.values()
+            if entry.verified
+            and entry.crop.strip().casefold() == crop_key
+            and entry.data["target_condition"].casefold() == condition_key
+        ]
+
+    def verified_products(self, approved_for_drone: bool | None = None) -> list[KBEntry]:
+        return [
+            entry for entry in self.state().entries.values()
+            if entry.verified and entry.data["type"] == "chemical"
+            and (approved_for_drone is None or entry.data["approved_for_drone"] == approved_for_drone)
+        ]
+
+
+kb = TreatmentKB()
+
+
+def chemical_view(entry: KBEntry) -> dict:
+    data = entry.data
+    return {
+        "product_key": data["id"],
+        "active_ingredient": data["product"]["active_ingredient"],
+        "formulation": data["product"]["formulation"],
+        "trade_name": data["product"]["trade_name"],
+        "cib_rc_registration_no": data["product"]["cib_rc_registration_no"],
+        "label_dose": copy.deepcopy(data["label_dose"]),
+        "dose_text": dose_text(data["label_dose"]),
+        "phi_days": data.get("phi_days"),
+        "approved_for_drone": data["approved_for_drone"],
+        "drone_approval": copy.deepcopy(data["drone_approval"]),
+        "target_type": data["target_type"],
+        "sources": copy.deepcopy(data["sources"]),
+    }
+
+
+def non_chemical_view(entry: KBEntry) -> dict:
+    return {"id": entry.data["id"], "target_type": entry.data["target_type"],
+            "steps": list(entry.data["steps"]), "sources": copy.deepcopy(entry.data["sources"])}
+
+
+def _number(value: float) -> str:
+    return f"{value:g}"
+
+
+def dose_text(label_dose: dict) -> str:
+    """Label range exactly as stored, always followed by the operator sentence (rule A.3.9)."""
+    text = f"Label range: {_number(label_dose['min'])}–{_number(label_dose['max'])} {label_dose['unit']}"
+    if label_dose.get("water_volume_l_per_ha"):
+        text += f" in {_number(label_dose['water_volume_l_per_ha'])} L water/ha"
+    return f"{text}. {OPERATOR_DOSE_SENTENCE}"
+
+
+QUANTITY_UNITS = {"g/ha": "g", "ml/ha": "mL", "kg/ha": "kg", "L/ha": "L"}
+PER_LITRE_UNITS = {"g/L": "g", "ml/L": "mL"}
+
+
+def estimated_quantity(label_dose: dict, area_ha: float) -> dict:
+    """Upper-bound product quantity = field area × label max (an estimate for stocking, not a dose)."""
+    unit = label_dose["unit"]
+    value = None
+    out_unit = None
+    if unit in QUANTITY_UNITS:
+        value, out_unit = area_ha * label_dose["max"], QUANTITY_UNITS[unit]
+    elif unit in PER_LITRE_UNITS and label_dose.get("water_volume_l_per_ha"):
+        value, out_unit = area_ha * label_dose["water_volume_l_per_ha"] * label_dose["max"], PER_LITRE_UNITS[unit]
+    return {"value": round(value, 3) if value is not None else None, "unit": out_unit, "basis": "field_area × label max"}

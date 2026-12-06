@@ -1,0 +1,43 @@
+# Files never uploaded to Vercel (docs/deploy/VERCEL.md). Applies to `vercel deploy` and Git deployments.
+# Secrets and local environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+*.pem
+*.key
+
+# Local data, uploads, logs, caches
+/datasets/
+/uploads/
+/logs/
+*.log
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.sqlite
+*.sqlite3
+
+# Tests, training and local-only tooling (not used by the deployed API)
+/tests/
+/scripts/
+/Start_AgriGuardian.bat
+/docs/
+
+# Model weights are loaded from private Vercel Blob storage at runtime (AGRIGUARDIAN_MODEL_SOURCE=blob)
+*.pth
+*.pt
+*.onnx
+*.safetensors
+
+# Local dependency lists (CUDA/Windows). Vercel installs from pyproject.toml (CPU-only torch).
+/requirements.txt
+/requirements-dev.txt
+
+# Source maps
+*.map
+/Deploy_Vercel_Preview.bat
+.vercel/

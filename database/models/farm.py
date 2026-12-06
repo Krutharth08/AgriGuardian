@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, String
+from sqlalchemy import DateTime, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base import Base
@@ -13,6 +13,10 @@ class Farm(Base):
     id: Mapped[UUID] = mapped_column(
         primary_key=True,
         default=uuid4,
+    )
+
+    owner_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("users.id"), nullable=True, index=True
     )
 
     name: Mapped[str] = mapped_column(
@@ -46,7 +50,13 @@ class Farm(Base):
         nullable=False,
     )
 
+    archived_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
     fields: Mapped[list["Field"]] = relationship(
         back_populates="farm",
         cascade="all, delete-orphan",
     )
+    owner: Mapped["User | None"] = relationship(back_populates="farms")

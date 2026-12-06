@@ -28,19 +28,17 @@ cd "C:\Users\Krutharth's PC\AgriGuardian"
 python -m http.server 4173 --directory frontend
 ```
 
-Open the live app at:
-
-```text
-http://127.0.0.1:4173/?mode=live&api=http://127.0.0.1:8000
-```
+Open the app at `http://127.0.0.1:4173/` (the API address comes from `frontend/config.js`). Full setup, configuration and test commands are in `docs/SETUP.md`.
 
 Check OpenAPI and readiness at `http://127.0.0.1:8000/docs` and `http://127.0.0.1:8000/api/v1/health/ready`.
 
-Run the integration checks after both servers and PostgreSQL are running:
+Run the integration checks after both servers and PostgreSQL are running (see `docs/SETUP.md` for the access-token variable that enables the three authenticated cases):
 
 ```powershell
-python -m unittest tests.test_live_ai_inference -v
+python -m pytest tests/test_live_ai_inference.py -v
 ```
+
+Uploads are rejected when the bytes are not a decodable JPEG/PNG/WEBP (400), larger than 10 MB or 40 megapixels (413), or the notes exceed 5,000 characters (422). The original bytes are stored unchanged under the format detected from the file itself. A job that fails stores no prediction; the analysis record exposes only a generic `failure_reason`, and the exception detail stays in the server log.
 
 The endpoint accepts JPEG, PNG, or WEBP up to 10 MB; optional `field_id`, `crop_cycle_id`, and `notes`; and stores completed or failed model results with the related metadata. `GET /api/v1/health/ready` reports database, both model states, and CUDA state. Existing `POST /api/v1/analysis/disease` and farm/field/crop-cycle routes remain available.
 

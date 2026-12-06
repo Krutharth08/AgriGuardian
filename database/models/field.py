@@ -1,14 +1,18 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, ForeignKey, String
+from sqlalchemy import DateTime, ForeignKey, Index, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base import Base
+from database.geometry import Polygon4326
 
 
 class Field(Base):
     __tablename__ = "fields"
+    # Declared so Alembic autogenerate matches migration c7a61f39d204 and
+    # never proposes dropping the spatial index.
+    __table_args__ = (Index("ix_fields_boundary_gist", "boundary", postgresql_using="gist"),)
 
     id: Mapped[UUID] = mapped_column(
         primary_key=True,
@@ -43,10 +47,17 @@ class Field(Base):
         nullable=True,
     )
 
+    boundary: Mapped[dict | None] = mapped_column(Polygon4326(), nullable=True)
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=datetime.utcnow,
         nullable=False,
+    )
+
+    archived_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
     )
 
     farm: Mapped["Farm"] = relationship(

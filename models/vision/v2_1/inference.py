@@ -48,8 +48,12 @@ class V21ConditionClassifier:
                 f"V2.1 D checkpoint not found: {checkpoint}. "
                 "Run the reproduction command in docs/ml/v2_1_results.md first."
             )
-        state = torch.load(checkpoint, map_location="cpu", weights_only=False)
+        # Tensors and primitives only: a checkpoint can never run code when it is loaded (security review D-08).
+        state = torch.load(checkpoint, map_location="cpu", weights_only=True)
         self.class_names = list(state["class_names"])
+        # V3 checkpoints carry their own version tag; the original D checkpoint has none.
+        self.version = str(state.get("agriguardian_version") or "V2.1")
+        self.checkpoint_path = checkpoint
         if state.get("backbone") != "convnext_tiny" or state.get("auxiliary"):
             raise ValueError("Checkpoint is not the expected standalone D ConvNeXt-Tiny model.")
         self.model = _ConvNeXtConditionModel(len(self.class_names))

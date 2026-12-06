@@ -1,0 +1,31 @@
+# AgriGuardian API + inference runtime.
+# Pins are the versions found in the project's existing Windows .venv
+# (Python 3.14). The automated checks in this change were run on Linux,
+# Python 3.13, with newer patch releases of the same packages.
+#
+# PyTorch: the existing .venv uses CUDA 13.2 wheels (torch 2.14.1+cu132).
+# Install torch/torchvision first from the matching index, for example:
+#   pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu132
+# or, CPU only:
+#   pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cpu
+# then: pip install -r requirements.txt
+
+fastapi==0.142.2
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32
+pydantic==2.13.5
+pydantic-settings==2.15.0
+SQLAlchemy==2.1.3
+alembic==1.20.0
+psycopg[binary]==3.3.6
+httpx==0.28.1
+pillow==12.3.0
+torch==2.14.1
+torchvision==0.29.1
+
+# Drone spraying feature (docs/drone/PRODUCT_SPEC.md). Versions verified on Linux, Python 3.13.
+av==19.0.2            # PyAV: header probe in the API, frame decoding only in the drone worker
+shapely==2.2.0        # mission planner / spot map geometry
+numpy==2.5.2
+pywebpush==2.5.0      # optional Web Push (disabled unless VAPID_* env vars are set)
+jsonschema==4.26.0    # treatment knowledge base validation (data/treatments/schema.json)

@@ -1,0 +1,10 @@
+,Brinjal,Chilli,Maize,Mango,Papaya,Potato,Rice,Tomato,Other
+Brinjal,11,0,0,0,0,0,0,0,0
+Chilli,0,12,1,0,0,0,0,1,0
+Maize,0,0,68,0,0,0,2,0,0
+Mango,1,1,0,8,0,0,0,0,1
+Papaya,2,0,0,0,2,0,0,0,0
+Potato,1,1,0,0,0,10,0,0,1
+Rice,0,0,0,0,0,0,78,0,0
+Tomato,0,2,0,0,0,0,0,2,1
+Other,4,5,4,5,0,8,8,2,33

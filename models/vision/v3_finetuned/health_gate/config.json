@@ -1,0 +1,21 @@
+{
+  "recipe": {
+    "backbone": "efficientnet_b0",
+    "epochs": 20,
+    "patience": 6,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "batch_size": 32,
+    "label_smoothing": 0.05,
+    "init_from": "models/vision/v3/health_gate/best.pth"
+  },
+  "classes": [
+    "Healthy",
+    "Unhealthy"
+  ],
+  "best_epoch": 1,
+  "best_validation_macro_f1": 0.7303490540900612,
+  "train_rows": 1284,
+  "validation_rows": 276,
+  "device": "cuda"
+}

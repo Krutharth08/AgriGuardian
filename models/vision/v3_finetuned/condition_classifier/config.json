@@ -1,0 +1,43 @@
+{
+  "recipe": {
+    "backbone": "convnext_tiny",
+    "epochs": 25,
+    "patience": 7,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "batch_size": 16,
+    "label_smoothing": 0.1,
+    "init_from": "models/vision/v3/condition_classifier/best.pth"
+  },
+  "classes": [
+    "Anthracnose",
+    "Aphid",
+    "Bacterial Leaf Blight",
+    "Brown Spot",
+    "Curvularia Leaf Spot",
+    "Fall Armyworm",
+    "Fall Armyworm Symptoms",
+    "False Smut",
+    "Leaf Curl Virus",
+    "Leaf Folder",
+    "Leaf Miner",
+    "Leaf Sheath Blight",
+    "Maydis Leaf Blight",
+    "Mites",
+    "Mosaic Virus",
+    "Papaya Ring Spot Virus",
+    "Powdery Mildew",
+    "Rice Skipper",
+    "Shoot and Fruit Borer",
+    "Sorghum Downy Mildew",
+    "Thrips",
+    "Turcicum Leaf Blight",
+    "White Stem Borer",
+    "Yellow Stem Borer"
+  ],
+  "best_epoch": 5,
+  "best_validation_macro_f1": 0.6668676268109118,
+  "train_rows": 760,
+  "validation_rows": 178,
+  "device": "cuda"
+}

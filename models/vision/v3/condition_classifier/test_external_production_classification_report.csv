@@ -1,0 +1,28 @@
+,precision,recall,f1-score,support
+Anthracnose,0.01818181818181818,0.043478260869565216,0.02564102564102564,23.0
+Aphid,0.0,0.0,0.0,0.0
+Bacterial Leaf Blight,0.0,0.0,0.0,0.0
+Brown Spot,0.0,0.0,0.0,0.0
+Curvularia Leaf Spot,0.0,0.0,0.0,0.0
+Fall Armyworm,0.0,0.0,0.0,0.0
+Fall Armyworm Symptoms,0.0,0.0,0.0,0.0
+False Smut,0.0,0.0,0.0,0.0
+Leaf Curl Virus,0.5714285714285714,0.1702127659574468,0.26229508196721313,47.0
+Leaf Folder,0.0,0.0,0.0,0.0
+Leaf Miner,0.0,0.0,0.0,0.0
+Leaf Sheath Blight,0.0,0.0,0.0,0.0
+Maydis Leaf Blight,0.0,0.0,0.0,0.0
+Mites,0.0,0.0,0.0,30.0
+Mosaic Virus,0.2222222222222222,0.045454545454545456,0.07547169811320754,44.0
+Papaya Ring Spot Virus,0.28125,0.4864864864864865,0.3564356435643564,37.0
+Powdery Mildew,0.6956521739130435,0.8421052631578947,0.7619047619047619,19.0
+Rice Skipper,0.0,0.0,0.0,0.0
+Shoot and Fruit Borer,0.0,0.0,0.0,0.0
+Sorghum Downy Mildew,0.0,0.0,0.0,0.0
+Thrips,0.0,0.0,0.0,0.0
+Turcicum Leaf Blight,1.0,0.6,0.75,40.0
+White Stem Borer,0.0,0.0,0.0,0.0
+Yellow Stem Borer,0.0,0.0,0.0,0.0
+accuracy,0.2875,0.2875,0.2875,0.2875
+macro avg,0.11619728273940232,0.09115572174691411,0.09298950879960684,240.0
+weighted avg,0.4194864323227095,0.2875,0.3079278185302308,240.0

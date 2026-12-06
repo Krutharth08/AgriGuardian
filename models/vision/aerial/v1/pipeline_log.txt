@@ -1,0 +1,136 @@
+2026-12-03T02:31:59+00:00 pipeline start: detects=weed version=v1 python 3.14.7 on Windows 11
+2026-12-03T02:32:11+00:00 torch 2.14.1+cu132; CUDA available: True; GPU NVIDIA GeForce RTX 5060 Laptop GPU
+2026-12-03T02:32:11+00:00 repository C:\Users\Krutharth's PC\AgriGuardian (36 chars); free disk 775.1 GB
+2026-12-03T02:32:11+00:00 === stage fetch: fetch_aerial_datasets.py 
+2026-12-03T02:32:12+00:00   [fetch]   download error (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>); retry 1/5 in 10s
+2026-12-03T02:32:22+00:00   [fetch]   download error (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>); retry 2/5 in 20s
+2026-12-03T02:32:43+00:00   [fetch]   download error (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>); retry 3/5 in 40s
+2026-12-03T02:33:23+00:00   [fetch]   download error (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>); retry 4/5 in 80s
+2026-12-03T02:34:44+00:00   [fetch]   download error (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>); retry 5/5 in 160s
+2026-12-03T02:37:24+00:00   [fetch] [weedsgalore] FAILED: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+2026-12-03T02:37:25+00:00   [fetch] Downloading https://zenodo.org/records/6697343/files/CoFly-WeedDB.zip?download=1 -> datasets\raw\aerial\cofly\CoFly-WeedDB.zip (from byte 0 of 1,198,780,322)
+2026-12-03T02:37:41+00:00   [fetch]   CoFly-WeedDB.zip: 9 / 1,199 MB
+2026-12-03T02:37:58+00:00   [fetch]   CoFly-WeedDB.zip: 15 / 1,199 MB
+2026-12-03T02:38:15+00:00   [fetch]   CoFly-WeedDB.zip: 23 / 1,199 MB
+2026-12-03T02:38:30+00:00   [fetch]   CoFly-WeedDB.zip: 49 / 1,199 MB
+2026-12-03T02:38:45+00:00   [fetch]   CoFly-WeedDB.zip: 77 / 1,199 MB
+2026-12-03T02:39:00+00:00   [fetch]   CoFly-WeedDB.zip: 105 / 1,199 MB
+2026-12-03T02:39:16+00:00   [fetch]   CoFly-WeedDB.zip: 134 / 1,199 MB
+2026-12-03T02:39:31+00:00   [fetch]   CoFly-WeedDB.zip: 165 / 1,199 MB
+2026-12-03T02:39:47+00:00   [fetch]   CoFly-WeedDB.zip: 213 / 1,199 MB
+2026-12-03T02:40:02+00:00   [fetch]   CoFly-WeedDB.zip: 255 / 1,199 MB
+2026-12-03T02:40:17+00:00   [fetch]   CoFly-WeedDB.zip: 287 / 1,199 MB
+2026-12-03T02:40:33+00:00   [fetch]   CoFly-WeedDB.zip: 314 / 1,199 MB
+2026-12-03T02:40:48+00:00   [fetch]   CoFly-WeedDB.zip: 340 / 1,199 MB
+2026-12-03T02:41:03+00:00   [fetch]   CoFly-WeedDB.zip: 371 / 1,199 MB
+2026-12-03T02:41:18+00:00   [fetch]   CoFly-WeedDB.zip: 404 / 1,199 MB
+2026-12-03T02:42:14+00:00   [fetch]   CoFly-WeedDB.zip: 407 / 1,199 MB
+2026-12-03T02:42:31+00:00   [fetch]   CoFly-WeedDB.zip: 426 / 1,199 MB
+2026-12-03T02:42:46+00:00   [fetch]   CoFly-WeedDB.zip: 440 / 1,199 MB
+2026-12-03T02:43:01+00:00   [fetch]   CoFly-WeedDB.zip: 472 / 1,199 MB
+2026-12-03T02:43:17+00:00   [fetch]   CoFly-WeedDB.zip: 526 / 1,199 MB
+2026-12-03T02:43:32+00:00   [fetch]   CoFly-WeedDB.zip: 562 / 1,199 MB
+2026-12-03T02:43:47+00:00   [fetch]   CoFly-WeedDB.zip: 601 / 1,199 MB
+2026-12-03T02:44:02+00:00   [fetch]   CoFly-WeedDB.zip: 657 / 1,199 MB
+2026-12-03T02:44:17+00:00   [fetch]   CoFly-WeedDB.zip: 696 / 1,199 MB
+2026-12-03T02:44:33+00:00   [fetch]   CoFly-WeedDB.zip: 731 / 1,199 MB
+2026-12-03T02:44:48+00:00   [fetch]   CoFly-WeedDB.zip: 763 / 1,199 MB
+2026-12-03T02:45:03+00:00   [fetch]   CoFly-WeedDB.zip: 804 / 1,199 MB
+2026-12-03T02:45:18+00:00   [fetch]   CoFly-WeedDB.zip: 854 / 1,199 MB
+2026-12-03T02:45:33+00:00   [fetch]   CoFly-WeedDB.zip: 899 / 1,199 MB
+2026-12-03T02:45:49+00:00   [fetch]   CoFly-WeedDB.zip: 937 / 1,199 MB
+2026-12-03T02:46:04+00:00   [fetch]   CoFly-WeedDB.zip: 968 / 1,199 MB
+2026-12-03T02:46:19+00:00   [fetch]   CoFly-WeedDB.zip: 1,017 / 1,199 MB
+2026-12-03T02:46:34+00:00   [fetch]   CoFly-WeedDB.zip: 1,058 / 1,199 MB
+2026-12-03T02:46:49+00:00   [fetch]   CoFly-WeedDB.zip: 1,096 / 1,199 MB
+2026-12-03T02:47:04+00:00   [fetch]   CoFly-WeedDB.zip: 1,135 / 1,199 MB
+2026-12-03T02:47:19+00:00   [fetch]   CoFly-WeedDB.zip: 1,169 / 1,199 MB
+2026-12-03T02:47:34+00:00   [fetch] [cofly] extracting CoFly-WeedDB.zip
+2026-12-03T02:47:38+00:00   [fetch] [cofly] complete (975 files written)
+2026-12-03T02:47:38+00:00   [fetch] fetch finished with failures: ['weedsgalore']
+2026-12-03T02:47:38+00:00 === stage fetch exit code 1
+2026-12-03T02:47:38+00:00 some downloads failed; continuing with what is available (re-run later to resume)
+2026-12-03T02:47:38+00:00 === stage build: build_aerial_manifests.py --detects weed --out C:\Users\Krutharth's PC\AgriGuardian\datasets\processed\aerial\weed
+2026-12-03T02:48:01+00:00   [build] [cofly] 201 labelled images found
+2026-12-03T02:48:01+00:00   [build] manifests: {'train': 172, 'val': 29, 'test': 0} test_sha256=c5a363684ea158e1 sites={'cofly/cotton-field': ['train', 'val']}
+2026-12-03T02:48:01+00:00   [build] need at least one training site and one test site (different fields); add data (e.g. your own labelled footage)
+2026-12-03T02:48:01+00:00 === stage build exit code 1
+2026-12-03T02:48:01+00:00 PIPELINE_FAILED manifest build failed (exit 1); see log above
+2026-12-03T03:06:57+00:00 pipeline start: detects=weed version=v1 python 3.14.7 on Windows 11
+2026-12-03T03:06:59+00:00 torch 2.14.1+cu132; CUDA available: True; GPU NVIDIA GeForce RTX 5060 Laptop GPU
+2026-12-03T03:06:59+00:00 repository C:\Users\Krutharth's PC\AgriGuardian (36 chars); free disk 774.2 GB
+2026-12-03T03:06:59+00:00 === stage fetch: fetch_aerial_datasets.py 
+2026-12-03T03:07:00+00:00   [fetch] Downloading https://doidata.gfz.de/weedsgalore_e_celikkan_2024/weedsgalore-dataset.zip -> datasets\raw\aerial\weedsgalore\weedsgalore-dataset.zip (from byte 0 of 336,989,804)
+2026-12-03T03:07:15+00:00   [fetch]   weedsgalore-dataset.zip: 157 / 337 MB
+2026-12-03T03:07:30+00:00   [fetch]   weedsgalore-dataset.zip: 322 / 337 MB
+2026-12-03T03:07:32+00:00   [fetch] [weedsgalore] extracting weedsgalore-dataset.zip
+2026-12-03T03:07:34+00:00   [fetch] [weedsgalore] complete (1097 files written)
+2026-12-03T03:07:34+00:00   [fetch] [cofly] already complete
+2026-12-03T03:07:34+00:00   [fetch] fetch finished
+2026-12-03T03:07:34+00:00 === stage fetch exit code 0
+2026-12-03T03:07:34+00:00 === stage build: build_aerial_manifests.py --detects weed --out C:\Users\Krutharth's PC\AgriGuardian\datasets\processed\aerial\weed
+2026-12-03T03:07:47+00:00   [build] [weedsgalore] 156 labelled images found
+2026-12-03T03:07:48+00:00   [build] [cofly] 201 labelled images found
+2026-12-03T03:07:48+00:00   [build] manifests: {'train': 280, 'val': 77, 'test': 0} test_sha256=c5a363684ea158e1 sites={'cofly/cotton-field': ['train', 'val'], 'weedsgalore/maize-field': ['train', 'val']}
+2026-12-03T03:07:48+00:00   [build] need at least one training site and one test site (different fields); add data (e.g. your own labelled footage)
+2026-12-03T03:07:48+00:00 === stage build exit code 1
+2026-12-03T03:07:48+00:00 PIPELINE_FAILED manifest build failed (exit 1); see log above
+2026-12-03T03:11:29+00:00 pipeline start: detects=weed version=v1 python 3.14.7 on Windows 11
+2026-12-03T03:11:31+00:00 torch 2.14.1+cu132; CUDA available: True; GPU NVIDIA GeForce RTX 5060 Laptop GPU
+2026-12-03T03:11:31+00:00 repository C:\Users\Krutharth's PC\AgriGuardian (36 chars); free disk 773.3 GB
+2026-12-03T03:11:31+00:00 === stage fetch: fetch_aerial_datasets.py 
+2026-12-03T03:11:31+00:00   [fetch] [weedsgalore] already complete
+2026-12-03T03:11:31+00:00   [fetch] [cofly] already complete
+2026-12-03T03:11:31+00:00   [fetch] fetch finished
+2026-12-03T03:11:31+00:00 === stage fetch exit code 0
+2026-12-03T03:11:31+00:00 === stage build: build_aerial_manifests.py --detects weed --out C:\Users\Krutharth's PC\AgriGuardian\datasets\processed\aerial\weed
+2026-12-03T03:11:31+00:00   [build] [weedsgalore] 156 labelled images found
+2026-12-03T03:11:32+00:00   [build] [cofly] 201 labelled images found
+2026-12-03T03:11:32+00:00   [build] manifests: {'train': 172, 'val': 29, 'test': 156} test_sha256=cc007b92db0e8074 sites={'cofly/cotton-field': ['train', 'val'], 'weedsgalore/maize-field': ['test']}
+2026-12-03T03:11:32+00:00 === stage build exit code 0
+2026-12-03T03:11:32+00:00 === stage train: train_aerial.py --detects weed --data C:\Users\Krutharth's PC\AgriGuardian\datasets\processed\aerial\weed --out C:\Users\Krutharth's PC\AgriGuardian\models\vision\aerial\v1 --epochs 60 --max-minutes 150.0 --batch 8 --workers 0 --crop 512 --samples-per-epoch 800 --device auto
+2026-12-03T03:11:33+00:00   [train] device NVIDIA GeForce RTX 5060 Laptop GPU 8.0 GB; torch 2.14.1+cu132
+2026-12-03T03:11:36+00:00   [train] Downloading: "https://download.pytorch.org/models/mobilenet_v3_large-8738ca79.pth" to C:\Users\Krutharth's PC/.cache\torch\hub\checkpoints\mobilenet_v3_large-8738ca79.pth
+2026-12-03T03:11:36+00:00   [train]   0%|          | 0.00/21.1M [00:00<?, ?B/s]
+2026-12-03T03:11:36+00:00   [train]   1%|          | 256k/21.1M [00:00<00:12, 1.77MB/s]
+2026-12-03T03:11:36+00:00   [train]   5%|▍         | 1.00M/21.1M [00:00<00:04, 4.63MB/s]
+2026-12-03T03:11:37+00:00   [train]  15%|█▌        | 3.25M/21.1M [00:00<00:01, 12.3MB/s]
+2026-12-03T03:11:37+00:00   [train]  34%|███▎      | 7.12M/21.1M [00:00<00:01, 14.4MB/s]
+2026-12-03T03:11:37+00:00   [train]  54%|█████▍    | 11.5M/21.1M [00:00<00:00, 20.8MB/s]
+2026-12-03T03:11:37+00:00   [train]  65%|██████▍   | 13.6M/21.1M [00:01<00:00, 13.3MB/s]
+2026-12-03T03:11:37+00:00   [train]  72%|███████▏  | 15.2M/21.1M [00:01<00:00, 13.8MB/s]
+2026-12-03T03:11:37+00:00   [train]  85%|████████▌ | 18.0M/21.1M [00:01<00:00, 16.9MB/s]
+2026-12-03T03:11:37+00:00   [train]  95%|█████████▍| 20.0M/21.1M [00:01<00:00, 15.2MB/s]
+2026-12-03T03:11:37+00:00   [train] 100%|██████████| 21.1M/21.1M [00:01<00:00, 14.5MB/s]
+2026-12-03T03:11:38+00:00   [train] train=172 val=29 images; positive pixel fraction 0.0492; pos_weight 19.33
+2026-12-03T03:12:23+00:00   [train] epoch 001 loss 1.5342 val_pixel_iou@0.5 0.2159 (0.8 min)
+2026-12-03T03:13:16+00:00   [train] epoch 002 loss 1.2434 val_pixel_iou@0.5 0.2445 (1.6 min)
+2026-12-03T03:14:08+00:00   [train] epoch 003 loss 1.1164 val_pixel_iou@0.5 0.3156 (2.5 min)
+2026-12-03T03:15:00+00:00   [train] epoch 004 loss 1.0554 val_pixel_iou@0.5 0.3380 (3.4 min)
+2026-12-03T03:15:54+00:00   [train] epoch 005 loss 0.9839 val_pixel_iou@0.5 0.2867 (4.3 min)
+2026-12-03T03:16:45+00:00   [train] epoch 006 loss 0.9998 val_pixel_iou@0.5 0.3016 (5.1 min)
+2026-12-03T03:17:36+00:00   [train] epoch 007 loss 0.9536 val_pixel_iou@0.5 0.2912 (6.0 min)
+2026-12-03T03:18:27+00:00   [train] epoch 008 loss 0.8946 val_pixel_iou@0.5 0.3564 (6.8 min)
+2026-12-03T03:19:23+00:00   [train] epoch 009 loss 0.9698 val_pixel_iou@0.5 0.4192 (7.7 min)
+2026-12-03T03:20:17+00:00   [train] epoch 010 loss 0.8937 val_pixel_iou@0.5 0.2824 (8.7 min)
+2026-12-03T03:21:11+00:00   [train] epoch 011 loss 0.8278 val_pixel_iou@0.5 0.3492 (9.6 min)
+2026-12-03T03:22:06+00:00   [train] epoch 012 loss 0.8306 val_pixel_iou@0.5 0.3173 (10.5 min)
+2026-12-03T03:23:01+00:00   [train] epoch 013 loss 0.7981 val_pixel_iou@0.5 0.3599 (11.4 min)
+2026-12-03T03:23:55+00:00   [train] epoch 014 loss 0.7982 val_pixel_iou@0.5 0.3876 (12.3 min)
+2026-12-03T03:24:49+00:00   [train] epoch 015 loss 0.7783 val_pixel_iou@0.5 0.3753 (13.2 min)
+2026-12-03T03:25:42+00:00   [train] epoch 016 loss 0.7309 val_pixel_iou@0.5 0.3493 (14.1 min)
+2026-12-03T03:26:35+00:00   [train] epoch 017 loss 0.6764 val_pixel_iou@0.5 0.3980 (15.0 min)
+2026-12-03T03:27:27+00:00   [train] epoch 018 loss 0.6938 val_pixel_iou@0.5 0.3697 (15.8 min)
+2026-12-03T03:28:19+00:00   [train] epoch 019 loss 0.6615 val_pixel_iou@0.5 0.3696 (16.7 min)
+2026-12-03T03:29:11+00:00   [train] epoch 020 loss 0.6542 val_pixel_iou@0.5 0.3427 (17.5 min)
+2026-12-03T03:30:04+00:00   [train] epoch 021 loss 0.6558 val_pixel_iou@0.5 0.3841 (18.4 min)
+2026-12-03T03:30:05+00:00   [train] best validation pixel IoU 0.4192 at epoch 9
+2026-12-03T03:30:16+00:00   [train] pre-registered: threshold 0.14 band [0.065, 0.215] gsd_range None (highest precision with validation recall >= 0.85)
+2026-12-03T03:30:17+00:00 === stage train exit code 0
+2026-12-03T03:30:17+00:00 === stage evaluate: evaluate_aerial.py --out C:\Users\Krutharth's PC\AgriGuardian\models\vision\aerial\v1 --data C:\Users\Krutharth's PC\AgriGuardian\datasets\processed\aerial\weed --device auto
+2026-12-03T03:30:19+00:00   [evaluate] evaluating 156 frozen test images at threshold 0.14, band [0.065, 0.215]
+2026-12-03T03:30:28+00:00   [evaluate] test: recall 0.8971 precision 0.5495 pixel IoU 0.0231 abstention 0.2436 (patches 156, positives 80)
+2026-12-03T03:30:28+00:00   [evaluate] releasable=False because: patch_precision 0.5495 vs bar 0.6; pixel_iou_positive 0.0231 vs bar 0.5; abstention_rate 0.2436 vs bar 0.2; no Indian-field test set meets recall >= 0.80 with enough positive patches; training GSD unknown, so the input GSD range cannot be enforced
+2026-12-03T03:30:29+00:00 === stage evaluate exit code 0
+2026-12-03T03:30:29+00:00 not releasable: patch_precision 0.5495 vs bar 0.6; pixel_iou_positive 0.0231 vs bar 0.5; abstention_rate 0.2436 vs bar 0.2; no Indian-field test set meets recall >= 0.80 with enough positive patches; training GSD unknown, so the input GSD range cannot be enforced
+2026-12-03T03:30:29+00:00 PIPELINE_DONE releasable=false

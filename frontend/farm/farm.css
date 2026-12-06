@@ -1,0 +1,95 @@
+/* Farm planning screens: weather card, alerts, crop record form, season estimate. Uses ../styles.css variables. Mobile first. */
+.farm-muted{color:var(--muted);font-size:12px;margin:4px 0}
+.farm-card-head{flex-wrap:wrap}
+.farm-weather-card{display:grid;gap:12px;padding:16px;margin-bottom:16px;min-width:0}
+.farm-weather-card h2{margin:0}
+.farm-weather-body{display:grid;gap:16px;min-width:0}
+.farm-weather-field,.farm-weather-slot{display:grid;gap:8px;min-width:0;border-top:1px solid var(--line);padding-top:12px}
+.farm-weather-field h3,.farm-weather-slot h3{margin:0;font:700 13px var(--display);color:#2a392f}
+.farm-forecast{list-style:none;margin:0;padding:0 0 4px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);gap:8px;overflow-x:auto;scroll-snap-type:x proximity}
+.farm-day{scroll-snap-align:start;border:1px solid var(--line);border-radius:8px;padding:9px;display:grid;gap:3px;background:#fff;font-size:12px;min-width:0}
+.farm-day-name{font-size:12px;color:#2a392f}
+.farm-day-icon{font-size:26px;line-height:1.1}
+.farm-day-label{color:var(--muted);font-size:11px}
+.farm-day-rain{color:#2f5d7a;font-weight:600}
+.farm-day-rain small{color:var(--muted);font-weight:400}
+.farm-day-gust{color:#55605a;font-size:11px}
+.farm-day-warning{border-color:#e2c37d;background:#fffaf0}
+.farm-day-severe{border-color:#d9895f;background:#fff4ee}
+.farm-day-extreme{border-color:#b23b2b;background:#fdeceb}
+.farm-flag{font-size:10px;border-radius:10px;padding:2px 6px;justify-self:start}
+.farm-alert-list{display:grid;gap:10px;min-width:0}
+.farm-alert-list h4{margin:4px 0 0}
+.farm-alert{border:1px solid var(--line);border-left-width:5px;border-radius:8px;padding:10px 12px;display:grid;gap:6px;background:#fff;font-size:12px;min-width:0}
+.farm-alert p{margin:0}
+.farm-alert-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.farm-alert-head b{font-size:13px}
+.farm-alert-day{color:var(--muted)}
+.farm-alert-facts{display:flex;flex-wrap:wrap;gap:4px 14px;color:#3d4a41}
+.farm-alert-advice{background:var(--cream);border-radius:6px;padding:7px 9px}
+.farm-alert-advice b{font-size:11px}
+.farm-alert-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.farm-alert-warning{border-left-color:#d1a346}
+.farm-alert-severe{border-left-color:#d16c3d;background:#fffaf7}
+.farm-alert-extreme{border-left-color:#a3271b;background:#fff5f4}
+.farm-alert-unknown{border-left-color:#9aa39b}
+.farm-severity{font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;border-radius:10px;padding:3px 7px}
+.farm-severity-warning{background:#f8eccd;color:#7a5410}
+.farm-severity-severe{background:#f9dccb;color:#8a3410}
+.farm-severity-extreme{background:#a3271b;color:#fff}
+.farm-severity-unknown{background:#eef1ed;color:#4a564d}
+.farm-toggle span{font-weight:600}
+.farm-settings{display:grid;gap:6px;margin-top:10px}
+.farm-settings h3{margin:0;font-size:13px}
+.farm-notification .farm-severity{justify-self:start}
+/* crop record form */
+.farm-crop-form{display:grid;grid-template-columns:1fr;gap:10px}
+.farm-crop-form label{display:grid;gap:4px;font-size:12px}
+.farm-crop-form input,.farm-crop-form select,.farm-crop-form textarea{min-height:42px;font-size:16px;width:100%;max-width:100%}
+.farm-crop-form textarea{min-height:80px}
+.farm-form-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.farm-details{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.farm-details summary{cursor:pointer;font-weight:600;min-height:28px}
+.farm-harvest{border:1px solid var(--line);border-radius:8px;padding:8px 12px 12px;margin:0}
+.farm-harvest legend{font-weight:600;padding:0 4px}
+.farm-cycle-link{display:inline-flex;align-items:center;text-decoration:none;margin:4px 0}
+/* season estimate */
+.farm-estimate{display:grid;gap:12px;padding:16px;min-width:0}
+.farm-estimate h2{margin:0}
+.farm-estimate-body{display:grid;gap:14px;min-width:0}
+.farm-estimate-block{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px;min-width:0}
+.farm-estimate-block h3{margin:0;font:700 14px var(--display);color:#2a392f}
+.farm-estimate-block h4{margin:6px 0 0;font-size:12px}
+.farm-estimate-block p{margin:0}
+.farm-range{width:100%;border-collapse:collapse;white-space:normal;font-size:13px}
+.farm-range th,.farm-range td{font-size:12px;padding:6px;border-bottom:1px solid var(--line);color:#2f3d33;text-align:left;vertical-align:top}
+.farm-range td:first-child{min-width:0;padding-left:6px;color:#2f3d33}
+.farm-range thead th{font-size:11px;color:var(--muted);letter-spacing:.3px}
+.farm-range-main td{font-weight:700}
+.farm-range-net td{color:#2f5d3a}
+.farm-facts{margin:0;padding-left:18px;display:grid;gap:3px;font-size:12px;color:#3d4a41}
+.farm-source{font-size:12px;word-break:break-word}
+.farm-price{font:700 15px var(--display);color:#2a392f}
+.farm-no-data{font:700 14px var(--display);color:#7a5410}
+.farm-msp{background:var(--cream);border-radius:8px;padding:8px 10px;display:grid;gap:4px}
+.farm-risks{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.farm-risk{border-left:4px solid #9aa39b;padding:5px 9px;background:#fafbf9;border-radius:4px;font-size:12px}
+.farm-risk-warning{border-left-color:#d1a346}
+.farm-risk-severe,.farm-risk-extreme{border-left-color:#d16c3d}
+.farm-disclaimers{background:#faf8f1;border:1px solid #e9e3d1;border-radius:8px;padding:10px 12px}
+.farm-disclaimers ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:12px}
+.farm-harvest-action{display:grid;gap:6px;justify-items:start}
+@media(min-width:700px){
+  .farm-crop-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .farm-crop-form>h4,.farm-crop-form>.drone-wide{grid-column:1/-1}
+  .farm-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .farm-form-grid>.drone-wide{grid-column:1/-1}
+  .farm-crop-form input,.farm-crop-form select,.farm-crop-form textarea{font-size:13px;min-height:36px}
+}
+@media(max-width:480px){
+  .farm-range thead{display:none}
+  .farm-range tr{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+  .farm-range tr th{grid-column:1/-1;border:0;padding-bottom:0}
+  .farm-range td{border:0}
+  .farm-range td::before{content:attr(data-label);display:block;font-size:10px;color:var(--muted);font-weight:400}
+}

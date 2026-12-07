@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "crop": "Black gram",
+  "entries": [
+    {
+      "id": "black_gram.powdery_mildew.carbendazim.50_wp",
+      "type": "chemical",
+      "target_condition": "Powdery Mildew",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Carbendazim",
+        "formulation": "50 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 500,
+        "max": 500,
+        "unit": "g/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of February 2024",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2024/CPPS%20-%20Pest%20Forecast%20Report%20-%20Feb.2024.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Diseases in black gram, greengram and pigeonpea - powdery mildew"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'spray carbendazim 50WP @ 500 g/ha or hexaconazole 5EC @ 500 ml/lit or wettable sulphur 80WP @ 1.25 kg/ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "black_gram.powdery_mildew.wettable_sulphur.80_wp",
+      "type": "chemical",
+      "target_condition": "Powdery Mildew",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Wettable sulphur",
+        "formulation": "80 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1.25,
+        "max": 1.25,
+        "unit": "kg/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of February 2024",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2024/CPPS%20-%20Pest%20Forecast%20Report%20-%20Feb.2024.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Diseases in black gram, greengram and pigeonpea - powdery mildew"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'wettable sulphur 80WP @ 1.25 kg/ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "black_gram.anthracnose.carbendazim.50_wp",
+      "type": "chemical",
+      "target_condition": "Anthracnose",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Carbendazim",
+        "formulation": "50 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 200,
+        "max": 200,
+        "unit": "g/acre",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of October 2023",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2023/CPPS-Oct.%202023%20PSR.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Pulses - anthracnose"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'spray Carbendazim 50 WP @ 200 g/ac or Mancozeb 75 WP @ 200 g/ac'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "black_gram.anthracnose.mancozeb.75_wp",
+      "type": "chemical",
+      "target_condition": "Anthracnose",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Mancozeb",
+        "formulation": "75 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 200,
+        "max": 200,
+        "unit": "g/acre",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of October 2023",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2023/CPPS-Oct.%202023%20PSR.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Pulses - anthracnose"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'spray Carbendazim 50 WP @ 200 g/ac or Mancozeb 75 WP @ 200 g/ac'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "black_gram.mosaic_virus.acetamiprid.20_sp",
+      "type": "chemical",
+      "target_condition": "Mosaic Virus",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Acetamiprid",
+        "formulation": "20 SP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 250,
+        "max": 250,
+        "unit": "g/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of March 2024",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2024/05.%20CPPS-PSR%20Report-March%202024.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Pulses - yellow mosaic (whitefly vector)"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Need based spraying of acetamiprid 20 SP @ 250g/ha or thiomethoxam 25 WG @ 175g/ha or imidacloprid 17.8 SL @ 250 ml/ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Viral disease: there is no chemical cure for infected plants; the chemical controls the insect vector only. Vector: whitefly (yellow mosaic)."
+      }
+    },
+    {
+      "id": "black_gram.mosaic_virus.imidacloprid.17_8_sl",
+      "type": "chemical",
+      "target_condition": "Mosaic Virus",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Imidacloprid",
+        "formulation": "17.8 SL",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 250,
+        "max": 250,
+        "unit": "ml/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of March 2024",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2024/05.%20CPPS-PSR%20Report-March%202024.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Pulses - yellow mosaic (whitefly vector)"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'imidacloprid 17.8 SL @ 250 ml/ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Viral disease: there is no chemical cure for infected plants; the chemical controls the insect vector only. Vector: whitefly (yellow mosaic)."
+      }
+    },
+    {
+      "id": "black_gram.mosaic_virus.non_chemical.rogue_infected_plants",
+      "type": "non_chemical",
+      "target_condition": "Mosaic Virus",
+      "target_type": "disease",
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "steps": [
+        "Rogue out infected plants up to 25 days after planting."
+      ],
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of June 2025",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2025/05.%20Pest%20Forecast%20report-%20June%202025.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "General integrated management strategy (yellow mosaic)"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Rogue out of infected plants upto 25 days after planting for the management of yellow mosaic disease'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "black_gram.leaf_crinkle_virus.dimethoate.30_ec",
+      "type": "chemical",
+      "target_condition": "Leaf Crinkle Virus",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Dimethoate",
+        "formulation": "30 EC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 500,
+        "max": 500,
+        "unit": "ml/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University, Dept. of Plant Pathology",
+          "publisher_type": "SAU",
+          "title": "Management of diseases of important Agriculture Crops of Tamil Nadu",
+          "url": "https://agritech.tnau.ac.in/pdf/8.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Yellow mosaic and Leaf Crinkle"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Spray methyl demeton 25 EC 500 ml/ha or dimethoate 30 EC 500 ml/ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Viral disease: there is no chemical cure for infected plants; the chemical controls the insect vector only."
+      }
+    },
+    {
+      "id": "black_gram.leaf_crinkle_virus.methyl_demeton.25_ec",
+      "type": "chemical",
+      "target_condition": "Leaf Crinkle Virus",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Methyl demeton",
+        "formulation": "25 EC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 500,
+        "max": 500,
+        "unit": "ml/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University, Dept. of Plant Pathology",
+          "publisher_type": "SAU",
+          "title": "Management of diseases of important Agriculture Crops of Tamil Nadu",
+          "url": "https://agritech.tnau.ac.in/pdf/8.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Yellow mosaic and Leaf Crinkle"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Spray methyl demeton 25 EC 500 ml/ha or dimethoate 30 EC 500 ml/ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Viral disease: there is no chemical cure for infected plants; the chemical controls the insect vector only."
+      }
+    }
+  ]
+}

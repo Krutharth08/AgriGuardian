@@ -26,6 +26,8 @@ dependencies = [
     "jsonschema==4.26.0",
     # Vercel Blob (private uploads and model checkpoints) and wait_until for after-response work.
     "vercel==0.13.4",
+    # AgriGuardian v4 (BioCLIP image encoder); weights come from the private Blob store, never from the Hub.
+    "open_clip_torch==4.2.2",
 ]
 
 [tool.uv.sources]

@@ -1,5 +1,5 @@
 // Treatment recommendation for one analysis (§E.2) and the farmer's approval that creates an order (§C.1 step 3).
-import { doseRangeText, KVK_MESSAGE, OPERATOR_DOSE_SENTENCE, treatmentView, validateOrderApproval } from './logic.js';
+import { doseRangeText, isVerifiedEntry, KVK_MESSAGE, OPERATOR_DOSE_SENTENCE, treatmentView, validateOrderApproval } from './logic.js';
 import { badge, checkbox, definitionList, el, inputField, loading, message, pageHead, panel, readForm, shortId, showErrors, sourceLink, t } from './dom.js';
 
 function sourcesList(sources) {
@@ -44,8 +44,8 @@ function approvalForm(ctx, lookup, entry) {
 function chemicalCard(ctx, lookup, entry, orderable) {
   const dose = doseRangeText(entry.label_dose);
   const card = el('article', { class: 'drone-card' },
-    el('h3', { text: [entry.active_ingredient, entry.formulation].filter(Boolean).join(' · ') || entry.product_key }),
-    el('div', { class: 'drone-status-line' }, entry.approved_for_drone ? badge(t('treatment_drone_approved'), 'ok') : badge(t('treatment_not_drone_approved'), 'muted')),
+    el('h3', { text: [lookup.crop_unknown ? entry.crop : null, entry.active_ingredient, entry.formulation].filter(Boolean).join(' · ') || entry.product_key }),
+    el('div', { class: 'drone-status-line' }, isVerifiedEntry(entry) ? badge(t('treatment_verified_badge'), 'ok') : badge(t('treatment_unverified_badge'), 'warn'), entry.approved_for_drone ? badge(t('treatment_drone_approved'), 'ok') : badge(t('treatment_not_drone_approved'), 'muted')),
     definitionList([
       [t('treatment_trade_name'), entry.trade_name ?? null],
       [t('treatment_cibrc'), entry.cib_rc_registration_no ?? null],
@@ -66,9 +66,10 @@ function chemicalCard(ctx, lookup, entry, orderable) {
   return card;
 }
 
-function nonChemicalCard(entry) {
+function nonChemicalCard(entry, cropUnknown = false) {
   return el('article', { class: 'drone-card' },
-    el('h3', { text: t('treatment_non_chemical') }),
+    el('h3', { text: [cropUnknown ? entry.crop : null, t('treatment_non_chemical')].filter(Boolean).join(' · ') }),
+    isVerifiedEntry(entry) ? null : el('div', { class: 'drone-status-line' }, badge(t('treatment_unverified_badge'), 'warn')),
     el('ol', {}, ...(Array.isArray(entry.steps) ? entry.steps : []).map(step => el('li', { text: step }))),
     sourcesList(entry.sources));
 }
@@ -89,19 +90,20 @@ export async function renderTreatmentRoute(target, ctx, params) {
   const subtitle = [lookup.crop, lookup.condition, t('treatment_analysis_ref', { id: shortId(lookup.analysis_id || analysisId) })].filter(Boolean).join(' · ');
   const nodes = [pageHead(t('treatment_eyebrow'), t('treatment_title'), subtitle, back)];
   nodes.push(el('p', { class: 'notice-bar drone-disclaimer', text: lookup.disclaimer || t('treatment_disclaimer') }));
-  if (view.state !== 'verified') {
+  if (view.state !== 'verified' && view.state !== 'sourced_unverified') {
     const reason = ['analysis_abstained', 'analysis_not_completed', 'crop_unknown', 'healthy'].includes(view.state) ? t(`treatment_state_${view.state}`) : null;
     nodes.push(panel(null, el('p', { class: 'drone-kvk', text: KVK_MESSAGE, attrs: { role: 'status' } }), reason ? el('p', { text: reason }) : null));
     target.replaceChildren(...nodes);
     return;
   }
+  if (view.message) nodes.push(message(view.message, 'warn'));
   if (view.chemical.length) {
     const box = panel(t('treatment_chemical'));
     if (!view.orderable.length) box.append(message(t('treatment_none_orderable'), 'info'));
     for (const entry of view.chemical) box.append(chemicalCard(ctx, lookup, entry, view.orderable));
     nodes.push(box);
   }
-  if (view.nonChemical.length) nodes.push(panel(t('treatment_non_chemical_title'), ...view.nonChemical.map(nonChemicalCard)));
+  if (view.nonChemical.length) nodes.push(panel(t('treatment_non_chemical_title'), ...view.nonChemical.map(entry => nonChemicalCard(entry, view.cropUnknown))));
   const safety = Array.isArray(lookup.safety) && lookup.safety.length ? lookup.safety : [OPERATOR_DOSE_SENTENCE];
   nodes.push(panel(t('treatment_safety'), el('ul', { class: 'drone-safety' }, ...safety.map(item => el('li', { class: 'safety-note', text: item })))));
   if (lookup.kb_version) nodes.push(el('small', { class: 'drone-hint', text: t('treatment_kb_version', { version: String(lookup.kb_version).slice(0, 12) }) }));

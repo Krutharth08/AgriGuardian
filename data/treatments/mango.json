@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "crop": "Mango",
+  "entries": [
+    {
+      "id": "mango.powdery_mildew.wettable_sulphur.wp",
+      "type": "chemical",
+      "target_condition": "Powdery Mildew",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Wettable sulphur",
+        "formulation": "WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 0.2,
+        "max": 0.2,
+        "unit": "%",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Agritech Portal",
+          "publisher_type": "SAU",
+          "title": "Mango - Powdery mildew (Oidium mangiferae)",
+          "url": "https://agritech.tnau.ac.in/crop_protection/mango_2.html",
+          "accessed_on": "2026-12-08",
+          "section": "Management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'spray with Wettable sulphur (0.2%), (or) Carbendazim (0.1%)'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. First spray soon after flowering, second 15 days later."
+      }
+    },
+    {
+      "id": "mango.powdery_mildew.carbendazim.50_wp",
+      "type": "chemical",
+      "target_condition": "Powdery Mildew",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Carbendazim",
+        "formulation": "50 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 0.1,
+        "max": 0.1,
+        "unit": "%",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Agritech Portal",
+          "publisher_type": "SAU",
+          "title": "Mango - Powdery mildew (Oidium mangiferae)",
+          "url": "https://agritech.tnau.ac.in/crop_protection/mango_2.html",
+          "accessed_on": "2026-12-08",
+          "section": "Management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'spray with Wettable sulphur (0.2%), (or) Carbendazim (0.1%)'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Formulation strength not stated; confirm."
+      }
+    },
+    {
+      "id": "mango.anthracnose.mancozeb.75_wp",
+      "type": "chemical",
+      "target_condition": "Anthracnose",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Mancozeb",
+        "formulation": "75 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 2,
+        "max": 2,
+        "unit": "g/L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of March 2024",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2024/05.%20CPPS-PSR%20Report-March%202024.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Mango - anthracnose"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'mancozeb 75 WP @ 2 g/l ... as pre-harvest spray, three times at 15 days interval'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "mango.anthracnose.carbendazim.50_wp",
+      "type": "chemical",
+      "target_condition": "Anthracnose",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Carbendazim",
+        "formulation": "50 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1,
+        "max": 1,
+        "unit": "g/L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of March 2024",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2024/05.%20CPPS-PSR%20Report-March%202024.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Mango - anthracnose"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'carbendazim 50 WP @ 1 g/l ... as pre-harvest spray, three times at 15 days interval'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    }
+  ]
+}

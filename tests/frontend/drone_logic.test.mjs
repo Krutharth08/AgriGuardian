@@ -354,3 +354,15 @@ test('admin abort targets only the mission that is in flight (QA-02)', () => {
   assert.equal(logic.validateReason({ reason: '   ' }).ok, false);
   assert.equal(logic.validateReason({ reason: 'operator suspended' }).ok, true);
 });
+
+test('sourced but unreviewed treatments are shown with a warning and are never orderable', () => {
+  const pending = { product_key: 'p', approved_for_drone: true, review_status: 'pending_review', label_dose: { min: 1, max: 1, unit: 'g/ha' } };
+  const view = logic.treatmentView({ status: 'sourced_unverified', chemical: [pending], non_chemical: [], message: 'not yet checked' });
+  assert.equal(view.state, 'sourced_unverified');
+  assert.equal(view.unverified, true);
+  assert.equal(view.message, 'not yet checked');
+  assert.deepEqual(view.orderable, []);
+  const verified = { ...pending, review_status: 'verified' };
+  assert.deepEqual(logic.treatmentView({ status: 'verified', chemical: [verified, pending] }).orderable, [verified]);
+  assert.deepEqual(logic.treatmentView({ status: 'verified', crop_unknown: true, chemical: [verified] }).orderable, []);
+});

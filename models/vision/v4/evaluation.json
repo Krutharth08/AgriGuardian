@@ -1,0 +1,362 @@
+{
+  "checkpoint": "C:\\Users\\Krutharth's PC\\AgriGuardian\\models\\vision\\v4\\agriguardian_v4.pth",
+  "calibration": {
+    "crop": {
+      "temperature": 0.7260028719902039,
+      "min_confidence": 0.3
+    },
+    "health": {
+      "temperature": 0.7569093704223633,
+      "min_confidence": 0.5011289119720459
+    },
+    "condition": {
+      "temperature": 0.7514067888259888,
+      "min_confidence": 0.3
+    }
+  },
+  "classes": {
+    "crop": [
+      "Banana",
+      "Barley",
+      "Bitter gourd",
+      "Black gram",
+      "Black pepper",
+      "Bottle gourd",
+      "Brinjal",
+      "Carrot",
+      "Cashew",
+      "Cassava",
+      "Chickpea",
+      "Chilli",
+      "Citrus",
+      "Coconut",
+      "Coffee",
+      "Colocasia",
+      "Coriander",
+      "Cotton",
+      "Cowpea",
+      "Cucumber",
+      "Fenugreek",
+      "Garlic",
+      "Ginger",
+      "Grape",
+      "Green gram",
+      "Groundnut",
+      "Guava",
+      "Jackfruit",
+      "Lentil",
+      "Maize",
+      "Mango",
+      "Mustard",
+      "Okra",
+      "Onion",
+      "Papaya",
+      "Pea",
+      "Pearl millet",
+      "Pigeon pea",
+      "Pineapple",
+      "Pomegranate",
+      "Potato",
+      "Pumpkin",
+      "Radish",
+      "Rice",
+      "Ridge gourd",
+      "Sesame",
+      "Sorghum",
+      "Soybean",
+      "Spinach",
+      "Sugarcane",
+      "Sunflower",
+      "Sweet potato",
+      "Tea",
+      "Tomato",
+      "Turmeric",
+      "Wheat",
+      "Other"
+    ],
+    "health": [
+      "Healthy",
+      "Unhealthy"
+    ],
+    "condition": [
+      "Anthracnose",
+      "Aphid",
+      "Bacterial Leaf Blight",
+      "Blast",
+      "Brown Spot",
+      "Cercospora Leaf Spot",
+      "Curvularia Leaf Spot",
+      "Early Blight",
+      "Fall Armyworm",
+      "Fall Armyworm Symptoms",
+      "False Smut",
+      "Iris Yellow Spot Virus",
+      "Late Blight",
+      "Leaf Crinkle Virus",
+      "Leaf Curl Virus",
+      "Leaf Folder",
+      "Leaf Miner",
+      "Leaf Sheath Blight",
+      "Maydis Leaf Blight",
+      "Mites",
+      "Mosaic Virus",
+      "Papaya Ring Spot Virus",
+      "Powdery Mildew",
+      "Rice Skipper",
+      "Rust",
+      "Shoot and Fruit Borer",
+      "Sigatoka Leaf Spot",
+      "Sorghum Downy Mildew",
+      "Thrips",
+      "Tikka Leaf Spot",
+      "Tungro",
+      "Turcicum Leaf Blight",
+      "White Stem Borer",
+      "Yellow Stem Borer"
+    ],
+    "crop_conditions": {
+      "Banana": [
+        "Sigatoka Leaf Spot"
+      ],
+      "Black gram": [
+        "Anthracnose",
+        "Leaf Crinkle Virus",
+        "Mosaic Virus",
+        "Powdery Mildew"
+      ],
+      "Bottle gourd": [
+        "Powdery Mildew"
+      ],
+      "Brinjal": [
+        "Mites",
+        "Shoot and Fruit Borer"
+      ],
+      "Chickpea": [
+        "Powdery Mildew",
+        "Thrips"
+      ],
+      "Chilli": [
+        "Anthracnose",
+        "Cercospora Leaf Spot",
+        "Leaf Curl Virus",
+        "Mites",
+        "Powdery Mildew",
+        "Thrips"
+      ],
+      "Citrus": [
+        "Leaf Miner"
+      ],
+      "Coriander": [
+        "Powdery Mildew"
+      ],
+      "Cowpea": [
+        "Mosaic Virus"
+      ],
+      "Groundnut": [
+        "Leaf Miner",
+        "Rust",
+        "Tikka Leaf Spot"
+      ],
+      "Maize": [
+        "Aphid",
+        "Curvularia Leaf Spot",
+        "Fall Armyworm",
+        "Fall Armyworm Symptoms",
+        "Maydis Leaf Blight",
+        "Rust",
+        "Sorghum Downy Mildew",
+        "Turcicum Leaf Blight"
+      ],
+      "Mango": [
+        "Anthracnose",
+        "Powdery Mildew"
+      ],
+      "Mustard": [
+        "Aphid"
+      ],
+      "Onion": [
+        "Iris Yellow Spot Virus",
+        "Thrips"
+      ],
+      "Papaya": [
+        "Anthracnose",
+        "Leaf Curl Virus",
+        "Mites",
+        "Mosaic Virus",
+        "Papaya Ring Spot Virus",
+        "Powdery Mildew"
+      ],
+      "Pea": [
+        "Powdery Mildew"
+      ],
+      "Pigeon pea": [
+        "Aphid"
+      ],
+      "Potato": [
+        "Aphid",
+        "Late Blight"
+      ],
+      "Pumpkin": [
+        "Powdery Mildew"
+      ],
+      "Rice": [
+        "Bacterial Leaf Blight",
+        "Blast",
+        "Brown Spot",
+        "False Smut",
+        "Leaf Folder",
+        "Leaf Sheath Blight",
+        "Rice Skipper",
+        "Tungro",
+        "White Stem Borer",
+        "Yellow Stem Borer"
+      ],
+      "Ridge gourd": [
+        "Aphid",
+        "Powdery Mildew"
+      ],
+      "Tomato": [
+        "Early Blight",
+        "Late Blight",
+        "Leaf Curl Virus",
+        "Leaf Miner",
+        "Mites",
+        "Mosaic Virus"
+      ]
+    }
+  },
+  "release_rules": {
+    "crop_accuracy": 0.85,
+    "crop_macro_f1": 0.75,
+    "crop_external_accuracy": 0.85
+  },
+  "test_v2_frozen": {
+    "v4": {
+      "crop_all": {
+        "accuracy": 0.9041769041769042,
+        "macro_precision": 0.6342273311887936,
+        "macro_recall": 0.609251914098973,
+        "macro_f1": 0.6060796996262057,
+        "n": 407
+      },
+      "crop_named_only": {
+        "accuracy": 0.9196891191709845,
+        "macro_precision": 0.659017451132757,
+        "macro_recall": 0.6089141311697093,
+        "macro_f1": 0.6167155634128486,
+        "n": 386
+      },
+      "health": {
+        "accuracy": 0.8523985239852399,
+        "macro_precision": 0.7778324315461551,
+        "macro_recall": 0.7778324315461551,
+        "macro_f1": 0.7778324315461551,
+        "n": 271
+      },
+      "condition_all_classes": {
+        "accuracy": 0.7891156462585034,
+        "macro_precision": 0.7383502433812031,
+        "macro_recall": 0.7489031692708163,
+        "macro_f1": 0.7273576757208012,
+        "n": 294
+      },
+      "condition_v2_classes": {
+        "accuracy": 0.7928994082840237,
+        "macro_precision": 0.7093689874939875,
+        "macro_recall": 0.7309027777777777,
+        "macro_f1": 0.7090286494408011,
+        "n": 169
+      }
+    },
+    "production": {
+      "health": {
+        "accuracy": 0.8413284132841329,
+        "macro_precision": 0.7613372093023256,
+        "macro_recall": 0.7579521232989015,
+        "macro_f1": 0.7596179631577862,
+        "n": 271
+      },
+      "condition": {
+        "accuracy": 0.7041420118343196,
+        "macro_precision": 0.6208740333740334,
+        "macro_recall": 0.6100198412698413,
+        "macro_f1": 0.6092422646344215,
+        "n": 169
+      }
+    },
+    "bioclip_zero_shot_crop": {
+      "accuracy": 0.6295336787564767,
+      "macro_precision": 0.5478602208008583,
+      "macro_recall": 0.48637884772783885,
+      "macro_f1": 0.4835271623755824,
+      "n": 386
+    }
+  },
+  "test_external": {
+    "v4": {
+      "crop_all": {
+        "accuracy": 0.9208743169398907,
+        "macro_precision": 0.8890666964003172,
+        "macro_recall": 0.8711875148679946,
+        "macro_f1": 0.8778151292936294,
+        "n": 4575
+      },
+      "crop_named_only": {
+        "accuracy": 0.9261119081779053,
+        "macro_precision": 0.9077729590266861,
+        "macro_recall": 0.8712955071136835,
+        "macro_f1": 0.8869068925898377,
+        "n": 4182
+      },
+      "health": {
+        "accuracy": 0.9765774378585086,
+        "macro_precision": 0.9654441510952838,
+        "macro_recall": 0.9646826931983501,
+        "macro_f1": 0.9650627815421823,
+        "n": 2092
+      },
+      "condition_all_classes": {
+        "accuracy": 0.972972972972973,
+        "macro_precision": 0.9539904834528279,
+        "macro_recall": 0.9417203918089517,
+        "macro_f1": 0.9453519871622138,
+        "n": 851
+      },
+      "condition_v2_classes": {
+        "accuracy": 0.9639830508474576,
+        "macro_precision": 0.9474574991314902,
+        "macro_recall": 0.9228017755191669,
+        "macro_f1": 0.9304588386810168,
+        "n": 472
+      }
+    },
+    "production": {
+      "health": {
+        "accuracy": 0.7834608030592735,
+        "macro_precision": 0.672010836303682,
+        "macro_recall": 0.6588836096747653,
+        "macro_f1": 0.6647102590928019,
+        "n": 2092
+      },
+      "condition": {
+        "accuracy": 0.3432203389830508,
+        "macro_precision": 0.4115231682807059,
+        "macro_recall": 0.33019720795379714,
+        "macro_f1": 0.29057956101520005,
+        "n": 472
+      }
+    },
+    "bioclip_zero_shot_crop": {
+      "accuracy": 0.5632298136645962,
+      "macro_precision": 0.5422875003097302,
+      "macro_recall": 0.6803923987661191,
+      "macro_f1": 0.5684869584964157,
+      "n": 4025
+    }
+  },
+  "release": {
+    "crop": false,
+    "health": true,
+    "condition": true
+  }
+}

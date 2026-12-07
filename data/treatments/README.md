@@ -1,10 +1,10 @@
 # Treatment knowledge base
 
-This folder holds the only treatment content AgriGuardian may show. The API serves an entry only when its `review.status` is `"verified"`. Everything else is ignored. If a crop and condition have no verified entry, the app shows exactly:
+This folder holds the only treatment content AgriGuardian may show. The API serves `"verified"` entries first and also shows `"pending_review"` entries with a clear "not yet checked by an agronomist" warning; `"retired"` entries are never shown. Only verified entries can be ordered. If a crop and condition have no verified entry, the app shows exactly:
 
 > No verified recommendation — contact your local KVK/agriculture officer.
 
-**Status (2026-12-03): 11 `pending_review` entries (rice.json 6, maize.json 3, chilli.json 2); none are verified, and none has `approved_for_drone: true`.** Each entry was copied from an ICAR or SAU page opened on 2026-12-03. No entry was written from memory. Pending entries are never served, so until a qualified reviewer verifies entries, every lookup still returns `no_verified_recommendation` and no treatment order can be created. This is the intended safe behaviour (spec §J risk 2).
+**Status (2026-12-08): 71 entries across 12 crops (rice, maize, tomato, potato, chilli, onion, groundnut, black gram, banana, mango, brinjal, papaya); none are verified yet, and none has `approved_for_drone: true`.** Each entry was copied from an ICAR or SAU (TNAU) source opened on the date in `accessed_on`; no entry was written from memory, and no dose was converted (per-acre, per-10-litre and percent doses keep the source's unit). Since 2026-12-08 the app shows `pending_review` entries to farmers, clearly marked "Not yet checked by an agronomist" with an instruction to confirm with the local KVK; verified entries are listed first. Only `verified` entries can ever be ordered for drone spraying. Entries added on 2026-12-08 are listed in `scripts/treatments/add_sourced_entries_2026_12_08.py`.
 
 ## Files
 

@@ -223,6 +223,292 @@
         "reviewed_on": null,
         "notes": "Source states a single value; stored as min = max (no range invented). Source gives 3 ml/10 lit at vegetative stage (not stored; unit not in schema and conversion not allowed). PHI and water volume not stated in source. No CIB&RC/DPPQS drone approval found for this product/target, so approved_for_drone=false. Check current CIB&RC label for this crop/target before verifying."
       }
+    },
+    {
+      "id": "rice.blast.tricyclazole.75_wp",
+      "type": "chemical",
+      "target_condition": "Blast",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Tricyclazole",
+        "formulation": "75 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 500,
+        "max": 500,
+        "unit": "g/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University, Dept. of Plant Pathology",
+          "publisher_type": "SAU",
+          "title": "Management of diseases of important Agriculture Crops of Tamil Nadu",
+          "url": "https://agritech.tnau.ac.in/pdf/8.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Rice - Blast - main field, chemical"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Tricyclozole 75 WP @ 500g/ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "rice.blast.carbendazim.50_wp",
+      "type": "chemical",
+      "target_condition": "Blast",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Carbendazim",
+        "formulation": "50 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 500,
+        "max": 500,
+        "unit": "g/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University, Dept. of Plant Pathology",
+          "publisher_type": "SAU",
+          "title": "Management of diseases of important Agriculture Crops of Tamil Nadu",
+          "url": "https://agritech.tnau.ac.in/pdf/8.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Rice - Blast - main field, chemical"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Carbendazim 50WP @ 500g/ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "rice.blast.azoxystrobin.25_sc",
+      "type": "chemical",
+      "target_condition": "Blast",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Azoxystrobin",
+        "formulation": "25 SC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 500,
+        "max": 500,
+        "unit": "ml/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University, Dept. of Plant Pathology",
+          "publisher_type": "SAU",
+          "title": "Management of diseases of important Agriculture Crops of Tamil Nadu",
+          "url": "https://agritech.tnau.ac.in/pdf/8.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Rice - Blast - main field, chemical"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Azoxystrobin 25 SC @ 500 ml/ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "rice.tungro.thiamethoxam.25_wdg",
+      "type": "chemical",
+      "target_condition": "Tungro",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Thiamethoxam",
+        "formulation": "25 WDG",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 100,
+        "max": 100,
+        "unit": "g/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University, Dept. of Plant Pathology",
+          "publisher_type": "SAU",
+          "title": "Management of diseases of important Agriculture Crops of Tamil Nadu",
+          "url": "https://agritech.tnau.ac.in/pdf/8.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Rice - Tungro - vector control, main field"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Thiamethoxam 25 WDG 100g/ha ... at 15 and 30 days after transplanting'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Viral disease: there is no chemical cure for infected plants; the chemical controls the insect vector only. Vector: green leafhopper."
+      }
+    },
+    {
+      "id": "rice.tungro.imidacloprid.17_8_sl",
+      "type": "chemical",
+      "target_condition": "Tungro",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Imidacloprid",
+        "formulation": "17.8 SL",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 100,
+        "max": 100,
+        "unit": "ml/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University, Dept. of Plant Pathology",
+          "publisher_type": "SAU",
+          "title": "Management of diseases of important Agriculture Crops of Tamil Nadu",
+          "url": "https://agritech.tnau.ac.in/pdf/8.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Rice - Tungro - vector control, main field"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Imidacloprid 17.8 SL 100ml/ha at 15 and 30 days after transplanting'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Viral disease: there is no chemical cure for infected plants; the chemical controls the insect vector only. Vector: green leafhopper."
+      }
+    },
+    {
+      "id": "rice.tungro.non_chemical.rogue_infected_plants",
+      "type": "non_chemical",
+      "target_condition": "Tungro",
+      "target_type": "disease",
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "steps": [
+        "If tungro is noticed in the early stages of the crop, remove the infected plants immediately and repeat the vector spray."
+      ],
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of October 2023",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2023/CPPS-Oct.%202023%20PSR.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Rice"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'If tungro disease or grassy stunt is noticed in the early stages of crop, remove the infected plants immediately and repeat the spray'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "rice.white_stem_borer.flubendiamide.20_wg",
+      "type": "chemical",
+      "target_condition": "White Stem Borer",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Flubendiamide",
+        "formulation": "20% WG",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 50,
+        "max": 50,
+        "unit": "g/acre",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of July 2025",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2025/05.%20Pest%20forecast%20Report%20-%20July%202025.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Paddy - stem borer"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'flubendiamide 20%WG 50g/ac'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. The source says 'stem borer' without naming the species; confirm it applies to white stem borer."
+      }
+    },
+    {
+      "id": "rice.white_stem_borer.cartap_hydrochloride.50_sp",
+      "type": "chemical",
+      "target_condition": "White Stem Borer",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Cartap hydrochloride",
+        "formulation": "50% SP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 400,
+        "max": 400,
+        "unit": "g/acre",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of July 2025",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2025/05.%20Pest%20forecast%20Report%20-%20July%202025.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Paddy - stem borer"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'cartap hydrochloride 50% SP 400 gram/ac'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. The source says 'stem borer' without naming the species; confirm it applies to white stem borer."
+      }
     }
   ]
 }

@@ -53,9 +53,12 @@ def document(*entries, crop="Rice"):
 
 
 class ShippedKnowledgeBaseTests(unittest.TestCase):
-    def test_schema_is_valid_and_labels_match_the_v21_classifier(self):
+    def test_schema_is_valid_and_labels_match_the_condition_models(self):
         Draft202012Validator.check_schema(SCHEMA)
-        classes = json.loads((ROOT / "models/vision/v2_1/D/convnext_tiny/config.json").read_text())["classes"]
+        classes = set(json.loads((ROOT / "models/vision/v2_1/D/convnext_tiny/config.json").read_text())["classes"])
+        v4 = ROOT / "models/vision/v4/evaluation.json"
+        if v4.is_file():  # the v4 model adds conditions (blast, rust, sigatoka, ...); the schema must name every one
+            classes |= set(json.loads(v4.read_text())["classes"]["condition"])
         self.assertEqual(sorted(SCHEMA["$defs"]["entry"]["properties"]["target_condition"]["enum"]), sorted(classes))
 
     def test_t1_every_shipped_entry_validates(self):

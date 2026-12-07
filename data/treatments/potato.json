@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "crop": "Potato",
+  "entries": [
+    {
+      "id": "potato.late_blight.mancozeb.75_wp",
+      "type": "chemical",
+      "target_condition": "Late Blight",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Mancozeb",
+        "formulation": "75 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 0.25,
+        "max": 0.25,
+        "unit": "%",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "ICAR-Central Potato Research Institute, Shimla (S. Sharma)",
+          "publisher_type": "ICAR",
+          "title": "Scheduling fungicide applications for economic management of late blight using Indo-Blightcast model (Potato Journal 46(2))",
+          "url": "https://epubs.icar.org.in/index.php/PotatoJ/article/view/100519",
+          "accessed_on": "2026-12-08",
+          "section": "Treatments"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Mancozeb (@ 0.25%) was sprayed prophylactically'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Prophylactic (before disease) spray in an ICAR-CPRI trial."
+      }
+    },
+    {
+      "id": "potato.late_blight.cymoxanil_mancozeb.8_64_wp",
+      "type": "chemical",
+      "target_condition": "Late Blight",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Cymoxanil + Mancozeb",
+        "formulation": "8% + 64% WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 0.3,
+        "max": 0.3,
+        "unit": "%",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "ICAR-Central Potato Research Institute, Shimla (S. Sharma)",
+          "publisher_type": "ICAR",
+          "title": "Scheduling fungicide applications for economic management of late blight using Indo-Blightcast model (Potato Journal 46(2))",
+          "url": "https://epubs.icar.org.in/index.php/PotatoJ/article/view/100519",
+          "accessed_on": "2026-12-08",
+          "section": "Treatments"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'at onset of disease, translaminar/systemic fungicides (cymoxanil + mancozeb @ 0.3% ...) were applied'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Spray at the onset of disease."
+      }
+    }
+  ]
+}

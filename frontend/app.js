@@ -456,7 +456,7 @@ function renderReports(records, analysesResult) {
   const count = records.reduce((sum, record) => sum + record.fields.length, 0);
   const analysesOk = analysesResult.status === 'fulfilled';
   const panel = makeNode('article', '', 'panel product-empty-state');
-  panel.append(makeNode('h2', 'Account data export'), makeNode('p', `${records.length} farms · ${count} fields · ${analysesOk ? `${analysesResult.value.length} analyses` : 'analyses unavailable'}`));
+  panel.append(makeNode('h2', 'Account data export'), makeNode('p', `${records.length} ${records.length === 1 ? 'farm' : 'farms'} · ${count} ${count === 1 ? 'field' : 'fields'} · ${analysesOk ? `${analysesResult.value.length} analyses` : 'analyses unavailable'}`));
   if (!analysesOk) panel.append(makeNode('p', `The export will not include analyses: ${errorText(analysesResult)}`, 'form-message'));
   const download = makeButton('Download JSON report', 'button button-primary');
   download.addEventListener('click', () => {
@@ -550,16 +550,19 @@ async function renderAdminDashboard() {
     const reviewPanel = makeNode('article', '', 'panel live-farm-card'); reviewPanel.append(makeNode('h2', `Unreviewed feedback (${reviews.length})`));
     if (!reviews.length) reviewPanel.append(makeNode('p', 'No feedback is waiting for review.'));
     for (const item of reviews) {
-      const form = makeNode('form', '', 'live-create-form'); form.append(makeNode('p', `Analysis ${item.analysis_id} · ${item.verdict} · expected: ${item.expected_condition || 'not provided'} · ${item.notes || ''}`));
+      const form = makeNode('form', '', 'live-create-form'); form.append(makeNode('p', `Analysis ${item.analysis_id} · ${item.verdict} · expected condition: ${item.expected_condition || 'not provided'} · expected crop: ${item.expected_crop || 'not provided'} · ${item.notes || ''}`));
+      const photo = document.createElement('img'); photo.alt = 'Photo the farmer analysed'; photo.className = 'analysis-result-image'; form.append(photo);
+      api.feedbackImageUrl(item.id).then(url => { photo.src = url; }).catch(() => { photo.replaceWith(makeNode('p', 'Photo unavailable.')); });
       const decision = document.createElement('select'); decision.name = 'decision';
       for (const value of ['CONFIRMED', 'CORRECTED', 'REJECTED']) decision.add(new Option(value, value));
-      const verified = document.createElement('input'); verified.name = 'verified_condition'; verified.placeholder = 'Verified condition (required for corrected)';
+      const verified = document.createElement('input'); verified.name = 'verified_condition'; verified.placeholder = 'Verified condition';
+      const verifiedCrop = cropInput('verified_crop', 'Verified crop'); verifiedCrop.value = item.expected_crop || '';
       const notes = document.createElement('input'); notes.name = 'review_notes'; notes.placeholder = 'Review notes';
       const submit = makeNode('button', 'Save review', 'button button-secondary'); submit.type = 'submit';
-      const message = makeNode('p', '', 'form-message'); form.append(decision, verified, notes, submit, message);
+      const message = makeNode('p', '', 'form-message'); form.append(decision, verified, verifiedCrop, notes, submit, message);
       form.addEventListener('submit', async event => {
         event.preventDefault(); submit.disabled = true;
-        try { await api.reviewFeedback(item.id, { decision: decision.value, verified_condition: verified.value || null, review_notes: notes.value || null }); await renderAdminDashboard(); }
+        try { await api.reviewFeedback(item.id, { decision: decision.value, verified_condition: verified.value || null, verified_crop: verifiedCrop.value.trim() || null, review_notes: notes.value || null }); await renderAdminDashboard(); }
         catch (error) { message.textContent = error.message; submit.disabled = false; }
       });
       reviewPanel.append(form);
@@ -798,7 +801,7 @@ async function loadWorkspace(profile) {
   setFarmRecords(records);
   const riskResults = await Promise.allSettled(activeFields.map(field => api.getFieldRisk(field.id)));
   const risks = new Map(activeFields.map((field, index) => [field.id, riskResults[index].status === 'fulfilled' ? { value: riskResults[index].value } : { error: errorText(riskResults[index]) }]));
-  document.querySelector('#farmSelectName').textContent = records.length ? `${records.length} farms` : 'No farms yet';
+  document.querySelector('#farmSelectName').textContent = records.length ? `${records.length} ${records.length === 1 ? 'farm' : 'farms'}` : 'No farms yet';
   safeRender('overview', 'Farm overview', () => renderWorkspaceOverview(records, analysesResult));
   safeRender('farms', 'Farms and fields', () => renderFarmManagement(allRecords, profile, cropsResult));
   try { renderAnalysisContext(records); } catch (error) { notify(`Analysis form unavailable: ${error.message}`); }
@@ -826,11 +829,64 @@ function clearSelectedImage() {
   if (preview) preview.hidden = true;
 }
 
+// Phone cameras often produce 4-12 MB photos, but a hosted deployment (Vercel) rejects request bodies over
+// 4.5 MB before they reach the API. The models only look at a 224-256 px version of the image, so the browser
+// resizes large photos (longest side at most 2048 px, JPEG) to stay well under that limit before uploading.
+const MAX_SOURCE_IMAGE_BYTES = 30 * 1024 * 1024;
+const UPLOAD_TARGET_BYTES = Math.floor(3.5 * 1024 * 1024);
+const UPLOAD_STEPS = [[2048, 0.9], [1600, 0.85], [1280, 0.8], [1024, 0.75]];
+
+async function decodeImage(file) {
+  if (typeof createImageBitmap === 'function') {
+    try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch { /* fall back to <img> */ }
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = url;
+    await img.decode();
+    return img;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function prepareImageForUpload(file) {
+  let image;
+  try { image = await decodeImage(file); } catch { return file; }
+  const width = image.width || image.naturalWidth;
+  const height = image.height || image.naturalHeight;
+  const longEdge = Math.max(width, height);
+  try {
+    if (!longEdge) return file;
+    if (file.size <= UPLOAD_TARGET_BYTES && longEdge <= 2048) return file;
+    for (const [edge, quality] of UPLOAD_STEPS) {
+      const scale = Math.min(1, edge / longEdge);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(width * scale));
+      canvas.height = Math.max(1, Math.round(height * scale));
+      const context = canvas.getContext('2d');
+      context.fillStyle = '#ffffff'; // transparent PNG areas become white, not black, in the JPEG
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+      if (blob && blob.size <= UPLOAD_TARGET_BYTES) {
+        const name = `${String(file.name || 'crop-photo').replace(/\.[^.]+$/, '')}.jpg`;
+        return new File([blob], name, { type: 'image/jpeg', lastModified: file.lastModified || Date.now() });
+      }
+    }
+    return file;
+  } finally {
+    image.close?.();
+  }
+}
+
 function selectImage(file) {
   if (!file) return;
   let problem = null;
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) problem = 'Choose a JPG, PNG or WEBP image.';
-  else if (file.size > 10 * 1024 * 1024) problem = 'The image must be smaller than 10 MB.';
+  else if (file.size > MAX_SOURCE_IMAGE_BYTES) problem = 'The image must be smaller than 30 MB.';
   if (problem) { clearSelectedImage(); notify(problem); return; }
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   selectedFile = file;
@@ -866,6 +922,15 @@ function isTransient(error) {
 // Optional Crop Validator output; null means the check was not run.
 function cropCheckText(check) {
   if (!check) return null;
+  if (check.model_version === 'V4') {
+    // v4 crop identification: name the crop only when the model is confident enough.
+    const best = `${check.predicted_crop} (${percent(check.confidence)})`;
+    const others = (check.top_crops || []).slice(1).map(item => `${item.crop} ${percent(item.confidence)}`).join(', ');
+    let text = check.identified ? `Crop identified: ${best}.` : `Crop not identified with confidence. Best guess: ${best}${others ? `; also possible: ${others}` : ''}.`;
+    if (check.matches === false) text += ` Your crop record says ${check.expected_crop}: please check that the right field or crop was selected.`;
+    else if (check.matches === true) text += ` Matches your crop record (${check.expected_crop}).`;
+    return text;
+  }
   const seen = `Photo looks like ${check.predicted_crop} (${percent(check.confidence)} raw confidence)`;
   if (check.matches === false) return `Crop check: ${seen}, but the crop cycle is ${check.expected_crop}. Please confirm the right field or crop was selected.`;
   if (check.matches === true) return `Crop check: ${seen}, consistent with ${check.expected_crop}.`;
@@ -921,15 +986,24 @@ analyzeButton?.addEventListener('click', async () => {
   setResultState('Uploading image', 'Sending the selected image to the AgriGuardian API…');
   let payload;
   try {
+    analyzeButton.textContent = 'Preparing image…';
+    const uploadFile = await prepareImageForUpload(selectedFile);
+    if (uploadFile.size > UPLOAD_TARGET_BYTES + 512 * 1024) {
+      throw new Error(`This image is ${(uploadFile.size / (1024 * 1024)).toFixed(1)} MB and could not be made smaller in this browser. Please use a smaller photo (under 4 MB).`);
+    }
+    analyzeButton.textContent = 'Uploading image…';
     payload = await api.analyze({
-      file: selectedFile,
+      file: uploadFile,
       fieldId: analysisFieldSelect.value || undefined,
       cropCycleId: document.querySelector('#analysisCropCycle')?.value || undefined,
       previousAnalysisId: selectedFollowupAnalysis || undefined,
       notes: document.querySelector('.notes-label textarea').value.trim(),
     });
+    // The upload succeeded: clear the notes so they are not reused for the next photo.
+    const notesBox = document.querySelector('.notes-label textarea');
+    if (notesBox) notesBox.value = '';
   } catch (error) {
-    setResultState('Upload failed', `${error.message} Check the API address and model readiness, then try again.`);
+    setResultState('Upload failed', `${error.message} Check your internet connection and try again.`);
     setAnalyzeButtonIdle();
     return;
   }
@@ -978,6 +1052,24 @@ analyzeButton?.addEventListener('click', async () => {
   }
 });
 
+const CROP_NAMES = ['Rice', 'Wheat', 'Maize', 'Sorghum', 'Pearl millet', 'Barley', 'Cotton', 'Sugarcane', 'Chickpea', 'Pigeon pea',
+  'Green gram', 'Black gram', 'Cowpea', 'Lentil', 'Pea', 'Soybean', 'Groundnut', 'Mustard', 'Sesame', 'Sunflower', 'Tomato', 'Potato',
+  'Brinjal', 'Chilli', 'Okra', 'Onion', 'Garlic', 'Bitter gourd', 'Bottle gourd', 'Pumpkin', 'Cucumber', 'Ridge gourd', 'Spinach',
+  'Radish', 'Carrot', 'Coriander', 'Fenugreek', 'Banana', 'Mango', 'Papaya', 'Guava', 'Pomegranate', 'Citrus', 'Grape', 'Coconut',
+  'Cashew', 'Tea', 'Coffee', 'Turmeric', 'Ginger', 'Black pepper', 'Cassava', 'Sweet potato', 'Jackfruit', 'Pineapple', 'Colocasia'];
+
+function cropInput(name, placeholder) {
+  const input = document.createElement('input'); input.name = name; input.maxLength = 100; input.placeholder = placeholder;
+  let list = document.getElementById('cropNameList');
+  if (!list) {
+    list = document.createElement('datalist'); list.id = 'cropNameList';
+    for (const crop of CROP_NAMES) list.append(new Option(crop, crop));
+    document.body.append(list);
+  }
+  input.setAttribute('list', 'cropNameList');
+  return input;
+}
+
 function renderFeedbackForm(container, analysisId) {
   const form = makeNode('form', '', 'analysis-feedback live-create-form');
   form.append(makeNode('h3', 'Was this useful?'));
@@ -989,17 +1081,26 @@ function renderFeedbackForm(container, analysisId) {
   const expectedLabel = makeNode('label', 'Expected condition');
   const expected = document.createElement('input'); expected.name = 'expected_condition'; expected.maxLength = 150; expected.required = false;
   expectedLabel.append(expected); expectedLabel.hidden = true; form.append(expectedLabel);
+  const cropLabel = makeNode('label', 'Which crop is in the photo? (optional)');
+  const crop = cropInput('expected_crop', 'For example Rice, Tomato, Chilli');
+  cropLabel.append(crop); form.append(cropLabel);
+  const consentLabel = makeNode('label', '', 'checkbox-label');
+  const consent = document.createElement('input'); consent.type = 'checkbox'; consent.name = 'training_consent';
+  consentLabel.append(consent, ' I agree that this photo and my answer may be used, after expert review, to train and improve the AgriGuardian AI.');
+  form.append(consentLabel);
   const notesLabel = makeNode('label', 'Notes (optional)');
   const notes = document.createElement('textarea'); notes.name = 'notes'; notes.maxLength = 5000; notes.rows = 2;
   notesLabel.append(notes); form.append(notesLabel);
   const submit = makeNode('button', 'Submit feedback', 'button button-secondary'); submit.type = 'submit'; form.append(submit);
   const message = makeNode('p', '', 'form-message'); form.append(message);
-  verdict.addEventListener('change', () => { expectedLabel.hidden = verdict.value !== 'INCORRECT'; expected.required = verdict.value === 'INCORRECT'; });
+  verdict.addEventListener('change', () => { expectedLabel.hidden = verdict.value !== 'INCORRECT'; });
   form.addEventListener('submit', async event => {
-    event.preventDefault(); submit.disabled = true;
+    event.preventDefault();
+    if (verdict.value === 'INCORRECT' && !expected.value.trim() && !crop.value.trim()) { message.textContent = 'Tell us the right condition or the right crop.'; return; }
+    submit.disabled = true;
     try {
-      await api.submitFeedback({ analysis_id: analysisId, verdict: verdict.value, expected_condition: expected.value.trim() || null, notes: notes.value.trim() || null });
-      form.replaceChildren(makeNode('h3', 'Thank you for your feedback'), makeNode('p', 'Your response is saved for agronomist review. It does not change the model result.'));
+      await api.submitFeedback({ analysis_id: analysisId, verdict: verdict.value, expected_condition: expected.value.trim() || null, expected_crop: crop.value.trim() || null, training_consent: consent.checked, notes: notes.value.trim() || null });
+      form.replaceChildren(makeNode('h3', 'Thank you for your feedback'), makeNode('p', consent.checked ? 'Your answer is saved for expert review. Reviewed answers are used to retrain the AI, so it gets better over time.' : 'Your answer is saved for expert review. Your photo will not be used for training.'));
     } catch (error) {
       if (error.status === 409) form.replaceChildren(makeNode('h3', 'Feedback already submitted'), makeNode('p', `Feedback was not accepted for this analysis: ${error.message}`));
       else { message.textContent = error.message; submit.disabled = false; }

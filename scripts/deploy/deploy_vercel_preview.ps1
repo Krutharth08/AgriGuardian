@@ -49,11 +49,14 @@ if ($stores -notmatch "agriguardian-files") {
     Vc blob create-store agriguardian-files --access private --region bom1 --yes --environment preview --environment production
 } else { Write-Host "  store already exists" }
 
-Write-Host "`n[4/7] Upload the two AI models in use (about 160 MB; may take a few minutes)"
+Write-Host "`n[4/7] Upload the AI models in use (160-330 MB; may take a few minutes)"
 $models = @(
     "models/vision/v2/health_gate/checkpoints/agriguardian_v2_health_gate_best.pth",
     "models/vision/v2_1/D/convnext_tiny/best.pth"
 )
+# AgriGuardian v4 is uploaded when it exists; the app only switches on the heads its evaluation.json released.
+$v4 = "models/vision/v4/agriguardian_v4.pth"
+if (Test-Path (Join-Path $Root ($v4 -replace "/", "\"))) { $models += $v4 }
 # Blob uploads use the store's read-write token, which Vercel added to the project when the store was
 # connected. It is pulled into this process only (temporary file, deleted at once; never printed).
 Remove-Item Env:VERCEL_OIDC_TOKEN, Env:BLOB_STORE_ID -ErrorAction SilentlyContinue
@@ -71,6 +74,11 @@ foreach ($m in $models) {
     Vc blob put $local --pathname $m --access private --force --rw-token $rw
 }
 $rw = $null
+if ($models -contains $v4) {
+    # Pin the v4 checkpoint's SHA-256 so the app refuses a replaced Blob object (security review D-08).
+    $hash = (Get-FileHash -Algorithm SHA256 (Join-Path $Root ($v4 -replace "/", "\"))).Hash.ToLower()
+    $pinValue = "vision/v4/agriguardian_v4.pth=$hash"
+}
 
 Write-Host "`n[5/7] Preview settings (non-secret)"
 $cfg = Get-Content (Join-Path $Root "frontend\config.js") -Raw
@@ -86,6 +94,7 @@ $config = [ordered]@{
     SUPABASE_URL = $supabaseUrl; SUPABASE_ANON_KEY = $supabaseKey
     VERCEL_SUPPORT_LARGE_FUNCTIONS = "1"
 }
+if ($pinValue) { $config["AGRIGUARDIAN_MODEL_SHA256"] = $pinValue }
 foreach ($k in $config.Keys) { Set-PreviewEnv $k $config[$k] }
 
 Write-Host "`n[6/7] Secrets"

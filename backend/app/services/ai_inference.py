@@ -36,6 +36,11 @@ CONDITION_CHECKPOINT = _checkpoint_path(
 CROP_VALIDATOR_CHECKPOINT = _checkpoint_path(
     "AGRIGUARDIAN_CROP_VALIDATOR_CHECKPOINT", "models/vision/crop_validator/v1/best.pth")
 CROP_MIN_CONFIDENCE = float(os.getenv("AGRIGUARDIAN_CROP_MIN_CONFIDENCE", "0.80"))
+# AgriGuardian v4 (BioCLIP encoder with crop / health / condition heads). Each head is switched on only when
+# models/vision/v4/evaluation.json says it passed its pre-registered release rule; the others keep using V2/V2.1.
+# AGRIGUARDIAN_V4=off disables v4 completely.
+V4_CHECKPOINT = _checkpoint_path("AGRIGUARDIAN_V4_CHECKPOINT", "models/vision/v4/agriguardian_v4.pth")
+V4_ENABLED = os.getenv("AGRIGUARDIAN_V4", "on").strip().lower() not in {"off", "0", "false", "no"}
 HEALTH_VERSION = "V2"      # fallback when a checkpoint has no agriguardian_version tag
 CONDITION_VERSION = "V2.1"
 HEALTH_MIN_CONFIDENCE = float(os.getenv("AGRIGUARDIAN_HEALTH_MIN_CONFIDENCE", "0.70"))
@@ -52,6 +57,9 @@ class ModelStatus:
     condition_error: str | None = None
     crop_validator: str = "unavailable"
     crop_validator_error: str | None = None
+    v4: str = "unavailable"
+    v4_heads: tuple = ()
+    v4_error: str | None = None
     device: str = "cpu"
     cuda_available: bool = False
     cuda_device: str | None = None
@@ -70,6 +78,9 @@ class AIInferenceService:
         self.crop_model: nn.Module | None = None
         self.crop_classes: list[str] = []
         self.crop_version: str | None = None
+        self.v4_model: nn.Module | None = None
+        self.v4_info: dict = {}
+        self.v4_transform = None
         self._load_lock = threading.Lock()
         self.status = ModelStatus(
             device=str(self.device),
@@ -120,6 +131,71 @@ class AIInferenceService:
             self.condition_classifier = None
 
         self._load_crop_validator()
+        self._load_v4()
+
+    def _load_v4(self) -> None:
+        """Optional: v4 heads that passed their release rule replace the matching V2 answer."""
+        try:
+            evaluation_path = V4_CHECKPOINT.with_name("evaluation.json")
+            if not V4_ENABLED:
+                self.status.v4 = "disabled"
+                return
+            if not evaluation_path.is_file():
+                self.status.v4 = "unavailable"
+                return
+            evaluation = json.loads(evaluation_path.read_text(encoding="utf-8"))
+            heads = tuple(name for name, released in (evaluation.get("release") or {}).items() if released)
+            if not heads:
+                self.status.v4 = "disabled_below_release_bar"
+                return
+            from models.vision.v4 import model as v4_model  # imports open_clip only when v4 is used
+
+            model, checkpoint = v4_model.load(storage.ensure_model_file(V4_CHECKPOINT), self.device)
+            self.v4_model, self.v4_transform = model, v4_model.eval_transform()
+            self.v4_info = {"classes": checkpoint["classes"], "calibration": evaluation.get("calibration") or {},
+                            "heads": heads, "version": "V4"}
+            self.status.v4, self.status.v4_heads = "ready", heads
+        except Exception as exc:
+            self.v4_model = None
+            self.status.v4 = "unavailable"
+            self.status.v4_error = f"{type(exc).__name__}: {exc}"
+
+    def _v4_predict(self, image: Image.Image) -> dict | None:
+        if self.v4_model is None:
+            return None
+        tensor = self.v4_transform(image.convert("RGB")).unsqueeze(0).to(self.device)
+        logits = self.v4_model(tensor)
+        calibration = self.v4_info["calibration"]
+        classes = self.v4_info["classes"]
+
+        def probs(head: str) -> torch.Tensor:
+            temperature = float((calibration.get(head) or {}).get("temperature") or 1.0)
+            return torch.softmax(logits[head][0].float() / temperature, dim=0)
+
+        result = {"heads": self.v4_info["heads"]}
+        crop_p = probs("crop")
+        top = torch.topk(crop_p, k=min(3, len(classes["crop"])))
+        crops = [{"crop": classes["crop"][int(i)], "confidence": float(p)} for p, i in zip(top.values, top.indices)]
+        crop_min = float((calibration.get("crop") or {}).get("min_confidence") or 0.6)
+        result["crop"] = {"top": crops, "identified": crops[0]["confidence"] >= crop_min and crops[0]["crop"] != "Other",
+                          "min_confidence": crop_min}
+        health_p = probs("health")
+        result["health"] = {"label": "Healthy" if health_p[0] >= health_p[1] else "Unhealthy",
+                            "confidence": float(health_p.max())}
+        cond_p = probs("condition")
+        allowed = None
+        if result["crop"]["identified"]:
+            allowed = (classes.get("crop_conditions") or {}).get(crops[0]["crop"])
+        if allowed:
+            mask = torch.tensor([name in allowed for name in classes["condition"]], device=cond_p.device)
+            cond_p = torch.where(mask, cond_p, torch.zeros_like(cond_p))
+            cond_p = cond_p / cond_p.sum().clamp_min(1e-9)
+        top = torch.topk(cond_p, k=min(3, len(classes["condition"])))
+        result["condition"] = {
+            "top": [{"condition": classes["condition"][int(i)], "confidence": float(p)} for p, i in zip(top.values, top.indices)],
+            "min_confidence": float((calibration.get("condition") or {}).get("min_confidence") or CONDITION_MIN_CONFIDENCE),
+            "restricted_to_crop": bool(allowed)}
+        return result
 
     def _load_crop_validator(self) -> None:
         """Optional: a missing or below-bar crop validator never blocks analyses."""
@@ -168,11 +244,16 @@ class AIInferenceService:
 
         started = time.perf_counter()
         tensor = self.health_transform(image.convert("RGB")).unsqueeze(0).to(self.device)
-        probabilities = torch.softmax(self.health_model(tensor), dim=1)[0]
-        confidence, class_index = probabilities.max(dim=0)
-        health_label = self.health_classes[int(class_index)]
-        health_confidence = float(confidence.item())
-        crop_check = self._crop_check(tensor, expected_crop)
+        v4 = self._v4_predict(image)
+        heads = v4["heads"] if v4 else ()
+        if "health" in heads:
+            health_label, health_confidence = v4["health"]["label"], v4["health"]["confidence"]
+        else:
+            probabilities = torch.softmax(self.health_model(tensor), dim=1)[0]
+            confidence, class_index = probabilities.max(dim=0)
+            health_label = self.health_classes[int(class_index)]
+            health_confidence = float(confidence.item())
+        crop_check = self._v4_crop_check(v4, expected_crop) if "crop" in heads else self._crop_check(tensor, expected_crop)
         if health_confidence < HEALTH_MIN_CONFIDENCE:
             health_status = "uncertain"
         else:
@@ -183,31 +264,60 @@ class AIInferenceService:
         condition_confidence: float | None = None
         classifier_used = False
         if health_status == "unhealthy":
-            if self.condition_classifier is None:
+            if self.condition_classifier is None and "condition" not in heads:
                 raise RuntimeError(
                     "Condition classifier unavailable: "
                     f"{self.status.condition_error or 'not loaded'}"
                 )
             classifier_used = True
-            top_predictions = self.condition_classifier.predict_image_topk(image, k=3)
-            if top_predictions and float(top_predictions[0]["confidence"]) >= CONDITION_MIN_CONFIDENCE:
+            if "condition" in heads:
+                top_predictions = v4["condition"]["top"]
+                threshold = v4["condition"]["min_confidence"]
+            else:
+                top_predictions = self.condition_classifier.predict_image_topk(image, k=3)
+                threshold = CONDITION_MIN_CONFIDENCE
+            if top_predictions and float(top_predictions[0]["confidence"]) >= threshold:
                 condition = str(top_predictions[0]["condition"])
                 condition_confidence = float(top_predictions[0]["confidence"])
 
+        name, version = self._model_label(heads, classifier_used)
         return {
             "health_status": health_status,
             "health_confidence": health_confidence,
             "condition": condition,
             "confidence": condition_confidence,
             "top_predictions": top_predictions,
-            "model_name": "EfficientNet-B0 + ConvNeXt-Tiny" if classifier_used else "EfficientNet-B0 Health Gate",
-            "model_version": f"{self.health_version} + {self.condition_version}" if classifier_used else self.health_version,
+            "model_name": name,
+            "model_version": version,
             "inference_ms": round((time.perf_counter() - started) * 1000, 2),
             "device": str(self.device),
             "condition_classifier_used": classifier_used,
             "abstained": health_status == "uncertain" or (classifier_used and condition is None),
             "crop_check": crop_check,
         }
+
+    def _model_label(self, heads: tuple, classifier_used: bool) -> tuple[str, str]:
+        health = ("BioCLIP v4", "V4") if "health" in heads else ("EfficientNet-B0", self.health_version)
+        if not classifier_used:
+            names, versions = [health[0] + (" Health Gate" if health[1] != "V4" else "")], [health[1]]
+        else:
+            condition = ("BioCLIP v4", "V4") if "condition" in heads else ("ConvNeXt-Tiny", self.condition_version)
+            names = list(dict.fromkeys([health[0], condition[0]]))
+            versions = list(dict.fromkeys([health[1], condition[1]]))
+        if "crop" in heads and "BioCLIP v4" not in names:
+            names.append("BioCLIP v4 crop ID")
+            versions.append("V4")
+        return " + ".join(names), " + ".join(versions)
+
+    def _v4_crop_check(self, v4: dict, expected_crop: str | None) -> dict:
+        crop = v4["crop"]
+        best = crop["top"][0]
+        predicted = best["crop"] if crop["identified"] else None
+        matches = None
+        if expected_crop and predicted:
+            matches = predicted.lower() == expected_crop.strip().lower()
+        return {"predicted_crop": predicted or best["crop"], "confidence": best["confidence"], "identified": crop["identified"],
+                "top_crops": crop["top"], "expected_crop": expected_crop, "matches": matches, "model_version": "V4"}
 
     def readiness(self) -> dict:
         return {
@@ -216,7 +326,8 @@ class AIInferenceService:
                 "health_gate": self.status.health_gate,
                 "condition_classifier": self.status.condition_classifier,
             },
-            "optional_models": {"crop_validator": self.status.crop_validator},
+            "optional_models": {"crop_validator": self.status.crop_validator, "v4": self.status.v4,
+                                "v4_active_heads": list(self.status.v4_heads)},
             "device": self.status.device,
             "cuda_available": self.status.cuda_available,
             "cuda_device": self.status.cuda_device,

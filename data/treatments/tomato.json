@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "crop": "Tomato",
+  "entries": [
+    {
+      "id": "tomato.early_blight.mancozeb.75_wp",
+      "type": "chemical",
+      "target_condition": "Early Blight",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Mancozeb",
+        "formulation": "75% WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 2,
+        "max": 2,
+        "unit": "g/L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of August 2023",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2023/CPPS-PSR-August%202023.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Tomato - early blight"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'spray Mancozeb 75% WP @ 2 g/ lit of water, twice at weekly intervals'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "tomato.early_blight.azoxystrobin.23_sc",
+      "type": "chemical",
+      "target_condition": "Early Blight",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Azoxystrobin",
+        "formulation": "23% SC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 200,
+        "max": 200,
+        "unit": "ml/acre",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Agritech Portal (Dept. of Plant Pathology)",
+          "publisher_type": "SAU",
+          "title": "Tomato - Early blight (Alternaria solani)",
+          "url": "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_2.html",
+          "accessed_on": "2026-12-08",
+          "section": "Integrated Disease Management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Azoxystrobin 23% SC @ 200 ml/acre'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "tomato.late_blight.cyazofamid.34_5_sc",
+      "type": "chemical",
+      "target_condition": "Late Blight",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Cyazofamid",
+        "formulation": "34.5% SC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 80,
+        "max": 80,
+        "unit": "ml/acre",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Agritech Portal (Dept. of Plant Pathology)",
+          "publisher_type": "SAU",
+          "title": "Tomato - Late blight (Phytophthora infestans)",
+          "url": "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_8.html",
+          "accessed_on": "2026-12-08",
+          "section": "Management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Cyazofamid 34.5% SC @ 80 ml/acre'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "tomato.late_blight.azoxystrobin.23_sc",
+      "type": "chemical",
+      "target_condition": "Late Blight",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Azoxystrobin",
+        "formulation": "23% SC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 200,
+        "max": 200,
+        "unit": "ml/acre",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Agritech Portal (Dept. of Plant Pathology)",
+          "publisher_type": "SAU",
+          "title": "Tomato - Late blight (Phytophthora infestans)",
+          "url": "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_8.html",
+          "accessed_on": "2026-12-08",
+          "section": "Management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Azoxystrobin 23% SC @ 200 ml/acre'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "tomato.leaf_curl_virus.imidacloprid.17_8_sl",
+      "type": "chemical",
+      "target_condition": "Leaf Curl Virus",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Imidacloprid",
+        "formulation": "17.8 SL",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 0.3,
+        "max": 0.3,
+        "unit": "ml/L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of August 2023",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2023/CPPS-PSR-August%202023.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Tomato - whitefly"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'For the managemet of whitefly Yellow sticky trap@ 5 nos/acre and spray of Imidacloprid 17.8 SL @ 0.3 ml/lit'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Viral disease: there is no chemical cure for infected plants; the chemical controls the insect vector only. Vector: whitefly."
+      }
+    },
+    {
+      "id": "tomato.leaf_curl_virus.non_chemical.vector_and_roguing",
+      "type": "non_chemical",
+      "target_condition": "Leaf Curl Virus",
+      "target_type": "disease",
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "steps": [
+        "Uproot and destroy plants showing leaf curl.",
+        "Remove the alternate weed host Abutilon indicum.",
+        "Use yellow sticky traps at 12/ha to attract and kill whiteflies.",
+        "Use nitrogen and irrigation judiciously."
+      ],
+      "sources": [
+        {
+          "publisher": "TNAU Agritech Portal",
+          "publisher_type": "SAU",
+          "title": "Tomato - Whitefly (Bemisia tabaci), vector of tomato leaf curl",
+          "url": "https://agritech.tnau.ac.in/crop_protection/tomato/tomato_4.html",
+          "accessed_on": "2026-12-08",
+          "section": "Whitefly - management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Uproot and destroy the diseased leaf curl plants'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    }
+  ]
+}

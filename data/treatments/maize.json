@@ -112,6 +112,367 @@
         "reviewed_on": null,
         "notes": "Source states a single value; stored as min = max (no range invented). Mid- to late-whorl stage; source advises against insecticides at tasseling/post-tasseling. PHI and water volume not stated in source. No CIB&RC/DPPQS drone approval found for this product/target, so approved_for_drone=false. Check current CIB&RC label for this crop/target before verifying."
       }
+    },
+    {
+      "id": "maize.turcicum_leaf_blight.propiconazole.25_ec",
+      "type": "chemical",
+      "target_condition": "Turcicum Leaf Blight",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Propiconazole",
+        "formulation": "25% EC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 250,
+        "max": 250,
+        "unit": "ml/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of December 2023",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2023/CPPS-Pest%20Forecast-December%202023.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Maize - Turcicum leaf blight"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'spraying of mancozeb @ 1 kg / ha or propiconazole 25% EC 250 ml / ha on 35 and 50 DAS'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "maize.sorghum_downy_mildew.metalaxyl_mancozeb.wp",
+      "type": "chemical",
+      "target_condition": "Sorghum Downy Mildew",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Metalaxyl + Mancozeb",
+        "formulation": "WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1000,
+        "max": 1000,
+        "unit": "g/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "ICAR-Indian Institute of Maize Research",
+          "publisher_type": "ICAR",
+          "title": "State recommendation for pest and disease management (Tamil Nadu)",
+          "url": "https://iimr.icar.gov.in/?p=1212",
+          "accessed_on": "2026-12-08",
+          "section": "Downy mildew or Crazy Top (Peronosclerospora sorghi)"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Spray metalaxyl + mancozeb @ 1000 g or mancozeb 1000 g/ha at 20 days after sowing'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "maize.sorghum_downy_mildew.mancozeb.75_wp",
+      "type": "chemical",
+      "target_condition": "Sorghum Downy Mildew",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Mancozeb",
+        "formulation": "75 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1000,
+        "max": 1000,
+        "unit": "g/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "ICAR-Indian Institute of Maize Research",
+          "publisher_type": "ICAR",
+          "title": "State recommendation for pest and disease management (Tamil Nadu)",
+          "url": "https://iimr.icar.gov.in/?p=1212",
+          "accessed_on": "2026-12-08",
+          "section": "Downy mildew or Crazy Top (Peronosclerospora sorghi)"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Spray metalaxyl + mancozeb @ 1000 g or mancozeb 1000 g/ha at 20 days after sowing'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "maize.sorghum_downy_mildew.non_chemical.rogue_and_resistant_hybrid",
+      "type": "non_chemical",
+      "target_condition": "Sorghum Downy Mildew",
+      "target_type": "disease",
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "steps": [
+        "Sow a resistant hybrid.",
+        "Rogue out downy mildew infected plants."
+      ],
+      "sources": [
+        {
+          "publisher": "ICAR-Indian Institute of Maize Research",
+          "publisher_type": "ICAR",
+          "title": "State recommendation for pest and disease management (Tamil Nadu)",
+          "url": "https://iimr.icar.gov.in/?p=1212",
+          "accessed_on": "2026-12-08",
+          "section": "Downy mildew or Crazy Top (Peronosclerospora sorghi)"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Sow resistant hybrid ... Rogue out downy mildew infected plants'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "maize.rust.mancozeb.75_wp",
+      "type": "chemical",
+      "target_condition": "Rust",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Mancozeb",
+        "formulation": "75 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 2,
+        "max": 2,
+        "unit": "g/L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "ICAR-Indian Institute of Maize Research (AICRP Maize)",
+          "publisher_type": "ICAR",
+          "title": "Disease management: State wise predominant diseases and their control measures (Karnataka)",
+          "url": "https://aicrpmaize.icar.gov.in/?p=1172",
+          "accessed_on": "2026-12-08",
+          "section": "Common Rust"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Spray 2g Mancozeb 75 WP per liter water and repeat the same spray after 10 days'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "maize.rust.hexaconazole.5_ec",
+      "type": "chemical",
+      "target_condition": "Rust",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Hexaconazole",
+        "formulation": "5 EC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1,
+        "max": 1,
+        "unit": "ml/L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "ICAR-Indian Institute of Maize Research (AICRP Maize)",
+          "publisher_type": "ICAR",
+          "title": "Disease management: State wise predominant diseases and their control measures (Karnataka)",
+          "url": "https://aicrpmaize.icar.gov.in/?p=1172",
+          "accessed_on": "2026-12-08",
+          "section": "Common Rust"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: '35-50 days after sowing spray the crop with 1 ml Hexaconazole 5 EC ... per liter of water'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "maize.curvularia_leaf_spot.mancozeb.75_wp",
+      "type": "chemical",
+      "target_condition": "Curvularia Leaf Spot",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Mancozeb",
+        "formulation": "75 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1,
+        "max": 1,
+        "unit": "kg/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of December 2024",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2024/05.%20Pest%20Forecast%20Report%20December%202024.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Maize - leaf spot and leaf blight"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'leaf spot and leaf blight ... can be managed by foliar spraying with mancozeb 75WP @ 1 kg/ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. The source says 'leaf spot' for maize without naming Curvularia; confirm."
+      }
+    },
+    {
+      "id": "maize.fall_armyworm.emamectin_benzoate.5_sg",
+      "type": "chemical",
+      "target_condition": "Fall Armyworm",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Emamectin benzoate",
+        "formulation": "5 SG",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 0.4,
+        "max": 0.4,
+        "unit": "g/L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of August 2023",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2023/CPPS-PSR-August%202023.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Maize - Fall armyworm, tasseling and cob formation stage"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Spinetoram 11.70 SC @ 0.5 ml/lit (or) emamectin benzoate 5 SG @ 0.4 g/lit on need basis'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "maize.fall_armyworm_symptoms.spinetoram.11_70_sc",
+      "type": "chemical",
+      "target_condition": "Fall Armyworm Symptoms",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Spinetoram",
+        "formulation": "11.70 SC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 0.5,
+        "max": 0.5,
+        "unit": "ml/L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of August 2023",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2023/CPPS-PSR-August%202023.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Maize - Fall armyworm, tasseling and cob formation stage"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Spinetoram 11.70 SC @ 0.5 ml/lit (or) emamectin benzoate 5 SG @ 0.4 g/lit on need basis'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Applies when the photo shows fall armyworm feeding damage."
+      }
+    },
+    {
+      "id": "maize.fall_armyworm_symptoms.emamectin_benzoate.5_sg",
+      "type": "chemical",
+      "target_condition": "Fall Armyworm Symptoms",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Emamectin benzoate",
+        "formulation": "5 SG",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 0.4,
+        "max": 0.4,
+        "unit": "g/L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of August 2023",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2023/CPPS-PSR-August%202023.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Maize - Fall armyworm, tasseling and cob formation stage"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Spinetoram 11.70 SC @ 0.5 ml/lit (or) emamectin benzoate 5 SG @ 0.4 g/lit on need basis'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Applies when the photo shows fall armyworm feeding damage."
+      }
     }
   ]
 }

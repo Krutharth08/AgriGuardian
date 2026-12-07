@@ -29,3 +29,4 @@ shapely==2.2.0        # mission planner / spot map geometry
 numpy==2.5.2
 pywebpush==2.5.0      # optional Web Push (disabled unless VAPID_* env vars are set)
 jsonschema==4.26.0    # treatment knowledge base validation (data/treatments/schema.json)
+open_clip_torch==4.2.2

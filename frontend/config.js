@@ -8,6 +8,8 @@ const AGRIGUARDIAN_IS_LOCAL = location.protocol === 'file:' || AGRIGUARDIAN_LOCA
   || ['4173', '5500'].includes(location.port);
 window.AGRIGUARDIAN_CONFIG = Object.freeze({
   apiBaseUrl: AGRIGUARDIAN_IS_LOCAL ? 'http://127.0.0.1:8000' : location.origin,
+  // Hosted deployments (Vercel) reject request bodies over 4.5 MB; the local API accepts up to 50 MB videos.
+  maxVideoUploadMB: AGRIGUARDIAN_IS_LOCAL ? 50 : 4,
   supabaseUrl: 'https://jztjggxiiieydslvxckt.supabase.co',
   supabaseAnonKey: 'sb_publishable_gzU1m9nOoGdkKsPFsZAspw_Rc-Vq0i1',
   // Map tiles for the drone screens. tile.openstreetmap.org is for light use only (OSM tile usage policy):

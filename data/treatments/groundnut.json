@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "crop": "Groundnut",
+  "entries": [
+    {
+      "id": "groundnut.rust.mancozeb.75_wp",
+      "type": "chemical",
+      "target_condition": "Rust",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Mancozeb",
+        "formulation": "75 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1000,
+        "max": 1000,
+        "unit": "g/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University, Dept. of Plant Pathology",
+          "publisher_type": "SAU",
+          "title": "Management of diseases of important Agriculture Crops of Tamil Nadu",
+          "url": "https://agritech.tnau.ac.in/pdf/8.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Groundnut - Rust - disease management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Mancozeb 1000g /ha or Chlorothalonil 1000g /ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "groundnut.rust.chlorothalonil.75_wp",
+      "type": "chemical",
+      "target_condition": "Rust",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Chlorothalonil",
+        "formulation": "75 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1000,
+        "max": 1000,
+        "unit": "g/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University, Dept. of Plant Pathology",
+          "publisher_type": "SAU",
+          "title": "Management of diseases of important Agriculture Crops of Tamil Nadu",
+          "url": "https://agritech.tnau.ac.in/pdf/8.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Groundnut - Rust - disease management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Mancozeb 1000g /ha or Chlorothalonil 1000g /ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "groundnut.rust.wettable_sulphur.80_wp",
+      "type": "chemical",
+      "target_condition": "Rust",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Wettable sulphur",
+        "formulation": "80 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 2500,
+        "max": 2500,
+        "unit": "g/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University, Dept. of Plant Pathology",
+          "publisher_type": "SAU",
+          "title": "Management of diseases of important Agriculture Crops of Tamil Nadu",
+          "url": "https://agritech.tnau.ac.in/pdf/8.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Groundnut - Rust - disease management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Wettable sulphur 2500g /ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "groundnut.tikka_leaf_spot.carbendazim.50_wp",
+      "type": "chemical",
+      "target_condition": "Tikka Leaf Spot",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Carbendazim",
+        "formulation": "50 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 500,
+        "max": 500,
+        "unit": "g/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University, Dept. of Plant Pathology",
+          "publisher_type": "SAU",
+          "title": "Management of diseases of important Agriculture Crops of Tamil Nadu",
+          "url": "https://agritech.tnau.ac.in/pdf/8.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Groundnut - early and late leaf spot"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Carbendazim 500 g/ha or Mancozeb 1000 g/ha or Chlorothalonil 1000 g/ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "groundnut.tikka_leaf_spot.mancozeb.75_wp",
+      "type": "chemical",
+      "target_condition": "Tikka Leaf Spot",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Mancozeb",
+        "formulation": "75 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1000,
+        "max": 1000,
+        "unit": "g/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Tamil Nadu Agricultural University, Dept. of Plant Pathology",
+          "publisher_type": "SAU",
+          "title": "Management of diseases of important Agriculture Crops of Tamil Nadu",
+          "url": "https://agritech.tnau.ac.in/pdf/8.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Groundnut - early and late leaf spot"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Carbendazim 500 g/ha or Mancozeb 1000 g/ha or Chlorothalonil 1000 g/ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "groundnut.leaf_miner.quinalphos.25_ec",
+      "type": "chemical",
+      "target_condition": "Leaf Miner",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Quinalphos",
+        "formulation": "25 EC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1400,
+        "max": 1400,
+        "unit": "ml/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of August 2023",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2023/CPPS-PSR-August%202023.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Groundnut - leaf miner"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Set up light trap between 6 and 11 pm at ground level. Spray methyl demeton 25 EC 1000 ml/ha or Quinalphos 25 EC 1400 ml/ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "groundnut.leaf_miner.methyl_demeton.25_ec",
+      "type": "chemical",
+      "target_condition": "Leaf Miner",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Methyl demeton",
+        "formulation": "25 EC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 1000,
+        "max": 1000,
+        "unit": "ml/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of August 2023",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2023/CPPS-PSR-August%202023.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Groundnut - leaf miner"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Spray methyl demeton 25 EC 1000 ml/ha or Quinalphos 25 EC 1400 ml/ha'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    }
+  ]
+}

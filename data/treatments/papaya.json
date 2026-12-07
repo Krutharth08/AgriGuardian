@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "crop": "Papaya",
+  "entries": [
+    {
+      "id": "papaya.papaya_ring_spot_virus.non_chemical.prevention_and_roguing",
+      "type": "non_chemical",
+      "target_condition": "Papaya Ring Spot Virus",
+      "target_type": "disease",
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "steps": [
+        "Raise papaya seedlings under insect-proof conditions.",
+        "Plant disease-free seedlings.",
+        "Raise sorghum or maize as a barrier crop before planting papaya.",
+        "Rogue out affected plants immediately on noticing symptoms.",
+        "Do not raise cucurbits around the field."
+      ],
+      "sources": [
+        {
+          "publisher": "TNAU Agritech Portal",
+          "publisher_type": "SAU",
+          "title": "Papaya - Papaya ring spot virus",
+          "url": "https://agritech.tnau.ac.in/crop_protection/papaya_diseases_3.html",
+          "accessed_on": "2026-12-08",
+          "section": "Management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Rogue out affected plants immediately on noticing symptoms'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    }
+  ]
+}

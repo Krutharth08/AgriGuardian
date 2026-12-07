@@ -35,6 +35,8 @@ def submit_feedback(
         owner_id=user.id,
         verdict=payload.verdict,
         expected_condition=payload.expected_condition.strip() if payload.expected_condition else None,
+        expected_crop=payload.expected_crop.strip() if payload.expected_crop else None,
+        training_consent=payload.training_consent,
         notes=payload.notes,
         review_status="UNREVIEWED",
         created_at=now,

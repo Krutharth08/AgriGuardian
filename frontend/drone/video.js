@@ -86,9 +86,13 @@ export async function renderVideoRoute(target, ctx, params) {
     catch (error) { box.replaceChildren(message(error.status === 404 ? t('video_not_found') : error.message)); }
     return;
   }
+  // A hosted deployment (Vercel) rejects request bodies over 4.5 MB, so config.js lowers the video limit there.
+  const configuredMb = Number(window.AGRIGUARDIAN_CONFIG?.maxVideoUploadMB);
+  const maxBytes = Math.min(VIDEO_LIMITS.maxBytes, Number.isFinite(configuredMb) && configuredMb > 0 ? configuredMb * 1024 * 1024 : VIDEO_LIMITS.maxBytes);
+  const maxMb = Math.round((maxBytes / (1024 * 1024)) * 10) / 10;
   const form = el('form', { class: 'panel live-create-form drone-form', attrs: { novalidate: true } });
   const fileInput = el('input', { attrs: { type: 'file', name: 'video', accept: 'video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm' } });
-  const fileInfo = el('small', { class: 'drone-hint', text: t('video_limits', { mb: VIDEO_LIMITS.maxBytes / (1024 * 1024), min: VIDEO_LIMITS.minSeconds, max: VIDEO_LIMITS.maxSeconds }) });
+  const fileInfo = el('small', { class: 'drone-hint', text: t('video_limits', { mb: maxMb, min: VIDEO_LIMITS.minSeconds, max: VIDEO_LIMITS.maxSeconds }) });
   const fileError = el('small', { class: 'drone-field-error', attrs: { 'aria-live': 'polite' } });
   const field = selectField(t('video_field'), 'field_id', [['', t('loading')]], '');
   const cycle = selectField(t('video_crop_cycle'), 'crop_cycle_id', [['', t('video_crop_cycle_none')]], '');
@@ -122,8 +126,8 @@ export async function renderVideoRoute(target, ctx, params) {
   fileInput.addEventListener('change', async () => {
     fileError.textContent = ''; duration = NaN;
     const file = fileInput.files?.[0];
-    const problem = validateVideoFile(file);
-    if (problem) { fileError.textContent = t(problem); return; }
+    const problem = validateVideoFile(file, maxBytes);
+    if (problem) { fileError.textContent = t(problem, { mb: maxMb }); return; }
     fileInfo.textContent = t('video_checking');
     duration = await readDuration(file);
     const check = validateVideoDuration(duration);
@@ -135,8 +139,8 @@ export async function renderVideoRoute(target, ctx, params) {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const file = fileInput.files?.[0];
-    const problem = validateVideoFile(file) || validateVideoDuration(duration).error;
-    if (problem) { fileError.textContent = t(problem); fileInput.focus(); return; }
+    const problem = validateVideoFile(file, maxBytes) || validateVideoDuration(duration).error;
+    if (problem) { fileError.textContent = t(problem, { mb: maxMb }); fileInput.focus(); return; }
     submit.disabled = true; progress.hidden = false; progress.value = 0;
     status.replaceChildren(message(t('video_uploading'), 'info'));
     let queued;

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "crop": "Brinjal",
+  "entries": [
+    {
+      "id": "brinjal.shoot_and_fruit_borer.azadirachtin.1_0_ec_10000_ppm",
+      "type": "chemical",
+      "target_condition": "Shoot and Fruit Borer",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Azadirachtin",
+        "formulation": "1.0% EC (10000 ppm)",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 3,
+        "max": 3,
+        "unit": "ml/L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of March 2024",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2024/05.%20CPPS-PSR%20Report-March%202024.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Brinjal - shoot and fruit borer"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Spraying of Neem Seed Kernel Extract 5% (25 kg of kernel/ha) (or) azadirachtin 1.0% EC (10000 ppm) 3 ml/lit.'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "brinjal.shoot_and_fruit_borer.non_chemical.remove_damaged_parts",
+      "type": "non_chemical",
+      "target_condition": "Shoot and Fruit Borer",
+      "target_type": "pest",
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "steps": [
+        "Remove and destroy the affected terminal shoots and fruits showing bore holes.",
+        "Spray Neem Seed Kernel Extract 5% (25 kg of kernel/ha)."
+      ],
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of March 2024",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2024/05.%20CPPS-PSR%20Report-March%202024.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Brinjal - shoot and fruit borer"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Remove and destroy the affected terminal shoots and fruits showing bore holes'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    }
+  ]
+}

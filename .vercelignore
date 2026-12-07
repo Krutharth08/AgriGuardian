@@ -41,3 +41,8 @@ venv/
 *.map
 /Deploy_Vercel_Preview.bat
 .vercel/
+/Train_AgriGuardian_AI.bat
+/Learn_From_Feedback.bat
+/Schedule_Weekly_Learning.bat
+/Deploy_Vercel_Preview.bat
+Resume_AgriGuardian_Training.bat

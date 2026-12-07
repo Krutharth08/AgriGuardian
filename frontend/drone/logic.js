@@ -103,7 +103,7 @@ export function isNoProfileError(error) {
 }
 
 // ---------------------------------------------------------------- treatment (§E.2)
-export const TREATMENT_STATES = ['verified', 'no_verified_recommendation', 'analysis_abstained', 'analysis_not_completed', 'crop_unknown', 'healthy'];
+export const TREATMENT_STATES = ['verified', 'sourced_unverified', 'no_verified_recommendation', 'analysis_abstained', 'analysis_not_completed', 'crop_unknown', 'healthy'];
 
 export function safeHttpsUrl(value) {
   if (typeof value !== 'string') return null;
@@ -127,29 +127,39 @@ export function doseRangeText(labelDose) {
   return text;
 }
 
+export const UNVERIFIED_MESSAGE = 'Sourced from ICAR / state agricultural university guidance, but not yet checked by an agronomist. Confirm the product, dose and timing with your local KVK or agriculture officer before use.';
+
+/** An entry counts as verified only when the API says so (older responses without review_status were verified-only). */
+export function isVerifiedEntry(item) {
+  return !item || item.review_status === undefined || item.review_status === 'verified';
+}
+
 /** Normalise a treatment lookup response for rendering. */
 export function treatmentView(lookup) {
   if (!lookup || typeof lookup !== 'object') return { state: 'unknown', message: KVK_MESSAGE, chemical: [], nonChemical: [], orderable: [] };
   const state = TREATMENT_STATES.includes(lookup.status) ? lookup.status : 'unknown';
-  if (state !== 'verified') return { state, message: KVK_MESSAGE, chemical: [], nonChemical: [], orderable: [] };
+  if (state !== 'verified' && state !== 'sourced_unverified') return { state, message: KVK_MESSAGE, chemical: [], nonChemical: [], orderable: [] };
   const chemical = Array.isArray(lookup.chemical) ? lookup.chemical : [];
   const nonChemical = Array.isArray(lookup.non_chemical) ? lookup.non_chemical : [];
-  const orderable = chemical.filter(item => item && item.approved_for_drone === true && doseRangeText(item.label_dose));
+  // Only agronomist-verified, drone-approved products with a usable label dose can ever be ordered.
+  const orderable = lookup.crop_unknown ? [] : chemical.filter(item => item && isVerifiedEntry(item) && item.approved_for_drone === true && doseRangeText(item.label_dose));
   const empty = !chemical.length && !nonChemical.length;
-  return { state: empty ? 'no_verified_recommendation' : 'verified', message: empty ? KVK_MESSAGE : null, chemical, nonChemical, orderable };
+  if (empty) return { state: 'no_verified_recommendation', message: KVK_MESSAGE, chemical, nonChemical, orderable };
+  const unverified = state === 'sourced_unverified';
+  return { state, message: unverified || lookup.crop_unknown ? (lookup.message || UNVERIFIED_MESSAGE) : null, chemical, nonChemical, orderable, unverified, cropUnknown: Boolean(lookup.crop_unknown) };
 }
 
 // ---------------------------------------------------------------- video (§E.1, §I.4, §F.3)
 export const VIDEO_LIMITS = Object.freeze({ maxBytes: 50 * 1024 * 1024, minSeconds: 2, maxSeconds: 30, types: ['video/mp4', 'video/quicktime', 'video/webm'], extensions: ['mp4', 'mov', 'webm'] });
 
 /** Client-side pre-check of a chosen video file. Returns an error key or null. The server stays authoritative. */
-export function validateVideoFile(file) {
+export function validateVideoFile(file, maxBytes = VIDEO_LIMITS.maxBytes) {
   if (!file) return 'video_err_missing';
   const extension = String(file.name || '').split('.').pop().toLowerCase();
   const typeOk = file.type ? VIDEO_LIMITS.types.includes(file.type) : VIDEO_LIMITS.extensions.includes(extension);
   if (!typeOk) return 'video_err_type';
   if (!(file.size > 0)) return 'video_err_empty';
-  if (file.size > VIDEO_LIMITS.maxBytes) return 'video_err_size';
+  if (file.size > maxBytes) return 'video_err_size';
   return null;
 }
 

@@ -239,6 +239,10 @@ export class ApiClient {
   getAdminTraining() { return this.request('/api/v1/admin/training'); }
   getAdminReviews() { return this.request('/api/v1/admin/reviews'); }
   getAdminAudit() { return this.request('/api/v1/admin/audit'); }
+  async feedbackImageUrl(id) {
+    const response = await this.request(`/api/v1/admin/reviews/${encodeURIComponent(id)}/image`, { raw: true });
+    return URL.createObjectURL(await response.blob());
+  }
   reviewFeedback(id, payload) { return this.request(`/api/v1/admin/reviews/${encodeURIComponent(id)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); }
   createAction(payload) { return this.request('/api/v1/actions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); }
   updateAction(id, payload) { return this.request(`/api/v1/actions/${encodeURIComponent(id)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); }

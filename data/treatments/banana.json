@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "crop": "Banana",
+  "entries": [
+    {
+      "id": "banana.sigatoka_leaf_spot.propiconazole.25_ec",
+      "type": "chemical",
+      "target_condition": "Sigatoka Leaf Spot",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Propiconazole",
+        "formulation": "25 EC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 0.1,
+        "max": 0.1,
+        "unit": "%",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Agritech Portal",
+          "publisher_type": "SAU",
+          "title": "Banana diseases - Yellow sigatoka (Mycosphaerella musicola)",
+          "url": "https://agritech.tnau.ac.in/crop_protection/banana_diseases/crop_prot_crop%20diseases_fruits_banana_8.html",
+          "accessed_on": "2026-12-08",
+          "section": "Yellow sigatoka - management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Spray 3 times with Carbendazim 0.1 per cent or Propicanozole 0.1 % or Mancozeb 0.25% and teepol (sticking agent) at 10-15 days interval'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Formulation strength not stated; confirm."
+      }
+    },
+    {
+      "id": "banana.sigatoka_leaf_spot.carbendazim.50_wp",
+      "type": "chemical",
+      "target_condition": "Sigatoka Leaf Spot",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Carbendazim",
+        "formulation": "50 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 0.1,
+        "max": 0.1,
+        "unit": "%",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Agritech Portal",
+          "publisher_type": "SAU",
+          "title": "Banana diseases - Yellow sigatoka (Mycosphaerella musicola)",
+          "url": "https://agritech.tnau.ac.in/crop_protection/banana_diseases/crop_prot_crop%20diseases_fruits_banana_8.html",
+          "accessed_on": "2026-12-08",
+          "section": "Yellow sigatoka - management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Spray 3 times with Carbendazim 0.1 per cent ... at 10-15 days interval'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Formulation strength not stated; confirm."
+      }
+    },
+    {
+      "id": "banana.sigatoka_leaf_spot.mancozeb.75_wp",
+      "type": "chemical",
+      "target_condition": "Sigatoka Leaf Spot",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Mancozeb",
+        "formulation": "75 WP",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 0.25,
+        "max": 0.25,
+        "unit": "%",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Agritech Portal",
+          "publisher_type": "SAU",
+          "title": "Banana diseases - Yellow sigatoka (Mycosphaerella musicola)",
+          "url": "https://agritech.tnau.ac.in/crop_protection/banana_diseases/crop_prot_crop%20diseases_fruits_banana_8.html",
+          "accessed_on": "2026-12-08",
+          "section": "Yellow sigatoka - management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Mancozeb 0.25% and teepol (sticking agent) at 10-15 days interval'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Formulation strength not stated; confirm."
+      }
+    }
+  ]
+}

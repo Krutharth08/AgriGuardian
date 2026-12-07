@@ -21,6 +21,18 @@ EXPECTED_KEYS = {
 }
 
 
+_V4_OFF = patch.object(ai_inference, "V4_ENABLED", False)
+
+
+def setUpModule():
+    # This file checks the V2 / V2.1 / V3 models on their own; the v4 model is covered in test_learning_loop.py.
+    _V4_OFF.start()
+
+
+def tearDownModule():
+    _V4_OFF.stop()
+
+
 class MissingCheckpointTests(unittest.TestCase):
     def test_missing_checkpoints_report_unavailable_and_refuse_inference(self):
         missing = ROOT / "tests/does-not-exist.pth"

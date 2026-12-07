@@ -258,14 +258,18 @@ class DroneApiTests(unittest.TestCase):
         return self.call("POST", f"/missions/{mission_id}/preflight", expected, json={"checklist": checklist or CHECKLIST_ALL}).json()
 
     # ------------------------------------------------------------------ treatments
-    def test_treatment_lookup_verified_only_and_fallbacks(self):
+    def test_treatment_lookup_verified_first_and_fallbacks(self):
         field = self.make_field()
         analysis = self.make_analysis(field["id"])
         body = self.call("GET", f"/treatments/lookup?analysis_id={analysis}", 200).json()
         self.assertEqual(body["status"], "verified")
         keys = {c["product_key"] for c in body["chemical"]}
         self.assertIn(PRODUCT, keys)
-        self.assertNotIn("rice.brown_spot.pending_fixture.x", keys)
+        # Sourced entries awaiting agronomist review are shown, marked, after verified ones; they are never orderable (O1 test).
+        status = {c["product_key"]: c["review_status"] for c in body["chemical"]}
+        self.assertEqual(status["rice.brown_spot.pending_fixture.x"], "pending_review")
+        self.assertEqual(status[PRODUCT], "verified")
+        self.assertEqual(body["chemical"][-1]["review_status"], "pending_review")
         self.assertIn("Final dose is set by the licensed operator according to the label and SOP.", body["safety"])
         other = self.make_analysis(field["id"], disease="False Smut")
         body = self.call("GET", f"/treatments/lookup?analysis_id={other}", 200).json()

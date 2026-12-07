@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "crop": "Onion",
+  "entries": [
+    {
+      "id": "onion.thrips.dimethoate.30_ec",
+      "type": "chemical",
+      "target_condition": "Thrips",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Dimethoate",
+        "formulation": "30 EC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 13,
+        "max": 13,
+        "unit": "ml/10L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of March 2024",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2024/05.%20CPPS-PSR%20Report-March%202024.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Onion - thrips"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'To manage thrips, spray any one of the following insecticides, dimethoate 30 EC @ 13 ml/10 lit.'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "onion.iris_yellow_spot_virus.dimethoate.30_ec",
+      "type": "chemical",
+      "target_condition": "Iris Yellow Spot Virus",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Dimethoate",
+        "formulation": "30 EC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 13,
+        "max": 13,
+        "unit": "ml/10L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Centre for Plant Protection Studies",
+          "publisher_type": "SAU",
+          "title": "Pest forecast for the month of March 2024",
+          "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2024/05.%20CPPS-PSR%20Report-March%202024.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Onion - thrips"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'To manage thrips, spray any one of the following insecticides, dimethoate 30 EC @ 13 ml/10 lit.'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. Viral disease: there is no chemical cure for infected plants; the chemical controls the insect vector only. Vector: onion thrips; the source line is for thrips."
+      }
+    }
+  ]
+}

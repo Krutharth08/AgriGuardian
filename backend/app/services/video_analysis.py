@@ -327,9 +327,14 @@ def _crop_check(frames: list[dict], expected_crop: str | None) -> dict | None:
         matches = True
     elif len(decided) >= 2 and sum(1 for m in decided if m is False) > len(checks) / 2:
         matches = False
-    return {"predicted_crop": predicted, "confidence": _mean([float(c["confidence"]) for c in agree]),
-            "expected_crop": expected_crop, "matches": matches, "model_version": checks[0].get("model_version"),
-            "frames": len(checks)}
+    result = {"predicted_crop": predicted, "confidence": _mean([float(c["confidence"]) for c in agree]),
+              "expected_crop": expected_crop, "matches": matches, "model_version": checks[0].get("model_version"),
+              "frames": len(checks)}
+    if any("identified" in c for c in checks):
+        # v4: the crop counts as identified only when most frames identified the same crop.
+        result["identified"] = sum(1 for c in agree if c.get("identified")) > len(checks) / 2
+        result["top_crops"] = [{"crop": name, "confidence": count / len(checks)} for name, count in votes[:3]]
+    return result
 
 
 def _resolve_analyzer(analyzer):

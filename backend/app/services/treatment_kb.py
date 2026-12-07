@@ -26,6 +26,8 @@ from jsonschema import Draft202012Validator
 logger = logging.getLogger("agriguardian.treatment_kb")
 ROOT = Path(__file__).resolve().parents[3]
 NO_VERIFIED_MESSAGE = "No verified recommendation — contact your local KVK/agriculture officer."
+UNVERIFIED_MESSAGE = ("Sourced from ICAR / state agricultural university guidance, but not yet checked by an agronomist. "
+                      "Confirm the product, dose and timing with your local KVK or agriculture officer before use.")
 OPERATOR_DOSE_SENTENCE = "Final dose is set by the licensed operator according to the label and SOP."
 
 
@@ -206,12 +208,36 @@ class TreatmentKB:
             and entry.data["target_condition"].casefold() == condition_key
         ]
 
+    def sourced_for(self, crop: str | None, condition: str) -> list[KBEntry]:
+        """Verified and pending_review entries (never retired) for a condition, verified first.
+
+        With crop=None every crop that has an entry for the condition is returned (each view names its crop)."""
+        crop_key, condition_key = crop_alias(crop) if crop else None, condition.strip().casefold()
+        entries = [
+            entry for entry in self.state().entries.values()
+            if entry.data["review"]["status"] in ("verified", "pending_review")
+            and (crop_key is None or crop_alias(entry.crop) == crop_key)
+            and entry.data["target_condition"].casefold() == condition_key
+        ]
+        return sorted(entries, key=lambda e: (not e.verified, e.product_key))
+
     def verified_products(self, approved_for_drone: bool | None = None) -> list[KBEntry]:
         return [
             entry for entry in self.state().entries.values()
             if entry.verified and entry.data["type"] == "chemical"
             and (approved_for_drone is None or entry.data["approved_for_drone"] == approved_for_drone)
         ]
+
+
+# Crop names used in crop cycles that the KB files spell differently.
+CROP_ALIASES = {"urad": "black gram", "blackgram": "black gram", "moong": "green gram", "greengram": "green gram",
+                "pigeon pea": "pigeon pea", "arhar": "pigeon pea", "red gram": "pigeon pea", "peas": "pea",
+                "paddy": "rice", "chili": "chilli", "eggplant": "brinjal", "baingan": "brinjal", "bhindi": "okra"}
+
+
+def crop_alias(name: str) -> str:
+    key = " ".join(name.strip().casefold().split())
+    return CROP_ALIASES.get(key, key)
 
 
 kb = TreatmentKB()
@@ -232,12 +258,15 @@ def chemical_view(entry: KBEntry) -> dict:
         "drone_approval": copy.deepcopy(data["drone_approval"]),
         "target_type": data["target_type"],
         "sources": copy.deepcopy(data["sources"]),
+        "review_status": data["review"]["status"],
+        "crop": entry.crop,
     }
 
 
 def non_chemical_view(entry: KBEntry) -> dict:
     return {"id": entry.data["id"], "target_type": entry.data["target_type"],
-            "steps": list(entry.data["steps"]), "sources": copy.deepcopy(entry.data["sources"])}
+            "steps": list(entry.data["steps"]), "sources": copy.deepcopy(entry.data["sources"]),
+            "review_status": entry.data["review"]["status"], "crop": entry.crop}
 
 
 def _number(value: float) -> str:
@@ -254,6 +283,8 @@ def dose_text(label_dose: dict) -> str:
 
 QUANTITY_UNITS = {"g/ha": "g", "ml/ha": "mL", "kg/ha": "kg", "L/ha": "L"}
 PER_LITRE_UNITS = {"g/L": "g", "ml/L": "mL"}
+PER_ACRE_UNITS = {"g/acre": "g", "ml/acre": "mL", "kg/acre": "kg"}
+ACRES_PER_HECTARE = 2.47105  # stocking estimate only; the label dose itself is always shown as the source states it
 
 
 def estimated_quantity(label_dose: dict, area_ha: float) -> dict:
@@ -263,6 +294,8 @@ def estimated_quantity(label_dose: dict, area_ha: float) -> dict:
     out_unit = None
     if unit in QUANTITY_UNITS:
         value, out_unit = area_ha * label_dose["max"], QUANTITY_UNITS[unit]
+    elif unit in PER_ACRE_UNITS:
+        value, out_unit = area_ha * ACRES_PER_HECTARE * label_dose["max"], PER_ACRE_UNITS[unit]
     elif unit in PER_LITRE_UNITS and label_dose.get("water_volume_l_per_ha"):
         value, out_unit = area_ha * label_dose["water_volume_l_per_ha"] * label_dose["max"], PER_LITRE_UNITS[unit]
     return {"value": round(value, 3) if value is not None else None, "unit": out_unit, "basis": "field_area × label max"}

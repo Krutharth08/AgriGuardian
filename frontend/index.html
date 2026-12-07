@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="./drone/drone.css" />
   <link rel="stylesheet" href="./farm/farm.css" />
+  <link rel="stylesheet" href="./workflows/workflows.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -35,6 +36,7 @@
         <a class="nav-item" href="#operator" data-page="operator" data-drone-nav="operator" hidden><span class="nav-icon">⌖</span><span data-i18n="navOperator">Operator dashboard</span></a>
         <a class="nav-item" href="#partner" data-page="partner" data-drone-nav="partner" hidden><span class="nav-icon">⊕</span><span data-i18n="navPartner">Partner with us</span></a>
         <a class="nav-item" href="#admin-drone" data-page="admin-drone" data-drone-nav="admin-drone" hidden><span class="nav-icon">✓</span><span data-i18n="navAdminDrone">Drone verification</span></a>
+        <a class="nav-item" href="#treatment-review" data-page="treatment-review" data-workflow-nav="treatment-review" hidden><span class="nav-icon">✔</span><span data-i18n="navTreatmentReview">Treatment review</span></a>
         <a class="nav-item" href="#admin" data-page="admin" id="adminNav" hidden><span class="nav-icon">⚙</span><span>Admin / ML</span></a>
       </nav>
       <div class="sidebar-bottom"><div class="help-card"><span class="help-sun">✦</span><b>Growing together</b><p>Your field intelligence, all in one place.</p><a href="#guide" data-go="guide">Explore the field guide <span>↗</span></a></div><button class="profile" type="button"><span class="profile-avatar">–</span><span><b>Account</b><small>Signed out</small></span><span class="profile-more">•••</span></button></div>
@@ -70,6 +72,7 @@
         <section class="page subpage" data-view="admin-drone"><article class="panel product-empty-state"><h1>Drone verification</h1><p>Sign in as an administrator to verify stores, operators and drones.</p><button class="button button-primary" type="button" data-go="login">Sign in</button></article></section>
         <section class="page subpage" data-view="weather-alerts"><article class="panel product-empty-state"><h1>Weather alerts</h1><p>Sign in to see the forecast and weather alerts for your fields.</p><button class="button button-primary" type="button" data-go="login">Sign in</button></article></section>
         <section class="page subpage" data-view="crop-cycle"><article class="panel product-empty-state"><h1>Crop record</h1><p>Sign in to see your crop record and season estimate.</p><button class="button button-primary" type="button" data-go="login">Sign in</button></article></section>
+        <section class="page subpage" data-view="treatment-review"><article class="panel product-empty-state"><h1>Treatment review</h1><p>Sign in as an agronomist or administrator to review treatments.</p><button class="button button-primary" type="button" data-go="login">Sign in</button></article></section>
         <section class="page subpage" data-view="admin"><h1>Admin / ML</h1><p class="subheading">Live model availability, production usage, feedback review, and job service state.</p><div id="adminContent" class="admin-content"><p>Loading administrator data…</p></div></section>
       </div>
     </main>

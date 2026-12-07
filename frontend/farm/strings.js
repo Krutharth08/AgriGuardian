@@ -3,6 +3,8 @@
 // Placeholders use {name}. Hindi covers headings, buttons and alert names; the rest falls back to English.
 
 export const farmEnglish = {
+  navTreatmentReview: 'Treatment review',
+  weather_rest_of_today: 'Rest of today', weather_no_gusts: 'Wind gust forecasts are not available from this source for these days.',
   navCropCycle: 'Crop record', navWeatherAlerts: 'Weather alerts',
   // validation (shared names with drone keys are defined there; these are farm-specific)
   err_number: 'Enter a number, for example 2.5.', err_positive: 'Enter a value greater than 0.', err_not_negative: 'The value cannot be negative.',

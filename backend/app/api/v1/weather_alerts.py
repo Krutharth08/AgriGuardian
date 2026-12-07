@@ -3,7 +3,7 @@
 GET /weather/fields/{field_id} replaced the old placeholder in field_services.py; the legacy
 keys status/message/field_id/observations are kept so existing clients keep working.
 """
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -26,6 +26,10 @@ SUPPORTED_PROVIDERS = {"", "open-meteo", "openmeteo"}
 def _alerts_enabled(db: Session, user_id: UUID) -> bool:
     profile = db.get(User, user_id)
     return bool(profile.weather_alerts_enabled) if profile is not None else True
+
+
+def _ist_today() -> str:
+    return datetime.now(timezone(timedelta(hours=5, minutes=30))).date().isoformat()
 
 
 @router.get("/fields/{field_id}")
@@ -59,7 +63,7 @@ def field_weather(field_id: UUID, user: AuthenticatedUser = Depends(get_current_
     provider = record.get("source") or "open-meteo"
     body.update(**weather.provider_info(provider), fallback_reason=record.get("fallback_reason"),
                 message=f"7-day forecast from {weather_alerts.source_label(provider)}.", fetched_at=record.get("fetched_at"),
-                days=weather_alerts.public_days(weather_alerts.summarize(record)))
+                days=weather_alerts.public_days(weather_alerts.summarize(record), today=_ist_today()))
     return body
 
 

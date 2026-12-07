@@ -4,7 +4,7 @@
 import { FarmApi } from './api-farm.js';
 import { cropRecordForm } from './crop-form.js';
 import { renderCropCycleRoute } from './cycle.js';
-import { renderAlertToggle, renderWeatherAlertsRoute, renderWeatherCard } from './weather.js';
+import { renderAlertToggle, renderFieldWeather, renderWeatherAlertsRoute, renderWeatherCard } from './weather.js';
 import { DroneApi } from '../drone/api-drone.js';
 import { createPushControl } from '../drone/push.js';
 import { el, message, t } from '../drone/dom.js';
@@ -60,6 +60,14 @@ export function weatherCardSlot(currentRecords) {
   const slot = el('div', { class: 'farm-weather-slot-outer' });
   if (!ctx) return slot;
   renderWeatherCard(slot, ctx, currentRecords).catch(error => slot.replaceChildren(message(t('weather_unavailable_reason', { reason: error.message }), 'warn')));
+  return slot;
+}
+
+/** Forecast + alerts for one field, for the Farms & fields page. */
+export function fieldWeatherSlot(farm, field) {
+  const slot = el('div', { class: 'farm-weather-slot-outer' }, el('p', { class: 'drone-loading', text: t('weather_loading') }));
+  if (!ctx) { slot.replaceChildren(message(t('weather_unavailable'), 'warn')); return slot; }
+  renderFieldWeather(slot, ctx, farm, field).catch(error => slot.replaceChildren(message(t('weather_unavailable_reason', { reason: error.message }), 'warn')));
   return slot;
 }
 

@@ -32,6 +32,9 @@ const fullEstimate = () => ({
   disclaimers: ['This is an estimate, not a guarantee.', 7],
 });
 
+// Fixtures use fixed dates; days before `today` (India) are dropped, so pin today for them.
+const forecastAt = (payload, today = '2026-12-01') => logic.forecastView(payload, today);
+
 test('WMO weather codes map to an icon and a label; unknown codes are not guessed', () => {
   assert.deepEqual(logic.weatherCodeInfo(0), { icon: '☀️', key: 'wmo_clear' });
   assert.equal(logic.weatherCodeInfo(3).key, 'wmo_overcast');
@@ -171,23 +174,23 @@ test('editing sends only changed values, and null clears a value', () => {
 
 test('forecast view: ok, no location, unavailable', () => {
   const day = date => ({ date, weather_code: 61, temp_max_c: 31.2, temp_min_c: 18, precipitation_mm: 12.4, precipitation_probability_pct: 80, wind_gust_max_kmh: 35, flags: [] });
-  const ok = logic.forecastView({ status: 'ok', reason: null, source: 'open-meteo', source_url: 'https://open-meteo.com/', fetched_at: '2026-12-03T10:00:00+00:00', location_basis: 'boundary_centroid', alerts_enabled: true,
+  const ok = forecastAt({ status: 'ok', reason: null, source: 'open-meteo', source_url: 'https://open-meteo.com/', fetched_at: '2026-12-03T10:00:00+00:00', location_basis: 'boundary_centroid', alerts_enabled: true,
     days: ['2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10'].map(day).concat([{ nodate: true }]), alerts: [alert(), alert({ id: 'b', severity: 'extreme' })], observations: [] });
   assert.equal(ok.state, 'ok');
   assert.equal(ok.days.length, 7);
-  assert.deepEqual(ok.days[0], { date: '2026-12-03', code: 61, rain: 12.4, rainChance: 80, tmax: 31.2, tmin: 18, gust: 35, flags: [] });
+  assert.deepEqual(ok.days[0], { date: '2026-12-03', code: 61, rain: 12.4, rainChance: 80, tmax: 31.2, tmin: 18, gust: 35, coverageHours: null, flags: [] });
   assert.equal(ok.alerts[0].id, 'b', 'most serious alert first');
   assert.equal(ok.sourceUrl, 'https://open-meteo.com/');
-  const nullDay = logic.forecastView({ status: 'ok', days: [{ date: '2026-12-03', weather_code: null, temp_max_c: null, temp_min_c: null, precipitation_mm: null, wind_gust_max_kmh: null }] });
-  assert.deepEqual(nullDay.days[0], { date: '2026-12-03', code: null, rain: null, rainChance: null, tmax: null, tmin: null, gust: null, flags: [] }, 'missing values stay missing');
-  const noLocation = logic.forecastView({ status: 'not_configured', reason: 'no_location', days: [], alerts: [] });
+  const nullDay = forecastAt({ status: 'ok', days: [{ date: '2026-12-03', weather_code: null, temp_max_c: null, temp_min_c: null, precipitation_mm: null, wind_gust_max_kmh: null }] });
+  assert.deepEqual(nullDay.days[0], { date: '2026-12-03', code: null, rain: null, rainChance: null, tmax: null, tmin: null, gust: null, coverageHours: null, flags: [] }, 'missing values stay missing');
+  const noLocation = forecastAt({ status: 'not_configured', reason: 'no_location', days: [], alerts: [] });
   assert.equal(noLocation.state, 'no_location');
-  const down = logic.forecastView({ status: 'unavailable', days: [], alerts: [alert()] });
+  const down = forecastAt({ status: 'unavailable', days: [], alerts: [alert()] });
   assert.equal(down.state, 'unavailable');
   assert.equal(down.alerts.length, 1, 'stored alerts are still shown when the provider is down');
-  assert.equal(logic.forecastView({ status: 'provider_adapter_unavailable' }).state, 'unavailable');
-  assert.equal(logic.forecastView(null).state, 'unavailable');
-  assert.equal(logic.forecastView({ status: 'ok', days: [] }).state, 'unavailable', 'no days is not shown as a forecast');
+  assert.equal(forecastAt({ status: 'provider_adapter_unavailable' }).state, 'unavailable');
+  assert.equal(forecastAt(null).state, 'unavailable');
+  assert.equal(forecastAt({ status: 'ok', days: [] }).state, 'unavailable', 'no days is not shown as a forecast');
 });
 
 test('estimate view: full estimate passes API numbers through, plus kg -> quintal', () => {

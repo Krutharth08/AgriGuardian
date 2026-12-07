@@ -88,14 +88,20 @@ function finiteOrNull(value) {
  * Normalise GET /weather/fields/{id} (BACKEND_NOTES §1) into a view model.
  * state: 'ok' | 'no_location' | 'unavailable'
  */
-export function forecastView(payload) {
+/** Today's date in India (YYYY-MM-DD). Forecast days are IST calendar days, whatever the device clock zone. */
+export function istToday(now = new Date()) {
+  const ist = new Date(now.getTime() + (330 + now.getTimezoneOffset()) * 60000);
+  return `${ist.getFullYear()}-${String(ist.getMonth() + 1).padStart(2, '0')}-${String(ist.getDate()).padStart(2, '0')}`;
+}
+
+export function forecastView(payload, today = istToday()) {
   if (!payload || typeof payload !== 'object') return { state: 'unavailable', days: [], alerts: [], message: null, alertsEnabled: null };
   const status = String(payload.status || '').toLowerCase();
   const alerts = activeAlerts(payload.alerts);
   const alertsEnabled = typeof payload.alerts_enabled === 'boolean' ? payload.alerts_enabled : null;
   const base = { alerts, alertsEnabled, message: typeof payload.message === 'string' ? payload.message : null, source: payload.source || null, sourceName: typeof payload.source_name === 'string' ? payload.source_name : null, sourceUrl: safeHttpsUrl(payload.source_url), attribution: typeof payload.attribution === 'string' ? payload.attribution : null, licenseUrl: safeHttpsUrl(payload.license_url), fetchedAt: payload.fetched_at || null, locationBasis: payload.location_basis || null };
   if (payload.reason === 'no_location') return { ...base, state: 'no_location', days: [] };
-  const days = (Array.isArray(payload.days) ? payload.days : []).filter(day => day && typeof day === 'object' && typeof day.date === 'string').slice(0, 7).map(day => ({
+  const days = (Array.isArray(payload.days) ? payload.days : []).filter(day => day && typeof day === 'object' && typeof day.date === 'string' && day.date.slice(0, 10) >= today).slice(0, 7).map(day => ({
     date: day.date,
     code: finiteOrNull(day.weather_code),
     rain: finiteOrNull(day.precipitation_mm),
@@ -103,6 +109,7 @@ export function forecastView(payload) {
     tmax: finiteOrNull(day.temp_max_c),
     tmin: finiteOrNull(day.temp_min_c),
     gust: finiteOrNull(day.wind_gust_max_kmh),
+    coverageHours: finiteOrNull(day.coverage_hours),
     flags: sortAlerts(Array.isArray(day.flags) ? day.flags : []),
   }));
   if (status !== 'ok' || !days.length) return { ...base, state: 'unavailable', days: [] };

@@ -7,6 +7,10 @@
 - Reloads when any file's mtime/size changes (checked on every access, cheap stat calls).
 - `kb_version` = SHA-256 over the sorted file bytes.
 - Only entries whose review.status == "verified" are ever served to users.
+- Agronomist decisions stored in the database (table treatment_reviews, see services/treatment_reviews.py) are
+  overlaid on the file entries with `kb.set_reviews()`. A decision applies only while the entry's content still
+  hashes to what the agronomist reviewed (`entry_content_sha256`); if the file changes, the entry falls back to
+  its file status until it is reviewed again.
 """
 from __future__ import annotations
 
@@ -117,11 +121,66 @@ def validate_document(document, schema: dict) -> tuple[list[dict], list[dict]]:
     return valid, invalid
 
 
+REVIEW_CONTROLLED_KEYS = ("review", "approved_for_drone", "drone_approval")
+
+
+def entry_content_sha256(data: dict) -> str:
+    """Hash of everything an agronomist checks (product, dose, target, sources), excluding review-controlled keys."""
+    body = {key: value for key, value in data.items() if key not in REVIEW_CONTROLLED_KEYS}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def apply_review(entry: KBEntry, review: dict | None) -> KBEntry:
+    """Return the entry with an agronomist decision applied, or unchanged when the decision does not apply."""
+    if not review or review.get("entry_sha256") != entry_content_sha256(entry.data):
+        return entry
+    data = copy.deepcopy(entry.data)
+    decision = review["decision"]
+    data["review"] = {
+        "status": decision,
+        "reviewed_by": review.get("reviewed_by"),
+        "reviewed_on": review.get("reviewed_on"),
+        "notes": review.get("notes") or "",
+    }
+    if data["type"] == "chemical":
+        # Drone use needs an explicit agronomist approval with official (CIB&RC / MoA&FW / DPPQS) evidence.
+        if decision == "verified" and review.get("approved_for_drone") and review.get("drone_approval"):
+            data["approved_for_drone"] = True
+            data["drone_approval"] = copy.deepcopy(review["drone_approval"])
+        else:
+            data["approved_for_drone"] = False
+    return KBEntry(crop=entry.crop, file_name=entry.file_name, file_sha256=entry.file_sha256, data=data)
+
+
 class TreatmentKB:
     def __init__(self, directory: Path | None = None) -> None:
         self._directory = directory
         self._lock = threading.Lock()
         self._state = KBState(signature=("<unloaded>",))
+        self._reviews: dict[str, dict] = {}
+        self._effective_cache: tuple[object, dict[str, KBEntry]] | None = None
+
+    def set_reviews(self, reviews: dict[str, dict]) -> None:
+        """Replace the agronomist decisions overlay (entry id -> latest decision)."""
+        with self._lock:
+            self._reviews = dict(reviews)
+            self._effective_cache = None
+
+    def file_entries(self) -> dict[str, KBEntry]:
+        """Entries exactly as the files state them, without agronomist decisions."""
+        return self.state().entries
+
+    def entries(self) -> dict[str, KBEntry]:
+        """Entries with agronomist decisions applied."""
+        state = self.state()
+        with self._lock:
+            reviews = self._reviews
+            cached = self._effective_cache
+            if cached is not None and cached[0] is state:
+                return cached[1]
+            merged = {key: apply_review(entry, reviews.get(key)) for key, entry in state.entries.items()}
+            self._effective_cache = (state, merged)
+            return merged
 
     @property
     def directory(self) -> Path:
@@ -194,7 +253,7 @@ class TreatmentKB:
         return self.state().version
 
     def get(self, product_key: str, *, verified_only: bool = True) -> KBEntry | None:
-        entry = self.state().entries.get(product_key)
+        entry = self.entries().get(product_key)
         if entry is None or (verified_only and not entry.verified):
             return None
         return entry
@@ -202,7 +261,7 @@ class TreatmentKB:
     def verified_for(self, crop: str, condition: str) -> list[KBEntry]:
         crop_key, condition_key = crop.strip().casefold(), condition.strip().casefold()
         return [
-            entry for entry in self.state().entries.values()
+            entry for entry in self.entries().values()
             if entry.verified
             and entry.crop.strip().casefold() == crop_key
             and entry.data["target_condition"].casefold() == condition_key
@@ -214,7 +273,7 @@ class TreatmentKB:
         With crop=None every crop that has an entry for the condition is returned (each view names its crop)."""
         crop_key, condition_key = crop_alias(crop) if crop else None, condition.strip().casefold()
         entries = [
-            entry for entry in self.state().entries.values()
+            entry for entry in self.entries().values()
             if entry.data["review"]["status"] in ("verified", "pending_review")
             and (crop_key is None or crop_alias(entry.crop) == crop_key)
             and entry.data["target_condition"].casefold() == condition_key
@@ -223,7 +282,7 @@ class TreatmentKB:
 
     def verified_products(self, approved_for_drone: bool | None = None) -> list[KBEntry]:
         return [
-            entry for entry in self.state().entries.values()
+            entry for entry in self.entries().values()
             if entry.verified and entry.data["type"] == "chemical"
             and (approved_for_drone is None or entry.data["approved_for_drone"] == approved_for_drone)
         ]

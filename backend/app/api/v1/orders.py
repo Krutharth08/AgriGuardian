@@ -21,6 +21,7 @@ from backend.app.services import orders as order_service
 from backend.app.services import store_matching
 from backend.app.services.audit import write_audit
 from backend.app.services.treatment_kb import dose_text, kb
+from backend.app.services.treatment_reviews import refresh_kb
 from database.models import (
     Analysis,
     ChemicalLoad,
@@ -221,6 +222,7 @@ def _crop_for(db: Session, analysis: Analysis) -> str | None:
 
 @router.post("", status_code=status.HTTP_201_CREATED)
 def create_order(body: OrderCreate, user: AuthenticatedUser = Depends(get_current_user), db: Session = Depends(get_db)):
+    refresh_kb(db)
     analysis = db.scalar(select(Analysis).where(Analysis.id == body.analysis_id, Analysis.owner_id == user.id))
     if analysis is None:
         raise HTTPException(status_code=404, detail="Analysis not found")

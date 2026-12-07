@@ -289,7 +289,7 @@ class DeploymentConfigTests(unittest.TestCase):
         self.assertEqual(rewrites[0], ("/api/(.*)", "api"))
         self.assertEqual(rewrites[-1], ("/(.*)", "web"))
         paths = {s["path"] for s in config["schedules"].values()}
-        self.assertEqual(paths, {"/api/v1/internal/jobs/run", "/api/v1/internal/orders/sweep", "/api/v1/internal/weather-alerts/run"})
+        self.assertEqual(paths, {"/api/v1/internal/jobs/run", "/api/v1/internal/orders/sweep", "/api/v1/internal/weather-alerts/run", "/api/v1/internal/workflows/run"})
         for schedule in config["schedules"].values():
             self.assertNotIn("jitter", schedule)  # Hobby: fixed 15-minute jitter
         function = config["services"]["api"]["functions"]["backend/app/main.py"]

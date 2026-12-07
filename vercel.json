@@ -102,6 +102,11 @@
       "schedule": "0 */3 * * *",
       "path": "/api/v1/internal/weather-alerts/run",
       "requestMethod": "GET"
+    },
+    "agriguardian-workflows": {
+      "schedule": "17 3 * * *",
+      "path": "/api/v1/internal/workflows/run",
+      "requestMethod": "GET"
     }
   }
 }

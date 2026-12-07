@@ -72,6 +72,19 @@ def sweep_orders() -> dict:
     return counts
 
 
+def workflows_once() -> dict | None:
+    """Daily farmer workflows: create/notify treatment follow-ups and nearby outbreak alerts."""
+    from backend.app.services import workflows
+    try:
+        with SessionLocal() as db:
+            counts = workflows.run_daily(db)
+        logger.info("Workflows: %s", counts)
+        return counts
+    except Exception:  # noqa: BLE001 - retried on the next run
+        logger.exception("Workflow pass failed")
+        return None
+
+
 def weather_alerts_once() -> dict | None:
     try:
         counts = weather_alerts.run_cycle(SessionLocal)

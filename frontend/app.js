@@ -1,7 +1,8 @@
 import { ApiClient, SIGNED_OUT_EVENT, summarizeReadiness } from './api.js?v=drone1';
 import { languages, translations } from './i18n.js';
 import { DRONE_ROUTE_LABELS, setupDrone, showDroneRoute } from './drone/index.js';
-import { FARM_ROUTE_LABELS, createCropCycleForm, cropCycleLink, decorateNotification, setFarmRecords, setupFarm, showFarmRoute, weatherCardSlot, weatherSettingsSlot } from './farm/index.js';
+import { WORKFLOW_ROUTE_LABELS, decorateWorkflowNotification, setupWorkflows, showWorkflowRoute, workflowCardsSlot } from './workflows/index.js';
+import { FARM_ROUTE_LABELS, createCropCycleForm, cropCycleLink, decorateNotification, fieldWeatherSlot, setFarmRecords, setupFarm, showFarmRoute, weatherCardSlot, weatherSettingsSlot } from './farm/index.js';
 
 const api = new ApiClient();
 const views = new Map([...document.querySelectorAll('[data-view]')].map(el => [el.dataset.view, el]));
@@ -16,7 +17,7 @@ let toastTimer;
 let selectedFollowupAnalysis = null;
 let showArchived = false;
 let reloadingToLogin = false;
-const routeLabels = { overview:'navOverview', farms:'navFarms', health:'navHealth', analysis:'navAnalysis', recommendations:'navRecommendations', memory:'navMemory', reports:'navReports', ...DRONE_ROUTE_LABELS, ...FARM_ROUTE_LABELS };
+const routeLabels = { overview:'navOverview', farms:'navFarms', health:'navHealth', analysis:'navAnalysis', recommendations:'navRecommendations', memory:'navMemory', reports:'navReports', ...DRONE_ROUTE_LABELS, ...FARM_ROUTE_LABELS, ...WORKFLOW_ROUTE_LABELS };
 let currentRole = null;
 let requestedAdmin = false;
 
@@ -53,6 +54,7 @@ function navigate(view) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   showDroneRoute(target, routeParams);
   showFarmRoute(target, routeParams);
+  showWorkflowRoute(target, routeParams);
 }
 
 /** Full reload to the login view so no previous user's DOM, data, or signed-in chrome survives. */
@@ -262,7 +264,7 @@ function renderWorkspaceOverview(records, analysesResult) {
     metrics.append(card);
   }
   section.append(metrics);
-  if (fields.length) section.append(weatherCardSlot(records));
+  if (fields.length) section.append(workflowCardsSlot(), weatherCardSlot(records));
   if (!records.length) {
     const empty = makeNode('article', '', 'panel product-empty-state');
     empty.append(makeNode('h2', 'No farms yet'), makeNode('p', 'Create your first farm to start adding fields and crop cycles.'));
@@ -275,7 +277,7 @@ function renderWorkspaceOverview(records, analysesResult) {
     const item = makeNode('div', '', 'farm-row');
     item.append(makeNode('div', record.farm.name, 'farm-row-main'));
     item.append(makeNode('span', [record.farm.village, record.farm.district, record.farm.state].filter(Boolean).join(', ')));
-    item.append(makeNode('span', record.fieldsError ? 'Fields unavailable' : `${record.fields.length} fields`));
+    item.append(makeNode('span', record.fieldsError ? 'Fields unavailable' : `${record.fields.length} ${record.fields.length === 1 ? 'field' : 'fields'}`));
     list.append(item);
   }
   section.append(list);
@@ -290,6 +292,16 @@ function setFollowup(analysis) {
   if (text) text.textContent = analysis ? `Follow-up to analysis ${shortId(analysis.id)}` : '';
 }
 on('#cancelFollowup', 'click', () => { setFollowup(null); notify('Follow-up cancelled.'); });
+
+/** Open image analysis as a follow-up to an earlier analysis (used by the follow-up workflow card). */
+function startFollowupFromWorkflow(item) {
+  if (item.field_id) { const fieldSelect = document.querySelector('#analysisField'); if (fieldSelect) { fieldSelect.value = item.field_id; fieldSelect.dispatchEvent(new Event('change')); } }
+  const cycleSelect = document.querySelector('#analysisCropCycle');
+  if (item.crop_cycle_id && cycleSelect) { cycleSelect.value = item.crop_cycle_id; cycleSelect.dispatchEvent(new Event('change')); }
+  setFollowup({ id: item.analysis_id });
+  navigate('analysis');
+  notify('Take a new photo of the same plants; it will be compared with the earlier result.');
+}
 
 function analysisTitle(item) {
   const status = String(item.status || '').toLowerCase();
@@ -685,18 +697,20 @@ function renderFarmManagement(records, profile, cropsResult) {
     for (const field of record.fields) {
       const fieldArchived = Boolean(field.archived_at);
       const row = makeNode('div', '', 'farm-row');
-      row.append(makeNode('b', fieldArchived ? `${field.name} (archived)` : field.name), makeNode('span', `${Number(field.area_hectares).toFixed(2)} ha${field.boundary ? ' (from boundary)' : ''}`), makeNode('span', field.cyclesError ? 'Crop cycles unavailable' : `${field.cropCycles.length} crop cycles`), archiveButton('field', field, profile));
+      row.append(makeNode('b', fieldArchived ? `${field.name} (archived)` : field.name), makeNode('span', `${Number(field.area_hectares).toFixed(2)} ha${field.boundary ? ' (from boundary)' : ''}`), makeNode('span', field.cyclesError ? 'Crop cycles unavailable' : `${field.cropCycles.length} ${field.cropCycles.length === 1 ? 'crop cycle' : 'crop cycles'}`), archiveButton('field', field, profile));
       card.append(row);
       if (fieldArchived || farmArchived) continue;
-      const serviceButton = makeButton('Weather & satellite status');
+      const serviceButton = makeButton('Show weather forecast');
       const servicePanel = makeNode('div', '', 'field-service-status panel'); servicePanel.hidden = true;
       serviceButton.addEventListener('click', async () => {
-        servicePanel.hidden = false; servicePanel.replaceChildren(makeNode('p', 'Checking field services…'));
-        const [weather, satellite] = await Promise.allSettled([api.getFieldWeather(field.id), api.getFieldSatellite(field.id)]);
-        servicePanel.replaceChildren(
-          makeNode('p', weather.status === 'fulfilled' ? weather.value.message || `Weather status: ${weather.value.status}` : `Weather unavailable: ${errorText(weather)}`),
-          makeNode('p', satellite.status === 'fulfilled' ? satellite.value.message || `Satellite status: ${satellite.value.status}` : `Satellite unavailable: ${errorText(satellite)}`),
-        );
+        if (!servicePanel.hidden) { servicePanel.hidden = true; serviceButton.textContent = 'Show weather forecast'; return; }
+        servicePanel.hidden = false; serviceButton.textContent = 'Hide weather forecast';
+        const satelliteLine = makeNode('p', 'Checking satellite service…', 'form-message');
+        servicePanel.replaceChildren(fieldWeatherSlot(record.farm, field), satelliteLine);
+        try {
+          const satellite = await api.getFieldSatellite(field.id);
+          satelliteLine.textContent = satellite.status === 'not_configured' ? 'Satellite imagery: not connected yet (no satellite provider is configured).' : (satellite.message || `Satellite status: ${satellite.status}`);
+        } catch (error) { satelliteLine.textContent = `Satellite unavailable: ${error.message}`; }
       });
       card.append(serviceButton, servicePanel);
       if (field.cyclesError) card.append(makeNode('p', `Crop cycles unavailable: ${field.cyclesError}`, 'form-message'));
@@ -1179,6 +1193,7 @@ async function openNotifications() {
       const row = makeNode('article', '', 'notification-row');
       row.append(makeNode('b', item.title), makeNode('p', item.message), makeNode('small', new Date(item.created_at).toLocaleString()));
       decorateNotification(row, item);
+      decorateWorkflowNotification(row, item);
       if (!item.read_at) {
         const mark = makeButton('Mark as read');
         mark.addEventListener('click', async () => { try { await api.markNotificationRead(item.id); row.remove(); refreshNotificationDot(); } catch (error) { notify(error.message); } });
@@ -1259,6 +1274,7 @@ async function initialize({ freshSignIn = false } = {}) {
   document.querySelector('#adminNav').hidden = currentRole !== 'admin';
   setupDrone({ api, profile, notify, signedOutEvent: SIGNED_OUT_EVENT }).catch(error => notify(`Drone spraying screens unavailable: ${error.message}`));
   try { setupFarm({ api, profile, notify }); } catch (error) { notify(`Weather and crop planning screens unavailable: ${error.message}`); }
+  try { setupWorkflows({ api, profile, notify, startFollowup: startFollowupFromWorkflow }); } catch (error) { notify(`Workflow screens unavailable: ${error.message}`); }
   const currentView = document.querySelector('.page.active-page')?.dataset.view;
   if (currentView === 'landing' || currentView === 'login') navigate('overview');
   if (requestedAdmin && currentRole === 'admin') { requestedAdmin = false; navigate('admin'); }

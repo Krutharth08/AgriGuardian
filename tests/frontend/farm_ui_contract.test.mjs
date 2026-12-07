@@ -14,7 +14,9 @@ installFakeDom('en');
 const { renderEstimatePanel, unitNotesView } = await import('../../frontend/farm/estimate.js');
 const { alertCard, fieldWeatherBlock } = await import('../../frontend/farm/weather.js');
 const { cropRecordForm } = await import('../../frontend/farm/crop-form.js');
-const { forecastView } = await import('../../frontend/farm/logic.js');
+const { forecastView: forecastViewAt } = await import('../../frontend/farm/logic.js');
+// Fixtures use fixed dates; days before today (India) are dropped, so pin today for them.
+const forecastView = (payload, today = '2026-12-01') => forecastViewAt(payload, today);
 const { translations } = await import('../../frontend/i18n.js');
 
 const root = fileURLToPath(new URL('../../frontend/', import.meta.url));

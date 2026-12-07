@@ -12,6 +12,7 @@ from database.models.notification import UserNotification
 from database.models.outcome import FarmOutcome
 from database.models.job import BackgroundJob
 from database.models.farm_planning import MarketPriceCache, WeatherAlert
+from database.models.workflow import AnalysisFollowup, TreatmentReview
 from database.models.drone import (
     StoreProfile,
     StoreStock,
@@ -62,4 +63,6 @@ __all__ = [
     "PushSubscription",
     "WeatherAlert",
     "MarketPriceCache",
+    "TreatmentReview",
+    "AnalysisFollowup",
 ]

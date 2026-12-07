@@ -74,3 +74,13 @@ def run_weather_alerts(authorization: str | None = Header(default=None)):
     if counts is None:
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Weather alert pass failed; see the function logs.")
     return {"status": "ok", "counts": counts}
+
+
+@router.api_route("/workflows/run", methods=["GET", "POST"])
+def run_workflows(authorization: str | None = Header(default=None)):
+    """Daily: treatment follow-up reminders and nearby outbreak alerts."""
+    require_scheduler(authorization)
+    counts = worker_tasks.workflows_once()
+    if counts is None:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Workflow pass failed; see the function logs.")
+    return {"status": "ok", "counts": counts}

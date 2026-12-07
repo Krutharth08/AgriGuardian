@@ -1,17 +1,13 @@
 // Weather card (overview), weather alerts page (#weather-alerts) and the alert on/off setting.
 // Server text (alert rule, advice, field names) is only ever set with textContent via el().
-import { alertCodeKey, alertValueText, forecastView, formatMeasure, severityKey, sortAlerts, topSeverity, validateFieldPoint, weatherCodeInfo } from './logic.js';
+import { alertCodeKey, alertValueText, forecastView, formatMeasure, istToday, severityKey, sortAlerts, topSeverity, validateFieldPoint, weatherCodeInfo } from './logic.js';
 import { button, el, formatDateTime, inputField, lang, loading, message, pageHead, panel, readForm, showErrors, sourceLink, t } from '../drone/dom.js';
 
 const OVERVIEW_FIELD_LIMIT = 3;
 
-function todayIso() {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-}
-
-function dayLabel(iso) {
-  if (iso === todayIso()) return t('weather_today');
+function dayLabel(iso, coverageHours = null) {
+  // MET Norway has no past hours, so "today" may only cover the rest of the day.
+  if (iso === istToday()) return coverageHours !== null && coverageHours < 20 ? t('weather_rest_of_today') : t('weather_today');
   const date = new Date(`${iso}T00:00:00`);
   if (Number.isNaN(date.getTime())) return iso;
   return date.toLocaleDateString(lang(), { weekday: 'short', day: 'numeric', month: 'short' });
@@ -65,14 +61,14 @@ function dayCell(day) {
   const label = t(info.key);
   const flagged = topSeverity(day.flags);
   return el('li', { class: `farm-day${flagged ? ` farm-day-${flagged}` : ''}` },
-    el('b', { class: 'farm-day-name', text: dayLabel(day.date) }),
+    el('b', { class: 'farm-day-name', text: dayLabel(day.date, day.coverageHours) }),
     el('span', { class: 'farm-day-icon', text: info.icon, attrs: { role: 'img', 'aria-label': label, title: label } }),
     el('small', { class: 'farm-day-label', text: label }),
     el('span', { class: 'farm-day-rain', attrs: { title: t('weather_rain') } },
       t('weather_rain_mm', { value: formatMeasure(day.rain) }),
       day.rainChance !== null ? el('small', { text: ` · ${t('weather_rain_chance', { value: formatMeasure(day.rainChance, 0) })}` }) : null),
     el('span', { class: 'farm-day-temp', attrs: { title: t('weather_temp') }, text: t('weather_temp_c', { max: formatMeasure(day.tmax), min: formatMeasure(day.tmin) }) }),
-    el('span', { class: 'farm-day-gust', attrs: { title: t('weather_gust') }, text: `${t('weather_gust')}: ${t('weather_gust_kmh', { value: formatMeasure(day.gust, 0) })}` }),
+    day.gust === null ? null : el('span', { class: 'farm-day-gust', attrs: { title: t('weather_gust') }, text: `${t('weather_gust')}: ${t('weather_gust_kmh', { value: formatMeasure(day.gust, 0) })}` }),
     ...day.flags.map(flag => el('span', { class: `farm-flag farm-severity-${severityKey(flag.severity) ? String(flag.severity).toLowerCase() : 'unknown'}`, text: `${alertName(flag)} · ${alertValueText(flag)}` })));
 }
 
@@ -107,6 +103,7 @@ export function fieldWeatherBlock(ctx, view, heading, { onDismissed, fieldId, on
     if (view.alertsEnabled === false && view.days.some(day => day.flags.length)) block.append(message(t('weather_alerts_off_flags'), 'info'));
     const strip = el('ol', { class: 'farm-forecast', attrs: { 'aria-label': t('weather_title') } }, ...view.days.map(dayCell));
     block.append(strip);
+    if (view.days.every(day => day.gust === null)) block.append(el('small', { class: 'farm-muted', text: t('weather_no_gusts') }));
     const sourceText = t('weather_fetched', { source: view.sourceName || view.source || t('weather_source_default'), when: formatDateTime(view.fetchedAt) });
     block.append(el('small', { class: 'farm-muted' }, view.sourceUrl ? sourceLink(sourceText, view.sourceUrl) : sourceText,
       view.locationBasis === 'boundary_centroid' ? ` · ${t('weather_location_boundary')}` : view.locationBasis === 'field_point' ? ` · ${t('weather_location_point')}` : ''));
@@ -146,6 +143,12 @@ async function renderFieldBlocks(target, ctx, fields) {
     slot.replaceWith(block);
   };
   await Promise.all(fields.map((entry, index) => draw(placeholders[index], entry)));
+}
+
+/** Full 7-day forecast and alerts for one field (Farms & fields page). */
+export async function renderFieldWeather(target, ctx, farm, field) {
+  target.replaceChildren();
+  await renderFieldBlocks(target, ctx, [{ farm, field }]);
 }
 
 /** Overview dashboard card. records: [{ farm, fields }] from app.js. */

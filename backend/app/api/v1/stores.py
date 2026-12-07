@@ -19,6 +19,7 @@ from backend.app.services import store_matching
 from backend.app.services.audit import write_audit
 from backend.app.services.notifications import notify_user
 from backend.app.services.treatment_kb import dose_text, estimated_quantity, kb
+from backend.app.services.treatment_reviews import refresh_kb
 from database.models import Farm, Field, OperatorProfile, OrderOffer, StoreProfile, StoreStock, TreatmentOrder, User
 
 
@@ -122,6 +123,7 @@ def get_my_stock(ctx: StoreContext = Depends(require_store(verified=False)), db:
 
 @router.put("/me/stock")
 def put_my_stock(body: StockUpdate, ctx: StoreContext = Depends(require_store(verified=False)), db: Session = Depends(get_db)):
+    refresh_kb(db)
     keys = [item.product_key for item in body.items]
     if len(keys) != len(set(keys)):
         raise HTTPException(status_code=422, detail="Duplicate product_key in items")

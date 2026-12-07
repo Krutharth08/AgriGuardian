@@ -15,6 +15,7 @@ from backend.app.api.v1.actions import CHEMICAL_SAFETY_NOTE
 from backend.app.core.auth import AuthenticatedUser, get_current_user
 from backend.app.database import get_db
 from backend.app.services.audit import write_audit
+from backend.app.services.treatment_reviews import refresh_kb
 from backend.app.services.treatment_kb import (
     NO_VERIFIED_MESSAGE,
     UNVERIFIED_MESSAGE,
@@ -59,6 +60,7 @@ def lookup_status(db: Session, analysis: Analysis) -> tuple[str, str | None]:
 
 @router.get("/lookup")
 def treatment_lookup(analysis_id: UUID, user: AuthenticatedUser = Depends(get_current_user), db: Session = Depends(get_db)):
+    refresh_kb(db)
     analysis = db.scalar(select(Analysis).where(Analysis.id == analysis_id, Analysis.owner_id == user.id))
     if analysis is None:
         raise HTTPException(status_code=404, detail="Analysis not found")
@@ -99,7 +101,8 @@ def treatment_lookup(analysis_id: UUID, user: AuthenticatedUser = Depends(get_cu
 
 
 @router.get("/products")
-def treatment_products(approved_for_drone: bool | None = Query(None), _user: AuthenticatedUser = Depends(get_current_user)):
+def treatment_products(approved_for_drone: bool | None = Query(None), _user: AuthenticatedUser = Depends(get_current_user), db: Session = Depends(get_db)):
+    refresh_kb(db)
     return [
         {"product_key": e.product_key, "crop": e.crop, "target_condition": e.data["target_condition"],
          "active_ingredient": e.data["product"]["active_ingredient"], "formulation": e.data["product"]["formulation"],

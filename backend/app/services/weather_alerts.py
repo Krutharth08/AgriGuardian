@@ -211,6 +211,7 @@ def summarize(record: dict, limits: dict | None = None) -> list[dict]:
             "precipitation_probability_pct": column("precipitation_probability_max", index),
             "wind_gust_max_kmh": column("wind_gusts_10m_max", index),
             "wind_speed_max_kmh": column("wind_speed_10m_max", index),  # MET Norway only; null from Open-Meteo
+            "coverage_hours": column("coverage_hours", index),  # MET Norway only: hours of the IST day covered
         }
         codes = ([code] if code is not None else []) + hourly_codes.get(day["date"], [])
         day["flags"] = [
@@ -222,8 +223,11 @@ def summarize(record: dict, limits: dict | None = None) -> list[dict]:
     return days
 
 
-def public_days(days: list[dict]) -> list[dict]:
-    return [{key: value for key, value in day.items() if not key.startswith("_")} for day in days]
+def public_days(days: list[dict], today: str | None = None) -> list[dict]:
+    """Days for display. With `today` (IST YYYY-MM-DD), days before it are dropped: a forecast cached or fetched
+    just before IST midnight must never show yesterday as the first day."""
+    return [{key: value for key, value in day.items() if not key.startswith("_")} for day in days
+            if today is None or str(day.get("date") or "") >= today]
 
 
 # ---------------------------------------------------------------- locations

@@ -105,3 +105,7 @@ body:not(.auth-view) .auth-signin{flex-shrink:0;white-space:nowrap}
 .overview-stats .summary-card strong{display:inline;font-size:13px;margin:0}
 .overview-stats .summary-card span{display:none}
 }
+
+/* QA 2026-12-09: keep the image analysis form inside narrow screens */
+@media(max-width:760px){.analysis-layout>*{min-width:0}.form-grid{grid-template-columns:1fr}.form-grid select{width:100%;min-width:0;max-width:100%}}
+a.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}

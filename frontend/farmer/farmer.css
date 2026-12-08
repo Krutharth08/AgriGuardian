@@ -18,7 +18,7 @@
 .farmer-result-steps{margin:0;padding-left:22px;font-size:15px;line-height:1.6}
 .farmer-result-steps li{margin:4px 0}
 .farmer-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:16px}
-.farmer-action{min-height:50px;font-size:15px;justify-content:center;text-align:center}
+.farmer-action{min-height:50px;height:auto;font-size:15px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
 .farmer-draft-note{font-size:12px;color:#6b6b5e;margin:10px 0 0}
 .farmer-details{margin-top:14px;border-top:1px solid #e3dfd2;padding-top:10px}
 .farmer-details summary{cursor:pointer;font-weight:600;color:#4b5a4c}

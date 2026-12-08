@@ -1,0 +1,37 @@
+/* Farmer-first UI: big check-crop button, plain-language result card, mobile bottom tab bar. */
+.farmer-check-cta{display:flex;align-items:center;gap:16px;margin:4px 0 18px;padding:18px 20px;border-radius:18px;background:#1f4d33;color:#fff;text-decoration:none;box-shadow:0 6px 18px #1f4d3333}
+.farmer-check-cta:hover{background:#245c3c}
+.farmer-check-icon{font-size:34px;line-height:1}
+.farmer-check-cta b{display:block;font-size:20px}
+.farmer-check-cta small{display:block;opacity:.85;font-size:13px;margin-top:2px}
+.farmer-camera-button{width:100%;min-height:56px;font-size:17px;margin:0 0 12px;justify-content:center}
+.farmer-result{border-radius:16px;padding:18px;margin:14px 0;border:2px solid #d8d2bf;background:#fffdf6}
+.farmer-result-ok{border-color:#79b27c;background:#f2faf1}
+.farmer-result-warn{border-color:#e0a447;background:#fff8ea}
+.farmer-result-muted{border-color:#c9c9c9;background:#f7f7f5}
+.farmer-result-head{display:flex;align-items:center;gap:10px}
+.farmer-result-icon{font-size:30px;line-height:1}
+.farmer-result-title{margin:0;font-size:21px;line-height:1.3}
+.farmer-result-body{font-size:16px;line-height:1.55;margin:10px 0 4px}
+.farmer-result-sureness{font-weight:600;margin:4px 0 0}
+.farmer-result-steps-title{margin:14px 0 6px;font-size:16px}
+.farmer-result-steps{margin:0;padding-left:22px;font-size:15px;line-height:1.6}
+.farmer-result-steps li{margin:4px 0}
+.farmer-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:16px}
+.farmer-action{min-height:50px;font-size:15px;justify-content:center;text-align:center}
+.farmer-draft-note{font-size:12px;color:#6b6b5e;margin:10px 0 0}
+.farmer-details{margin-top:14px;border-top:1px solid #e3dfd2;padding-top:10px}
+.farmer-details summary{cursor:pointer;font-weight:600;color:#4b5a4c}
+.farmer-tabbar{display:none}
+@media(max-width:760px){
+  .farmer-tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:11;background:#fff;border-top:1px solid #e1ddcf;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px #0000000f}
+  .farmer-tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:#45524a;min-height:52px;justify-content:center;border-radius:12px}
+  .farmer-tabbar a span{font-size:22px;line-height:1}
+  .farmer-tabbar a b{font-size:11px;font-weight:600}
+  .farmer-tabbar a.farmer-tab-main{background:#1f4d33;color:#fff;margin:-14px 4px 0;box-shadow:0 4px 12px #1f4d3355}
+  .farmer-tabbar a.active{color:#1f4d33;background:#eef5ee}
+  .farmer-tabbar a.farmer-tab-main.active{background:#163a26;color:#fff}
+  .main-content{padding-bottom:78px}
+  .farmer-result-title{font-size:19px}
+  .farmer-actions{grid-template-columns:1fr}
+}

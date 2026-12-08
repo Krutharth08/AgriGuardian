@@ -1,5 +1,6 @@
 import { droneEnglish, droneHindi } from './drone/strings.js';
 import { farmEnglish, farmHindi } from './farm/strings.js';
+import { FARMER_STRINGS } from './farmer/strings.js';
 
 export const languages = [
   { code:'en', native:'English', english:'English' }, { code:'as', native:'অসমীয়া', english:'Assamese' }, { code:'bn', native:'বাংলা', english:'Bengali' },
@@ -59,6 +60,10 @@ Object.assign(copy.hi, droneHindi);
 // Farm planning screens (frontend/farm/strings.js).
 Object.assign(english, farmEnglish);
 Object.assign(copy.hi, farmHindi);
+
+// Farmer screens (frontend/farmer/strings.js): drafted translations for the main Indian languages.
+Object.assign(english, FARMER_STRINGS.en);
+for (const [code, values] of Object.entries(FARMER_STRINGS)) if (code !== 'en' && copy[code]) Object.assign(copy[code], values);
 
 export const translations = Object.fromEntries(Object.entries(copy).map(([code, values]) => [code, { ...english, ...values }]));
 translations.en = english;

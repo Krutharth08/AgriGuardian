@@ -122,7 +122,7 @@ export function doseRangeText(labelDose) {
   if (!labelDose || typeof labelDose !== 'object') return null;
   const { min, max, unit } = labelDose;
   if (typeof min !== 'number' || typeof max !== 'number' || !Number.isFinite(min) || !Number.isFinite(max) || !unit) return null;
-  let text = `${formatNumber(min)}–${formatNumber(max)} ${unit}`;
+  let text = min === max ? `${formatNumber(min)} ${unit}` : `${formatNumber(min)}–${formatNumber(max)} ${unit}`;
   if (typeof labelDose.water_volume_l_per_ha === 'number') text += ` · water ${formatNumber(labelDose.water_volume_l_per_ha)} L/ha`;
   return text;
 }

@@ -59,7 +59,7 @@ export const droneEnglish = {
   treatment_dose_missing: 'Dose not stated in the source', treatment_phi: 'Pre-harvest interval', treatment_phi_days: '{days} days (as stated by the source)',
   treatment_drone_approved: 'Approved for drone application', treatment_not_drone_approved: 'Not approved for drone application', treatment_drone_evidence: 'Drone-use approval evidence', treatment_drone_evidence_source: 'Source ({publisher})',
   treatment_sources: 'Sources', treatment_no_sources: 'No sources listed.', treatment_accessed: 'accessed {date}', treatment_not_orderable: 'This product cannot be ordered for drone spraying.',
-  treatment_none_orderable: 'None of the verified products is approved for drone application, so no spray order can be created. Follow the sourced guidance with your local agriculture officer.',
+  treatment_none_orderable: 'None of these products is approved for drone spraying yet, so a spray order cannot be created. Follow the guidance below with your local agriculture officer.',
   treatment_kb_version: 'Knowledge base version {version}', see_treatment: 'See treatment options',
   approve_treatment_open: 'Approve this treatment…', approve_treatment_title: 'Approve treatment', approve_treatment_button: 'Approve and request spraying',
   ack_ai_observation: 'This is an AI observation; I have checked the crop or had it checked.', ack_label_dose: 'The dose is set by the licensed operator per the label.',

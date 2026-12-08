@@ -1,6 +1,7 @@
 import { ApiClient, SIGNED_OUT_EVENT, summarizeReadiness } from './api.js?v=drone1';
 import { languages, translations } from './i18n.js';
 import { DRONE_ROUTE_LABELS, setupDrone, showDroneRoute } from './drone/index.js';
+import { farmerResultCard } from './farmer/result.js';
 import { WORKFLOW_ROUTE_LABELS, decorateWorkflowNotification, setupWorkflows, showWorkflowRoute, workflowCardsSlot } from './workflows/index.js';
 import { FARM_ROUTE_LABELS, createCropCycleForm, cropCycleLink, decorateNotification, fieldWeatherSlot, setFarmRecords, setupFarm, showFarmRoute, weatherCardSlot, weatherSettingsSlot } from './farm/index.js';
 
@@ -249,6 +250,13 @@ function renderWorkspaceOverview(records, analysesResult) {
   create.addEventListener('click', () => navigate('farms'));
   header.append(create);
   section.append(header);
+  // The one thing most farmers come for: a big, obvious way to check a crop with the camera.
+  const check = makeNode('a', '', 'farmer-check-cta');
+  check.href = '#analysis';
+  check.append(makeNode('span', '📷', 'farmer-check-icon'), makeNode('span', ''));
+  const labels = translations[document.documentElement.lang] || translations.en;
+  check.lastChild.append(makeNode('b', labels.fr_cta_title), makeNode('small', labels.fr_cta_body));
+  section.append(check);
   const fields = records.flatMap(record => record.fields);
   const cycles = fields.flatMap(field => field.cropCycles);
   const metrics = makeNode('div', '', 'farm-summary-cards');
@@ -911,6 +919,9 @@ function selectImage(file) {
 }
 
 imageInput?.addEventListener('change', () => selectImage(imageInput.files?.[0]));
+const cameraInput = document.querySelector('#cameraInput');
+cameraInput?.addEventListener('change', () => selectImage(cameraInput.files?.[0]));
+document.querySelector('#cameraButton')?.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); cameraInput?.click(); });
 if (dropZone) {
   for (const name of ['dragenter', 'dragover']) dropZone.addEventListener(name, event => { event.preventDefault(); dropZone.classList.add('dragging'); });
   for (const name of ['dragleave', 'drop']) dropZone.addEventListener(name, event => { event.preventDefault(); dropZone.classList.remove('dragging'); });
@@ -983,8 +994,15 @@ function renderAnalysisPayload(payload) {
   footer.append(`${model.name || payload.model_name || 'Model unavailable'} · ${model.version || payload.model_version || 'unknown'} · ${model.device || payload.device || 'unknown'} · ${latency}`, document.createElement('br'),
     `AI observation only, not a confirmed diagnosis. Confidence is uncalibrated and requires agronomic review. Analysis ID: ${payload.analysis_id || 'unknown'}`);
   nodes.push(footer);
-  analysisResult.replaceChildren(...nodes);
-  if (completed && payload.analysis_id && !payload.abstained && payload.condition) { const treatment = makeNode('a', 'See treatment options', 'button button-primary'); treatment.href = `#treatment/${encodeURIComponent(payload.analysis_id)}`; analysisResult.append(treatment); }
+  // Farmers see a plain-language card first; the technical model output moves under "Details for experts".
+  const headCount = previewUrl ? 2 : 1;
+  const farmerCard = completed ? farmerResultCard(payload, nodes.slice(headCount)) : null;
+  if (farmerCard) {
+    analysisResult.replaceChildren(...nodes.slice(0, headCount), farmerCard);
+  } else {
+    analysisResult.replaceChildren(...nodes);
+    if (completed && payload.analysis_id && !payload.abstained && payload.condition) { const treatment = makeNode('a', 'See treatment options', 'button button-primary'); treatment.href = `#treatment/${encodeURIComponent(payload.analysis_id)}`; analysisResult.append(treatment); }
+  }
   if (completed && payload.analysis_id) renderFeedbackForm(analysisResult, payload.analysis_id);
 }
 

@@ -96,7 +96,7 @@ test('treatment lookup: anything but verified shows exactly the KVK message and 
 
 test('dose is always shown as the label range, never a single computed number', () => {
   assert.equal(logic.doseRangeText({ min: 200, max: 250, unit: 'ml/ha' }), '200–250 ml/ha');
-  assert.equal(logic.doseRangeText({ min: 1.5, max: 1.5, unit: 'g/L', water_volume_l_per_ha: 500 }), '1.5–1.5 g/L · water 500 L/ha');
+  assert.equal(logic.doseRangeText({ min: 1.5, max: 1.5, unit: 'g/L', water_volume_l_per_ha: 500 }), '1.5 g/L · water 500 L/ha');
   assert.equal(logic.doseRangeText({ min: 1, unit: 'g/ha' }), null);
   assert.equal(logic.doseRangeText({ min: 1, max: 2 }), null);
   assert.equal(logic.doseRangeText(null), null);

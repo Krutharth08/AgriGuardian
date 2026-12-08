@@ -42,7 +42,10 @@ sys.path.insert(0, str(ROOT))
 from models.vision.v4 import model as v4  # noqa: E402
 
 DATA = Path(os.environ.get("AGRIGUARDIAN_V4_DATA", ROOT / "datasets" / "processed" / "agri_guardian_v4"))
-CACHE = DATA / "cache_288"
+CACHE = Path(os.environ.get("AGRIGUARDIAN_V4_CACHE", DATA / "cache_288"))
+# Cloud GPU runs (Hugging Face Jobs) do not carry the raw photos or production checkpoints: they reuse the
+# production scores measured on the same frozen test rows (JSON {split: {"health": ..., "condition": ...}}).
+PRODUCTION_SCORES = os.environ.get("AGRIGUARDIAN_V4_PRODUCTION_SCORES")
 OUT = Path(os.environ.get("AGRIGUARDIAN_V4_OUT", ROOT / "models" / "vision" / "v4"))
 LOG = OUT / "train_log.txt"
 PROD_HEALTH = ROOT / "models/vision/v2/health_gate/checkpoints/agriguardian_v2_health_gate_best.pth"
@@ -440,7 +443,10 @@ def evaluate(path: Path, device, tag_prefix: str = "") -> dict:
         v2_mask = torch.tensor(frame.condition.isin(v2_names).to_numpy()) & cmask
         cond_v2 = head_scores({k: v[v2_mask] for k, v in collected.items()}, classes, restrict_conditions=restrict)["condition"]
         prod = {}
-        if not tag_prefix:
+        if not tag_prefix and PRODUCTION_SCORES:
+            prod = json.loads(Path(PRODUCTION_SCORES).read_text(encoding="utf-8")).get(split) or {}
+            log(f"[{split}] production scores reused from {PRODUCTION_SCORES}")
+        elif not tag_prefix:
             try:
                 prod = production_scores(health_frame, condition_frame, device)
             except Exception as error:  # production checkpoints missing (tests) must not lose the v4 results

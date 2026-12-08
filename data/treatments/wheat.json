@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "crop": "Wheat",
+  "entries": [
+    {
+      "id": "wheat.rust.propiconazole.25_ec",
+      "type": "chemical",
+      "target_condition": "Rust",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Propiconazole",
+        "formulation": "25% EC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 500,
+        "max": 500,
+        "unit": "ml/ha",
+        "water_volume_l_per_ha": 750
+      },
+      "phi_days": 30,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Directorate of Plant Protection, Quarantine & Storage (MoA&FW)",
+          "publisher_type": "DPPQS",
+          "title": "Advisory on yellow rust of wheat to major wheat growing areas - Annexure I: approved registered pesticides",
+          "url": "https://ppqs.gov.in/sites/default/files/advisroy_yellow_rust.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Annexure-I, Propiconazole 25% EC"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Propiconazole 25% EC ... 125 g a.i. ... 500 (formulation) ... 750 L water ... 30 days'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. The source is for yellow (stripe) rust of wheat; confirm before using it for brown or black rust. The advisory PDF is a scanned table; figures were read from it and must be checked against the original before verifying."
+      }
+    },
+    {
+      "id": "wheat.rust.tebuconazole_trifloxystrobin.50_25_wg",
+      "type": "chemical",
+      "target_condition": "Rust",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Tebuconazole + Trifloxystrobin",
+        "formulation": "50% + 25% WG",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 300,
+        "max": 300,
+        "unit": "g/ha",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": 40,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Directorate of Plant Protection, Quarantine & Storage (MoA&FW)",
+          "publisher_type": "DPPQS",
+          "title": "Advisory on yellow rust of wheat to major wheat growing areas - Annexure I: approved registered pesticides",
+          "url": "https://ppqs.gov.in/sites/default/files/advisroy_yellow_rust.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Annexure-I, Tebuconazole 50% + Trifloxystrobin 25% WG"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Tebuconazole 50% + Trifloxystrobin 25% WG ... 150+75 g a.i. ... 300 (formulation) ... 300-500 L water ... 40 days'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. The source is for yellow (stripe) rust of wheat; confirm before using it for brown or black rust. Water volume is given as a range (300-500 L/ha). The advisory PDF is a scanned table; figures were read from it and must be checked against the original before verifying."
+      }
+    },
+    {
+      "id": "wheat.rust.azoxystrobin_tebuconazole.11_18_3_w_w_sc",
+      "type": "chemical",
+      "target_condition": "Rust",
+      "target_type": "disease",
+      "product": {
+        "active_ingredient": "Azoxystrobin + Tebuconazole",
+        "formulation": "11% + 18.3% w/w SC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 750,
+        "max": 750,
+        "unit": "ml/ha",
+        "water_volume_l_per_ha": 500
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "Directorate of Plant Protection, Quarantine & Storage (MoA&FW)",
+          "publisher_type": "DPPQS",
+          "title": "Advisory on yellow rust of wheat to major wheat growing areas - Annexure I: approved registered pesticides",
+          "url": "https://ppqs.gov.in/sites/default/files/advisroy_yellow_rust.pdf",
+          "accessed_on": "2026-12-08",
+          "section": "Annexure-I, Azoxystrobin 11% + Tebuconazole 18.3% SC"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Azoxystrobin 11% + Tebuconazole 18.3% w/w SC ... 82.5+137.25 g a.i. ... 750 (formulation) ... 500 L water'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying. The source is for yellow (stripe) rust of wheat; confirm before using it for brown or black rust. Waiting period not legible in the source. The advisory PDF is a scanned table; figures were read from it and must be checked against the original before verifying."
+      }
+    }
+  ]
+}

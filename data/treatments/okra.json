@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "crop": "Okra",
+  "entries": [
+    {
+      "id": "okra.shoot_and_fruit_borer.emamectin_benzoate.5_sg",
+      "type": "chemical",
+      "target_condition": "Shoot and Fruit Borer",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Emamectin benzoate",
+        "formulation": "5% SG",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 3,
+        "max": 3,
+        "unit": "g/10L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Agritech Portal",
+          "publisher_type": "SAU",
+          "title": "Bhendi - Shoot and fruit borer (Earias vitella, E. insulana)",
+          "url": "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop_insect-veg_bhendi_pest&disease.html",
+          "accessed_on": "2026-12-08",
+          "section": "Management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Emamectin benzoate 5 % SG 3.0 g/10 lit'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "okra.shoot_and_fruit_borer.quinalphos.25_ec",
+      "type": "chemical",
+      "target_condition": "Shoot and Fruit Borer",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Quinalphos",
+        "formulation": "25% EC",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 8,
+        "max": 8,
+        "unit": "ml/10L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Agritech Portal",
+          "publisher_type": "SAU",
+          "title": "Bhendi - Shoot and fruit borer (Earias vitella, E. insulana)",
+          "url": "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop_insect-veg_bhendi_pest&disease.html",
+          "accessed_on": "2026-12-08",
+          "section": "Management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Quinalphos 25 % EC 8.0 ml/10 lit'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    },
+    {
+      "id": "okra.shoot_and_fruit_borer.azadirachtin.5_neem_extract_concentrate",
+      "type": "chemical",
+      "target_condition": "Shoot and Fruit Borer",
+      "target_type": "pest",
+      "product": {
+        "active_ingredient": "Azadirachtin",
+        "formulation": "5% Neem Extract Concentrate",
+        "trade_name": null,
+        "cib_rc_registration_no": null
+      },
+      "label_dose": {
+        "min": 5,
+        "max": 5,
+        "unit": "ml/10L",
+        "water_volume_l_per_ha": null
+      },
+      "phi_days": null,
+      "approved_for_drone": false,
+      "drone_approval": null,
+      "sources": [
+        {
+          "publisher": "TNAU Agritech Portal",
+          "publisher_type": "SAU",
+          "title": "Bhendi - Shoot and fruit borer (Earias vitella, E. insulana)",
+          "url": "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop_insect-veg_bhendi_pest&disease.html",
+          "accessed_on": "2026-12-08",
+          "section": "Management"
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "notes": "Source line: 'Azadirachtin 5% Neem Extract Concentrate 5.0 ml/10 lit'. Dose copied as stated, no conversion. PHI and water volume not stated in the source unless shown. No CIB&RC/DPPQS drone approval found, so approved_for_drone=false. Check the current CIB&RC label for this crop and target before verifying."
+      }
+    }
+  ]
+}

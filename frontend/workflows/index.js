@@ -2,7 +2,7 @@
 // treatment follow-ups and nearby outbreak alerts. app.js calls setupWorkflows() after sign-in,
 // showWorkflowRoute() on navigation and workflowCardsSlot() while rendering the overview.
 // All server text is set with textContent via el().
-import { badge, button, checkbox, el, formatDateTime, inputField, message, pageHead, panel, readForm, selectField, showErrors, sourceLink } from '../drone/dom.js';
+import { badge, button, checkbox, el, formatDateTime, inputField, message, pageHead, panel, readForm, selectField, showErrors, sourceLink, t } from '../drone/dom.js';
 import {
   DECISION_LABELS, DRONE_PUBLISHERS, OUTCOMES, OUTCOME_LABELS, STATUS_LABELS, canReview, daysFrom, doseLine, entryTitle,
   followupComparison, groupByCrop, outbreakText, reviewPayload, validateReview,
@@ -36,7 +36,7 @@ function followupRow(item, refresh) {
       el('span', { class: 'farm-muted', text: [item.crop_name, when === null ? null : `observed ${Math.abs(when)} ${Math.abs(when) === 1 ? 'day' : 'days'} ago`].filter(Boolean).join(' · ') })));
   const comparison = followupComparison(item);
   if (comparison) row.append(el('p', { text: comparison }));
-  row.append(el('p', { class: 'workflow-question', text: 'How is the crop doing now?' }));
+  row.append(el('p', { class: 'workflow-question', text: t('wf_question') }));
   const actions = el('div', { class: 'workflow-actions' });
   const record = async body => {
     actions.querySelectorAll('button').forEach(node => { node.disabled = true; });
@@ -46,23 +46,23 @@ function followupRow(item, refresh) {
   for (const outcome of OUTCOMES) {
     actions.append(button(OUTCOME_LABELS[outcome], () => record({ outcome, followup_analysis_id: item.followup_analysis?.id || null }), outcome === 'improved' ? 'button button-primary' : 'button button-secondary'));
   }
-  if (!item.followup_analysis && ctx.startFollowup) actions.append(button('Take follow-up photo', () => ctx.startFollowup(item)));
-  actions.append(button('Dismiss', () => record({ dismiss: true }), 'text-button'));
+  if (!item.followup_analysis && ctx.startFollowup) actions.append(button(t('wf_take_photo'), () => ctx.startFollowup(item)));
+  actions.append(button(t('wf_dismiss'), () => record({ dismiss: true }), 'text-button'));
   row.append(actions, status);
   return row;
 }
 
 async function renderFollowups(card) {
-  const body = el('div', {}, el('p', { class: 'drone-loading', text: 'Loading follow-ups…' }));
-  card.replaceChildren(el('div', { class: 'panel-heading' }, el('div', {}, el('h2', { text: 'Treatment follow-ups' }),
-    el('p', { class: 'farm-muted', text: 'A week after a disease is found, record whether the crop improved. These real outcomes show which treatments work.' }))), body);
+  const body = el('div', {}, el('p', { class: 'drone-loading', text: t('wf_loading_followups') }));
+  card.replaceChildren(el('div', { class: 'panel-heading' }, el('div', {}, el('h2', { text: t('wf_followups_title') }),
+    el('p', { class: 'farm-muted', text: t('wf_followups_body') }))), body);
   let data;
   try { data = await req('/followups'); }
   catch (error) { body.replaceChildren(message(`Follow-ups unavailable: ${error.message}`, 'warn')); return; }
   const refresh = () => renderFollowups(card);
   const parts = [];
   if (data.due.length) for (const item of data.due) parts.push(followupRow(item, refresh));
-  else parts.push(el('p', { text: 'No follow-ups due right now.' }));
+  else parts.push(el('p', { text: t('wf_no_followups') }));
   if (data.upcoming.length) {
     const next = data.upcoming[0];
     const days = daysFrom(next.due_at);
@@ -78,22 +78,22 @@ async function renderFollowups(card) {
 }
 
 async function renderOutbreaks(card) {
-  const body = el('div', {}, el('p', { class: 'drone-loading', text: 'Checking nearby reports…' }));
-  card.replaceChildren(el('div', { class: 'panel-heading' }, el('div', {}, el('h2', { text: 'Disease reported nearby' }),
-    el('p', { class: 'farm-muted', text: 'Early warning from other AgriGuardian fields around yours. Other farms are shown only as a count and a distance.' }))), body);
+  const body = el('div', {}, el('p', { class: 'drone-loading', text: t('wf_checking_nearby') }));
+  card.replaceChildren(el('div', { class: 'panel-heading' }, el('div', {}, el('h2', { text: t('wf_outbreaks_title') }),
+    el('p', { class: 'farm-muted', text: t('wf_outbreaks_body') }))), body);
   let data;
   try { data = await req('/outbreaks'); }
   catch (error) { body.replaceChildren(message(`Nearby reports unavailable: ${error.message}`, 'warn')); return; }
   const settings = data.settings || {};
   const rule = `An alert needs ${settings.min_fields} or more fields within ${settings.radius_km} km with the same condition in the last ${settings.window_days} days (confident or farmer-confirmed results only).`;
   const parts = [];
-  if (!data.alerts.length) parts.push(el('p', { text: 'No disease outbreaks reported near your fields.' }));
+  if (!data.alerts.length) parts.push(el('p', { text: t('wf_no_outbreaks') }));
   for (const alert of data.alerts) {
     parts.push(el('div', { class: 'workflow-row workflow-alert' },
       el('div', { class: 'workflow-row-main' }, badge(`${alert.fields_affected} fields`, 'warn'), el('b', { text: alert.condition })),
       el('p', { text: outbreakText(alert) }),
       el('p', { class: 'farm-muted', text: `Last seen ${formatDateTime(alert.latest_seen)}${alert.crops.length ? ` · ${alert.crops.join(', ')}` : ''}. Scout this field this week and photograph any symptoms.` }),
-      el('div', { class: 'workflow-actions' }, el('a', { class: 'button button-secondary', text: 'Photograph this field', attrs: { href: '#analysis' } }))));
+      el('div', { class: 'workflow-actions' }, el('a', { class: 'button button-secondary', text: t('wf_photograph'), attrs: { href: '#analysis' } }))));
   }
   if (data.fields_without_location) parts.push(el('p', { class: 'farm-muted', text: `${data.fields_without_location} ${data.fields_without_location === 1 ? 'field has' : 'fields have'} no location, so ${data.fields_without_location === 1 ? 'it is' : 'they are'} not checked. Draw the field boundary to include ${data.fields_without_location === 1 ? 'it' : 'them'}.` }));
   parts.push(el('small', { class: 'farm-muted', text: rule }));

@@ -9,6 +9,10 @@ from backend.app.core import auth
 
 
 class FirstSignInRaceTests(unittest.TestCase):
+    def setUp(self):
+        auth.reset_token_cache()
+        self.addCleanup(auth.reset_token_cache)
+
     def test_duplicate_insert_uses_existing_row(self):
         user_id = uuid4()
         existing = mock.Mock(name="existing_user")

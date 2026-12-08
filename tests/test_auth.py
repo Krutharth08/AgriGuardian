@@ -5,10 +5,14 @@ from uuid import uuid4
 from fastapi import HTTPException
 from fastapi.security import HTTPAuthorizationCredentials
 
-from backend.app.core.auth import get_current_user
+from backend.app.core.auth import get_current_user, reset_token_cache
 
 
 class AuthenticationTests(unittest.TestCase):
+    def setUp(self):
+        reset_token_cache()
+        self.addCleanup(reset_token_cache)
+
     def test_missing_bearer_token_is_rejected(self):
         with self.assertRaises(HTTPException) as raised:
             get_current_user(credentials=None, db=Mock())

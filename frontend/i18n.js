@@ -1,6 +1,7 @@
 import { droneEnglish, droneHindi } from './drone/strings.js';
 import { farmEnglish, farmHindi } from './farm/strings.js';
 import { FARMER_STRINGS } from './farmer/strings.js';
+import { WEATHER_HEADING_DRAFTS } from './farmer/screen-strings.js';
 
 export const languages = [
   { code:'en', native:'English', english:'English' }, { code:'as', native:'অসমীয়া', english:'Assamese' }, { code:'bn', native:'বাংলা', english:'Bengali' },
@@ -64,6 +65,8 @@ Object.assign(copy.hi, farmHindi);
 // Farmer screens (frontend/farmer/strings.js): drafted translations for the main Indian languages.
 Object.assign(english, FARMER_STRINGS.en);
 for (const [code, values] of Object.entries(FARMER_STRINGS)) if (code !== 'en' && copy[code]) Object.assign(copy[code], values);
+// Overview weather card headings for languages without a farm-screen table (drafts; never override existing text).
+for (const [code, values] of Object.entries(WEATHER_HEADING_DRAFTS)) if (copy[code]) for (const [key, text] of Object.entries(values)) if (!(key in copy[code])) copy[code][key] = text;
 
 export const translations = Object.fromEntries(Object.entries(copy).map(([code, values]) => [code, { ...english, ...values }]));
 translations.en = english;

@@ -127,6 +127,89 @@ export function doseRangeText(labelDose) {
   return text;
 }
 
+// ---------------------------------------------------------------- dose helpers for farmers (QA Q5)
+// Display aids only: the KB keeps the source's unit and the label range above stays the reference.
+export const ACRES_PER_HECTARE = 2.471;
+export const KNAPSACK_LITRES = 15;
+const PER_HECTARE = { 'g/ha': ['g', 1], 'ml/ha': ['ml', 1], 'kg/ha': ['g', 1000], 'L/ha': ['ml', 1000] };
+const PER_ACRE = { 'g/acre': ['g', 1], 'ml/acre': ['ml', 1], 'kg/acre': ['g', 1000] };
+const PER_LITRE = { 'g/L': ['g', 1], 'ml/L': ['ml', 1], 'g/10L': ['g', 0.1], 'ml/10L': ['ml', 0.1] };
+
+/** Rounded for a farmer measuring by hand: 2 significant digits below 10, whole units up to 100, then steps of 5. */
+export function roundForField(value) {
+  if (!Number.isFinite(value) || value <= 0) return null;
+  if (value < 10) return Number(value.toPrecision(2));
+  if (value < 100) return Math.round(value);
+  return Math.round(value / 5) * 5;
+}
+
+/** "405 g", "1.2 kg", "750 ml", "2.5 L" from an amount in g or ml. */
+function amountText(amount, base) {
+  const big = amount >= 1000;
+  const value = roundForField(big ? amount / 1000 : amount);
+  return value == null ? null : { value, unit: big ? (base === 'g' ? 'kg' : 'L') : base };
+}
+
+function rangeText(min, max, base) {
+  const low = amountText(min, base);
+  const high = amountText(max, base);
+  if (!low || !high) return null;
+  if (low.unit === high.unit) return low.value === high.value ? `${low.value} ${low.unit}` : `${low.value}–${high.value} ${low.unit}`;
+  return `${low.value} ${low.unit} – ${high.value} ${high.unit}`;
+}
+
+function usableDose(labelDose) {
+  if (!labelDose || typeof labelDose !== 'object') return null;
+  const { min, max, unit } = labelDose;
+  if (typeof min !== 'number' || typeof max !== 'number' || !Number.isFinite(min) || !Number.isFinite(max) || min <= 0 || max < min || !unit) return null;
+  return { min, max, unit };
+}
+
+/** Per-acre amount for a per-hectare label dose (1 ha = 2.471 acres), e.g. "≈ 80–100 ml per acre"; null otherwise. */
+export function perAcreDoseText(labelDose) {
+  const dose = usableDose(labelDose);
+  const perHa = dose && PER_HECTARE[dose.unit];
+  if (!perHa) return null;
+  const [base, factor] = perHa;
+  const text = rangeText((dose.min * factor) / ACRES_PER_HECTARE, (dose.max * factor) / ACRES_PER_HECTARE, base);
+  return text ? `≈ ${text} per acre` : null;
+}
+
+/** Amount for one 15-litre knapsack tank. Only when the KB entry states the spray water volume per hectare
+ * (label_dose.water_volume_l_per_ha); never assumes a water volume. Percent doses are not converted. */
+export function perTankDoseText(labelDose) {
+  const dose = usableDose(labelDose);
+  const water = labelDose?.water_volume_l_per_ha;
+  if (!dose || typeof water !== 'number' || !Number.isFinite(water) || water <= 0) return null;
+  let base; let min; let max;
+  if (PER_LITRE[dose.unit]) {
+    const [unitBase, perLitre] = PER_LITRE[dose.unit];
+    [base, min, max] = [unitBase, dose.min * perLitre * KNAPSACK_LITRES, dose.max * perLitre * KNAPSACK_LITRES];
+  } else if (PER_HECTARE[dose.unit] || PER_ACRE[dose.unit]) {
+    const [unitBase, factor] = PER_HECTARE[dose.unit] || PER_ACRE[dose.unit];
+    const perHectare = PER_ACRE[dose.unit] ? ACRES_PER_HECTARE : 1;
+    const toTank = (value) => (value * factor * perHectare * KNAPSACK_LITRES) / water;
+    [base, min, max] = [unitBase, toTank(dose.min), toTank(dose.max)];
+  } else return null;
+  const text = rangeText(min, max, base);
+  return text ? `≈ ${text} per ${KNAPSACK_LITRES}-litre tank` : null;
+}
+
+/** Registration rows to show: only the values the KB has. `missing` is true when both are absent. */
+export function registrationRows(entry) {
+  const present = value => typeof value === 'string' && value.trim() !== '';
+  const tradeName = present(entry?.trade_name) ? entry.trade_name.trim() : null;
+  const cibrc = present(entry?.cib_rc_registration_no) ? entry.cib_rc_registration_no.trim() : null;
+  return { tradeName, cibrc, missing: !tradeName && !cibrc };
+}
+
+/** A non-chemical measure is shown only when the KB gives steps and at least one https source. */
+export function hasSourcedSteps(entry) {
+  const steps = Array.isArray(entry?.steps) ? entry.steps.filter(step => typeof step === 'string' && step.trim()) : [];
+  const sources = Array.isArray(entry?.sources) ? entry.sources.filter(source => typeof source?.url === 'string' && source.url.startsWith('https://')) : [];
+  return steps.length > 0 && sources.length > 0;
+}
+
 export const UNVERIFIED_MESSAGE = 'Sourced from ICAR / state agricultural university guidance, but not yet checked by an agronomist. Confirm the product, dose and timing with your local KVK or agriculture officer before use.';
 
 /** An entry counts as verified only when the API says so (older responses without review_status were verified-only). */
@@ -140,7 +223,7 @@ export function treatmentView(lookup) {
   const state = TREATMENT_STATES.includes(lookup.status) ? lookup.status : 'unknown';
   if (state !== 'verified' && state !== 'sourced_unverified') return { state, message: KVK_MESSAGE, chemical: [], nonChemical: [], orderable: [] };
   const chemical = Array.isArray(lookup.chemical) ? lookup.chemical : [];
-  const nonChemical = Array.isArray(lookup.non_chemical) ? lookup.non_chemical : [];
+  const nonChemical = Array.isArray(lookup.non_chemical) ? lookup.non_chemical.filter(hasSourcedSteps) : [];
   // Only agronomist-verified, drone-approved products with a usable label dose can ever be ordered.
   const orderable = lookup.crop_unknown ? [] : chemical.filter(item => item && isVerifiedEntry(item) && item.approved_for_drone === true && doseRangeText(item.label_dose));
   const empty = !chemical.length && !nonChemical.length;
@@ -315,8 +398,9 @@ export function startGate(mission, orderStatus, preflight, now = Date.now()) {
 export function droneNavVisibility({ role, hasStoreProfile = false, hasOperatorProfile = false } = {}) {
   const signedIn = Boolean(role);
   const isAdmin = role === 'admin';
-  const store = signedIn && (hasStoreProfile || role === 'store');
-  const operator = signedIn && (hasOperatorProfile || role === 'operator');
+  // Administrators cannot hold a store or operator profile (the API refuses it), so those screens are dead ends.
+  const store = signedIn && !isAdmin && (hasStoreProfile || role === 'store');
+  const operator = signedIn && !isAdmin && (hasOperatorProfile || role === 'operator');
   return {
     video: signedIn,
     orders: signedIn,
@@ -325,6 +409,13 @@ export function droneNavVisibility({ role, hasStoreProfile = false, hasOperatorP
     partner: signedIn && !isAdmin && !store && !operator,
     adminDrone: isAdmin,
   };
+}
+
+export const ADMIN_HIDDEN_VIEWS = new Set(['store', 'operator', 'partner']);
+
+/** Route to show instead of `view` for this role, or null to show it. Admins go to drone verification. */
+export function droneRouteRedirect(view, role) {
+  return role === 'admin' && ADMIN_HIDDEN_VIEWS.has(view) ? 'admin-drone' : null;
 }
 
 // ---------------------------------------------------------------- form validation

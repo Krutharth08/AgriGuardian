@@ -4,7 +4,8 @@
 - Validates each file against `schema.json` plus semantic rules the schema cannot
   express (label_dose min <= max, unique ids, id prefix = crop slug).
 - Invalid entries are excluded and logged; they never crash the API.
-- Reloads when any file's mtime/size changes (checked on every access, cheap stat calls).
+- Files are parsed and validated once per process and again only when a file's mtime/size changes (checked on
+  every access with cheap stat calls; the parsed schema is kept with the entries).
 - `kb_version` = SHA-256 over the sorted file bytes.
 - Only entries whose review.status == "verified" are ever served to users.
 - Agronomist decisions stored in the database (table treatment_reviews, see services/treatment_reviews.py) are
@@ -66,6 +67,7 @@ class KBState:
     version: str = hashlib.sha256(b"").hexdigest()
     entries: dict[str, KBEntry] = field(default_factory=dict)
     invalid: list[dict] = field(default_factory=list)
+    schema: dict | None = None
 
 
 def _load_schema(directory: Path) -> dict | None:
@@ -158,13 +160,27 @@ class TreatmentKB:
         self._lock = threading.Lock()
         self._state = KBState(signature=("<unloaded>",))
         self._reviews: dict[str, dict] = {}
+        self._reviews_version: object | None = None
         self._effective_cache: tuple[object, dict[str, KBEntry]] | None = None
 
-    def set_reviews(self, reviews: dict[str, dict]) -> None:
-        """Replace the agronomist decisions overlay (entry id -> latest decision)."""
+    def set_reviews(self, reviews: dict[str, dict], version: object | None = None) -> None:
+        """Replace the agronomist decisions overlay (entry id -> latest decision).
+
+        `version` identifies the database state the overlay was read from (see treatment_reviews.refresh_kb);
+        None, the default, means unknown, so the next refresh always reloads."""
         with self._lock:
             self._reviews = dict(reviews)
+            self._reviews_version = version
             self._effective_cache = None
+
+    @property
+    def reviews_version(self) -> object | None:
+        with self._lock:
+            return self._reviews_version
+
+    def schema(self) -> dict | None:
+        """The validated schema.json, parsed once with the KB files (None when it could not be loaded)."""
+        return self.state().schema
 
     def file_entries(self) -> dict[str, KBEntry]:
         """Entries exactly as the files state them, without agronomist decisions."""
@@ -217,6 +233,7 @@ class TreatmentKB:
     def _reload(self, files: list[Path], signature: tuple) -> KBState:
         state = KBState(signature=signature)
         schema = _load_schema(self.directory)
+        state.schema = schema
         digest = hashlib.sha256()
         for path in files:
             try:

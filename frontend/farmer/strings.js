@@ -3,6 +3,8 @@
 // agronomists. The app always shows the English condition name next to a local name, and marks local text as
 // a draft (see FARMER_TRANSLATION_REVIEWED). Product names and doses are never translated.
 
+import { SCREEN_STRINGS } from './screen-strings.js';
+
 export const FARMER_TRANSLATION_REVIEWED = { en: true };
 
 export const SPEECH_LANG = { en: 'en-IN', hi: 'hi-IN', gu: 'gu-IN', mr: 'mr-IN', ta: 'ta-IN', te: 'te-IN', kn: 'kn-IN', bn: 'bn-IN', pa: 'pa-IN', ml: 'ml-IN', or: 'or-IN', ur: 'ur-IN' };
@@ -164,6 +166,8 @@ const pa = {
 };
 
 export const FARMER_STRINGS = { en, hi, gu, mr, te, ta, pa };
+// Overview, Crop health and Image analysis screen text (./screen-strings.js), same languages and draft status.
+for (const [code, table] of Object.entries(FARMER_STRINGS)) Object.assign(table, SCREEN_STRINGS[code] || {});
 
 // Local names for the conditions the AI reports (hi, gu, mr). Shown as "local (English)".
 export const CONDITION_NAMES = {

@@ -10,12 +10,11 @@ import copy
 import logging
 from datetime import datetime, timezone
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from backend.app.services.treatment_kb import (
     KBEntry,
-    _load_schema,
     apply_review,
     entry_content_sha256,
     kb,
@@ -55,13 +54,27 @@ def latest_reviews(db: Session) -> dict[str, dict]:
     return latest
 
 
-def refresh_kb(db: Session) -> None:
-    """Load the agronomist decisions into the KB for this request.
+def reviews_version(db: Session) -> tuple:
+    """Cheap fingerprint of treatment_reviews: (row count, newest created_at).
 
+    The table is append-only (a new decision is a new row), so any new review changes it; a deleted row
+    changes the count."""
+    count, newest = db.execute(select(func.count(TreatmentReview.id), func.max(TreatmentReview.created_at))).one()
+    return (int(count), newest)
+
+
+def refresh_kb(db: Session) -> None:
+    """Make sure the KB overlay holds the current agronomist decisions for this request.
+
+    One small aggregate query per request; the decision rows are reloaded only when it shows the table changed,
+    so a new review is applied on the next request in every server instance.
     On any database error the overlay is cleared, so the KB falls back to the file statuses (all unverified):
     a failure can only ever hide a verification, never invent or keep a stale one."""
     try:
-        kb.set_reviews(latest_reviews(db))
+        version = reviews_version(db)
+        if version == kb.reviews_version:
+            return
+        kb.set_reviews(latest_reviews(db), version=version)
     except Exception:  # noqa: BLE001 - fail closed to file statuses
         logger.exception("Could not load treatment reviews; using KB file statuses only")
         kb.set_reviews({})
@@ -115,7 +128,7 @@ def build_review(entry: KBEntry, *, decision: str, approved_for_drone: bool, dro
         "notes": notes,
     }
     merged = apply_review(entry, record)
-    schema = _load_schema(kb.directory)
+    schema = kb.schema()
     if schema is not None:
         _, invalid = validate_document({"schema_version": 1, "crop": entry.crop, "entries": [merged.data]}, schema)
         if invalid:
@@ -177,8 +190,9 @@ def queue_item(file_entry: KBEntry, effective: KBEntry, latest: dict | None) -> 
 
 
 def review_queue(db: Session, status: str | None = None, crop: str | None = None) -> list[dict]:
+    version = reviews_version(db)  # read before the rows, so a review added in between forces a later reload
     reviews = latest_reviews(db)
-    kb.set_reviews(reviews)
+    kb.set_reviews(reviews, version=version)
     effective = kb.entries()
     items = []
     for key, file_entry in sorted(kb.file_entries().items(), key=lambda pair: (pair[1].crop, pair[0])):

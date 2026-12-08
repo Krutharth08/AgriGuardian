@@ -2,6 +2,9 @@
 // It deliberately has no fetch handler and caches nothing (no offline data, no map tile caching).
 'use strict';
 
+// Bumped with each frontend release so browsers install the updated worker (no caches are kept).
+const SW_VERSION = '2026-12-09-qa';
+
 const ROUTE = /^\/?#[A-Za-z0-9/_-]{0,200}$/;
 
 /** Only in-app hash routes are opened; anything else falls back to the app root. */

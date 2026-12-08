@@ -76,3 +76,32 @@
 .analysis-result-image{display:block;max-width:min(100%,520px);max-height:360px;object-fit:contain;border-radius:8px;margin:12px 0}
 /* Signed-in users need a visible sign-out control outside the public pages. */
 .auth-signin[data-authenticated="true"]{display:inline-block}
+/* Overview stats keep their uppercase card labels on wide screens (labels are no longer uppercased in JS, so they translate cleanly). */
+.overview-stats .summary-card small{text-transform:uppercase}
+/* QA 2026-12-09 Q9: the signed-in header (menu, page name, service pill, farm count, language, sign out) fits a 390 px phone without sideways scrolling. */
+@media(max-width:640px){
+body:not(.auth-view) .topbar{gap:8px;padding:0 10px}
+body:not(.auth-view) .mobile-menu{margin-right:0;padding:4px;flex-shrink:0}
+body:not(.auth-view) .breadcrumbs{flex:1 1 auto;min-width:0;margin-right:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:0}
+body:not(.auth-view) .breadcrumbs>span{display:none}
+body:not(.auth-view) .breadcrumbs b{font-size:12px}
+body:not(.auth-view) .top-actions{flex:0 1 auto;min-width:0;gap:6px}
+body:not(.auth-view) .demo-pill{padding:5px;gap:0;flex-shrink:0}
+body:not(.auth-view) .demo-pill #connectionStatusText{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body:not(.auth-view) .farm-select{padding:6px;gap:0;white-space:nowrap;flex-shrink:1;min-width:0;overflow:hidden}
+body:not(.auth-view) .farm-select-icon{display:none}
+body:not(.auth-view) .language-control{flex-shrink:0;padding:0 4px;gap:0}
+body:not(.auth-view) .language-control>span{display:none}
+body:not(.auth-view) .language-control select{max-width:96px;font-size:10px}
+body:not(.auth-view) .auth-signin{flex-shrink:0;white-space:nowrap}
+}
+/* QA 2026-12-09 Q10: on phones the four overview stats become one compact line below the weather and alert cards. */
+@media(max-width:640px){
+.overview-page.active-page{display:flex;flex-direction:column}
+.overview-page>.overview-stats{order:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0 0 14px;padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.overview-page>.farms-list,.overview-page>.product-empty-state{order:2}
+.overview-stats .summary-card{display:flex;align-items:baseline;gap:5px;padding:0;border:0;border-radius:0;background:none}
+.overview-stats .summary-card small{display:inline;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:#6b766d}
+.overview-stats .summary-card strong{display:inline;font-size:13px;margin:0}
+.overview-stats .summary-card span{display:none}
+}

@@ -2,7 +2,6 @@ import os
 
 from sqlalchemy import create_engine
 from sqlalchemy.engine import URL, make_url
-from sqlalchemy.pool import NullPool
 from sqlalchemy.orm import sessionmaker
 
 from database.config import settings
@@ -45,8 +44,10 @@ def engine_options(url: URL) -> dict:
         # psycopg 3 prepares a statement after 5 executions by default; None turns that off.
         options["connect_args"] = {"prepare_threshold": None}
     if os.getenv("AGRIGUARDIAN_RUNTIME", "local").strip().lower() == "vercel":
-        # Serverless instances are frozen between requests; let the pooler own the connections.
-        options["poolclass"] = NullPool
+        # A warm serverless instance reuses one connection instead of opening (TCP + TLS + auth) a new one per
+        # request. Kept small because the instance is frozen between requests and many instances can run at
+        # once; pre_ping replaces a connection the server closed while frozen, and recycle keeps none past 5 min.
+        options.update(pool_size=1, max_overflow=2, pool_recycle=300, pool_timeout=10)
     return options
 
 

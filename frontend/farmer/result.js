@@ -22,7 +22,7 @@ export function conditionName(condition, language = currentLanguage()) {
   return local ? `${local} (${condition})` : condition;
 }
 
-/** Plain-language confidence band. Raw model scores are uncalibrated, so only coarse bands are shown. */
+/** Plain-language confidence band. Only coarse bands are shown to farmers, whatever model produced the score. */
 export function sureness(confidence) {
   if (typeof confidence !== 'number' || !Number.isFinite(confidence)) return null;
   if (confidence >= 0.85) return 'high';
@@ -60,7 +60,7 @@ export function farmerView(payload, language = currentLanguage()) {
     sureness: band ? ft(`fr_sure_${band}`, {}, language) : null,
     steps: steps.map(key => ft(key, {}, language)),
     canTreat: state === 'problem' && Boolean(payload.analysis_id),
-    draft: !FARMER_TRANSLATION_REVIEWED[language] && Boolean(FARMER_STRINGS[language]),
+    draft: isDraftLanguage(language),
   };
 }
 
@@ -91,9 +91,16 @@ function speak(text, language, button) {
   return true;
 }
 
-/** The farmer card. `details` is the list of technical nodes, shown collapsed under "Details for experts". */
-export function farmerResultCard(payload, details = []) {
-  const language = currentLanguage();
+/** True when the language shows auto-translated farmer text that no expert has checked yet. */
+export function isDraftLanguage(language = currentLanguage()) {
+  return !FARMER_TRANSLATION_REVIEWED[language] && Boolean(FARMER_STRINGS[language]);
+}
+
+/**
+ * The farmer card. `details` is the list of technical nodes, shown collapsed under "Details for experts".
+ * `note` (optional) is a short plain-language line about the AI, e.g. whether its sureness is calibrated.
+ */
+export function farmerResultCard(payload, details = [], { note = null, language = currentLanguage() } = {}) {
   const view = farmerView(payload, language);
   if (!view) return null;
   const card = node('section', `farmer-result farmer-result-${view.tone}`);
@@ -101,35 +108,36 @@ export function farmerResultCard(payload, details = []) {
   head.append(node('span', 'farmer-result-icon', view.icon), node('h3', 'farmer-result-title', view.title));
   card.append(head, node('p', 'farmer-result-body', view.body));
   if (view.sureness) card.append(node('p', 'farmer-result-sureness', view.sureness));
-  card.append(node('h4', 'farmer-result-steps-title', ft('fr_steps_title')));
+  card.append(node('h4', 'farmer-result-steps-title', ft('fr_steps_title', {}, language)));
   const steps = node('ol', 'farmer-result-steps');
   view.steps.forEach(step => steps.append(node('li', '', step)));
   card.append(steps);
   const actions = node('div', 'farmer-actions');
   if (view.canTreat) {
-    const treat = node('a', 'button button-primary farmer-action', `🧪 ${ft('fr_treat')}`);
+    const treat = node('a', 'button button-primary farmer-action', `🧪 ${ft('fr_treat', {}, language)}`);
     treat.href = `#treatment/${encodeURIComponent(payload.analysis_id)}`;
     actions.append(treat);
   }
   if (typeof window !== 'undefined' && window.speechSynthesis) {
-    const listen = node('button', 'button button-secondary farmer-action', `🔊 ${ft('fr_listen')}`);
+    const listen = node('button', 'button button-secondary farmer-action', `🔊 ${ft('fr_listen', {}, language)}`);
     listen.type = 'button';
-    const spoken = [view.title, view.body, view.sureness, ft('fr_steps_title'), ...view.steps].filter(Boolean).join('. ');
+    const spoken = [view.title, view.body, view.sureness, ft('fr_steps_title', {}, language), ...view.steps].filter(Boolean).join('. ');
     listen.addEventListener('click', () => speak(spoken, language, listen));
     actions.append(listen);
   }
-  const call = node('a', 'button button-secondary farmer-action', `📞 ${ft('fr_call')}`);
+  const call = node('a', 'button button-secondary farmer-action', `📞 ${ft('fr_call', {}, language)}`);
   call.href = `tel:${KISAN_CALL_CENTRE}`;
-  const share = node('a', 'button button-secondary farmer-action', `💬 ${ft('fr_share')}`);
+  const share = node('a', 'button button-secondary farmer-action', `💬 ${ft('fr_share', {}, language)}`);
   share.href = whatsappUrl(view, language);
   share.target = '_blank';
   share.rel = 'noopener noreferrer';
   actions.append(call, share);
   card.append(actions);
-  if (view.draft) card.append(node('p', 'farmer-draft-note', ft('fr_draft_note')));
+  if (note) card.append(node('p', 'farmer-result-note', note));
+  if (view.draft) card.append(node('p', 'farmer-draft-note', ft('fr_draft_note', {}, language)));
   if (details.length) {
     const more = node('details', 'farmer-details');
-    more.append(node('summary', '', ft('fr_details')), ...details);
+    more.append(node('summary', '', ft('fr_details', {}, language)), ...details);
     card.append(more);
   }
   return card;

@@ -1,7 +1,8 @@
-import { ApiClient, SIGNED_OUT_EVENT, summarizeReadiness } from './api.js?v=drone1';
+import { ApiClient, SIGNED_OUT_EVENT, summarizeReadiness } from './api.js?v=qa1209';
 import { languages, translations } from './i18n.js';
 import { DRONE_ROUTE_LABELS, setupDrone, showDroneRoute } from './drone/index.js';
-import { farmerResultCard } from './farmer/result.js';
+import { farmerResultCard, ft } from './farmer/result.js';
+import { aiNote, isCalibratedModel, renderHistory, renderOverview } from './farmer/screens.js';
 import { WORKFLOW_ROUTE_LABELS, decorateWorkflowNotification, setupWorkflows, showWorkflowRoute, workflowCardsSlot } from './workflows/index.js';
 import { FARM_ROUTE_LABELS, createCropCycleForm, cropCycleLink, decorateNotification, fieldWeatherSlot, setFarmRecords, setupFarm, showFarmRoute, weatherCardSlot, weatherSettingsSlot } from './farm/index.js';
 
@@ -92,6 +93,9 @@ for (const language of languages) {
   languageSelect.append(option);
 }
 
+/** The active UI language code (always one that has a translation table). */
+function currentLanguageCode() { return translations[document.documentElement.lang] ? document.documentElement.lang : 'en'; }
+
 function applyLanguage(code) {
   const language = translations[code] ? code : 'en';
   const labels = translations[language];
@@ -114,6 +118,7 @@ function applyLanguage(code) {
 
 languageSelect.addEventListener('change', () => {
   applyLanguage(languageSelect.value);
+  rerenderForLanguage();
   const current = document.querySelector('.page.active-page')?.dataset.view || 'landing';
   navigate(location.hash.slice(1).split('/')[0] === current ? location.hash.slice(1) : current);
 });
@@ -239,56 +244,16 @@ function safeRender(viewName, heading, render) {
   catch (error) { renderPageState(viewName, heading, `This section could not be displayed: ${error.message}`); }
 }
 
+// Last data rendered on the overview and crop health pages, so a language change can re-render them (QA Q2:
+// those pages are built once from records, so applyLanguage() alone left their text in the old language).
+let lastWorkspaceRender = null;
+
 function renderWorkspaceOverview(records, analysesResult) {
-  const section = views.get('overview');
-  section.replaceChildren();
-  const header = makeNode('div', '', 'subpage-head');
-  const title = makeNode('div');
-  title.append(makeNode('h1', 'Farm overview'), makeNode('p', 'Live totals from the farms, fields, and crop cycles in your account.'));
-  header.append(title);
-  const create = makeButton('Create a farm', 'button button-primary');
-  create.addEventListener('click', () => navigate('farms'));
-  header.append(create);
-  section.append(header);
-  // The one thing most farmers come for: a big, obvious way to check a crop with the camera.
-  const check = makeNode('a', '', 'farmer-check-cta');
-  check.href = '#analysis';
-  check.append(makeNode('span', '📷', 'farmer-check-icon'), makeNode('span', ''));
-  const labels = translations[document.documentElement.lang] || translations.en;
-  check.lastChild.append(makeNode('b', labels.fr_cta_title), makeNode('small', labels.fr_cta_body));
-  section.append(check);
-  const fields = records.flatMap(record => record.fields);
-  const cycles = fields.flatMap(field => field.cropCycles);
-  const metrics = makeNode('div', '', 'farm-summary-cards');
-  const analysesOk = analysesResult.status === 'fulfilled';
-  const cards = [
-    ['Farms', records.length], ['Fields', fields.length],
-    ['Active crop cycles', cycles.filter(cycle => String(cycle.status || '').toLowerCase() === 'active').length],
-    ['AI analyses', analysesOk ? analysesResult.value.length : null],
-  ];
-  for (const [label, value] of cards) {
-    const card = makeNode('article', '', 'summary-card');
-    card.append(makeNode('small', label.toUpperCase()), makeNode('strong', value == null ? '–' : String(value)), makeNode('span', value == null ? 'Unavailable right now' : value ? 'From your saved records' : 'No data yet'));
-    metrics.append(card);
-  }
-  section.append(metrics);
-  if (fields.length) section.append(workflowCardsSlot(), weatherCardSlot(records));
-  if (!records.length) {
-    const empty = makeNode('article', '', 'panel product-empty-state');
-    empty.append(makeNode('h2', 'No farms yet'), makeNode('p', 'Create your first farm to start adding fields and crop cycles.'));
-    section.append(empty);
-    return;
-  }
-  const list = makeNode('article', '', 'panel farms-list');
-  list.append(makeNode('h2', 'Your farms and fields'));
-  for (const record of records) {
-    const item = makeNode('div', '', 'farm-row');
-    item.append(makeNode('div', record.farm.name, 'farm-row-main'));
-    item.append(makeNode('span', [record.farm.village, record.farm.district, record.farm.state].filter(Boolean).join(', ')));
-    item.append(makeNode('span', record.fieldsError ? 'Fields unavailable' : `${record.fields.length} ${record.fields.length === 1 ? 'field' : 'fields'}`));
-    list.append(item);
-  }
-  section.append(list);
+  renderOverview(views.get('overview'), {
+    records, analysesResult, language: currentLanguageCode(),
+    onCreateFarm: () => navigate('farms'),
+    slots: () => [workflowCardsSlot(), weatherCardSlot(records)],
+  });
 }
 
 function setFollowup(analysis) {
@@ -311,80 +276,29 @@ function startFollowupFromWorkflow(item) {
   notify('Take a new photo of the same plants; it will be compared with the earlier result.');
 }
 
-function analysisTitle(item) {
-  const status = String(item.status || '').toLowerCase();
-  if (status === 'failed') return 'Analysis failed';
-  if (status !== 'completed') return `Analysis ${item.status || 'status unknown'}`;
-  if (item.abstained) return 'The model abstained: no condition is reported.';
-  if (item.disease_name) return item.disease_name;
-  if (item.health_status === 'healthy' && !item.condition_classifier_used) return 'No condition classification run; image passed the Health Gate.';
-  return 'No confident condition identified.';
+function followupFromHistory(item) {
+  if (item.field_id) { const fieldSelect = document.querySelector('#analysisField'); if (fieldSelect) { fieldSelect.value = item.field_id; fieldSelect.dispatchEvent(new Event('change')); } }
+  const cycleSelect = document.querySelector('#analysisCropCycle');
+  if (item.crop_cycle_id && cycleSelect) { cycleSelect.value = item.crop_cycle_id; cycleSelect.dispatchEvent(new Event('change')); }
+  setFollowup(item);
+  navigate('analysis'); notify('Follow-up linked to the selected analysis.');
 }
 
+/** Crop health: the farmer result card for every saved analysis, expert details collapsed (QA Q4). */
 function renderAnalysisHistory(analysesResult, feedbackResult) {
-  const section = views.get('health');
-  section.replaceChildren();
-  section.append(makeNode('h1', 'Crop health and AI analyses'), makeNode('p', 'Saved model outputs from your account. Confidence is uncalibrated and needs agronomic review.'));
-  if (analysesResult.status !== 'fulfilled') {
-    section.append(makeNode('article', `Analysis history unavailable: ${errorText(analysesResult)}`, 'panel product-empty-state'));
-    return;
-  }
-  const analyses = analysesResult.value;
-  const feedbackFor = new Set(feedbackResult.status === 'fulfilled' ? feedbackResult.value.map(item => item.analysis_id) : []);
-  if (!analyses.length) {
-    section.append(makeNode('article', 'No analyses yet. Run the model on a crop image to create your first saved result.', 'panel product-empty-state'));
-    return;
-  }
-  for (const item of analyses) {
-    const status = String(item.status || '').toLowerCase();
-    const card = makeNode('article', '', 'panel live-farm-card');
-    const heading = makeNode('h2', analysisTitle(item));
-    if (item.abstained) { heading.append(' '); heading.append(makeNode('span', 'Abstained', 'priority-tag')); }
-    card.append(heading);
-    if (status === 'failed') card.append(makeNode('p', `Reason: ${item.failure_reason || 'No failure reason was recorded.'}`, 'form-message'));
-    card.append(makeNode('p', `Health Gate: ${item.health_status || 'unknown'} · ${item.crop_name || 'Crop not linked'}`));
-    if (item.health_status === 'uncertain') card.append(makeNode('p', 'The Health Gate was not confident about this image.'));
-    if (item.disease_name && item.confidence != null && !item.abstained) card.append(makeNode('p', `Raw confidence: ${percent(item.confidence)}`));
-    const predictions = item.top_predictions || [];
-    if (predictions.length) {
-      card.append(makeNode('h4', 'Top model scores (uncalibrated, not a diagnosis)'));
-      const list = makeNode('ol');
-      for (const prediction of predictions) list.append(makeNode('li', `${prediction.condition}: ${percent(prediction.confidence)}`));
-      card.append(list);
-    }
-    const cropText = cropCheckText(item.crop_check);
-    if (cropText) card.append(makeNode('p', cropText, item.crop_check.matches === false ? 'form-message' : ''));
-    if (item.notes) card.append(makeNode('p', `Notes: ${item.notes}`));
-    card.append(makeNode('small', `${item.model_name || 'Unknown model'} · ${item.model_version || 'unknown version'} · ${item.device || 'device not recorded'} · ${item.inference_ms == null ? 'latency not recorded' : `${Number(item.inference_ms).toFixed(1)} ms`} · ${new Date(item.created_at).toLocaleString()} · ID ${shortId(item.id)}`));
-    if (item.previous_analysis_id) {
-      const prior = analyses.find(previous => previous.id === item.previous_analysis_id);
-      const before = prior ? `${prior.health_status || 'unknown'}${prior.disease_name ? ` · ${prior.disease_name}` : ''}` : 'Previous result unavailable';
-      const after = `${item.health_status || 'unknown'}${item.disease_name ? ` · ${item.disease_name}` : ''}`;
-      card.append(makeNode('p', `Follow-up comparison · Before: ${before} → After: ${after}`));
-    }
-    if (status === 'completed') {
-      const actions = makeNode('div', '', 'dialog-actions');
-      const followup = makeButton('Upload follow-up image');
-      followup.addEventListener('click', () => {
-        if (item.field_id) { const fieldSelect = document.querySelector('#analysisField'); fieldSelect.value = item.field_id; fieldSelect.dispatchEvent(new Event('change')); }
-        const cycleSelect = document.querySelector('#analysisCropCycle');
-        if (item.crop_cycle_id && cycleSelect) { cycleSelect.value = item.crop_cycle_id; cycleSelect.dispatchEvent(new Event('change')); }
-        setFollowup(item);
-        navigate('analysis'); notify('Follow-up linked to the selected analysis.');
-      });
-      actions.append(followup);
-      if (!item.abstained && item.disease_name) { const treatment = makeNode('a', 'Treatment options', 'button button-secondary'); treatment.href = `#treatment/${encodeURIComponent(item.id)}`; actions.append(treatment); }
-      const feedbackSlot = makeNode('div');
-      if (feedbackFor.has(item.id)) actions.append(makeNode('small', 'Feedback submitted'));
-      else {
-        const feedbackButton = makeButton('Give feedback');
-        feedbackButton.addEventListener('click', () => { feedbackButton.remove(); renderFeedbackForm(feedbackSlot, item.id); });
-        actions.append(feedbackButton);
-      }
-      card.append(actions, feedbackSlot);
-    }
-    section.append(card);
-  }
+  renderHistory(views.get('health'), {
+    analysesResult, feedbackResult, cropCheckText, language: currentLanguageCode(),
+    onFollowup: followupFromHistory,
+    onFeedback: (slot, item) => renderFeedbackForm(slot, item.id),
+  });
+}
+
+/** Re-render the record-based farmer pages in the newly chosen language (no new API calls for records). */
+function rerenderForLanguage() {
+  if (!lastWorkspaceRender) return;
+  const { records, analysesResult, feedbackResult } = lastWorkspaceRender;
+  safeRender('overview', 'Farm overview', () => renderWorkspaceOverview(records, analysesResult));
+  safeRender('health', 'Crop health', () => renderAnalysisHistory(analysesResult, feedbackResult));
 }
 
 function renderFarmMemory(memoryResult, actionsResult, outcomesResult, records, profile) {
@@ -824,6 +738,7 @@ async function loadWorkspace(profile) {
   const riskResults = await Promise.allSettled(activeFields.map(field => api.getFieldRisk(field.id)));
   const risks = new Map(activeFields.map((field, index) => [field.id, riskResults[index].status === 'fulfilled' ? { value: riskResults[index].value } : { error: errorText(riskResults[index]) }]));
   document.querySelector('#farmSelectName').textContent = records.length ? `${records.length} ${records.length === 1 ? 'farm' : 'farms'}` : 'No farms yet';
+  lastWorkspaceRender = { records, analysesResult, feedbackResult };
   safeRender('overview', 'Farm overview', () => renderWorkspaceOverview(records, analysesResult));
   safeRender('farms', 'Farms and fields', () => renderFarmManagement(allRecords, profile, cropsResult));
   try { renderAnalysisContext(records); } catch (error) { notify(`Analysis form unavailable: ${error.message}`); }
@@ -934,7 +849,8 @@ function setResultState(title, message) {
 
 function setAnalyzeButtonIdle() {
   analyzeButton.disabled = false;
-  analyzeButton.replaceChildren('Review observation ', makeNode('span', '→'));
+  const label = makeNode('span', ft('an_submit')); label.dataset.i18n = 'an_submit';
+  analyzeButton.replaceChildren(label, ' ', makeNode('span', '→'));
 }
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -951,12 +867,13 @@ function cropCheckText(check) {
     // v4 crop identification: name the crop only when the model is confident enough.
     const best = `${check.predicted_crop} (${percent(check.confidence)})`;
     const others = (check.top_crops || []).slice(1).map(item => `${item.crop} ${percent(item.confidence)}`).join(', ');
-    let text = check.identified ? `Crop identified: ${best}.` : `Crop not identified with confidence. Best guess: ${best}${others ? `; also possible: ${others}` : ''}.`;
+    // The v4 crop head is not a released model: never present this as crop recognition, only as a hint.
+    let text = check.identified ? `Crop check (hint only): photo looks like ${best}.` : `Crop check (hint only): not sure which crop this is. Best guess: ${best}${others ? `; also possible: ${others}` : ''}.`;
     if (check.matches === false) text += ` Your crop record says ${check.expected_crop}: please check that the right field or crop was selected.`;
     else if (check.matches === true) text += ` Matches your crop record (${check.expected_crop}).`;
     return text;
   }
-  const seen = `Photo looks like ${check.predicted_crop} (${percent(check.confidence)} raw confidence)`;
+  const seen = `Photo looks like ${check.predicted_crop} (${percent(check.confidence)}, uncalibrated)`;
   if (check.matches === false) return `Crop check: ${seen}, but the crop cycle is ${check.expected_crop}. Please confirm the right field or crop was selected.`;
   if (check.matches === true) return `Crop check: ${seen}, consistent with ${check.expected_crop}.`;
   return check.expected_crop ? `Crop check: not confident enough to compare with ${check.expected_crop}.` : `Crop check: ${seen}; no crop cycle was selected to compare with.`;
@@ -964,39 +881,42 @@ function cropCheckText(check) {
 
 function renderAnalysisPayload(payload) {
   const completed = String(payload.status || '').toLowerCase() === 'completed';
+  const model = payload.model || {};
+  const modelVersion = model.version || payload.model_version;
+  // "Calibrated" only for V4 results; V2 fallback scores stay "uncalibrated" (QA Q3).
+  const scoreKind = isCalibratedModel(modelVersion) ? 'calibrated' : 'uncalibrated';
   const nodes = [makeNode('div', completed ? 'Analysis complete' : `Analysis ${payload.status || 'status unknown'}`, 'result-title')];
   if (previewUrl) {
     const submittedImage = document.createElement('img'); submittedImage.src = previewUrl; submittedImage.alt = 'Image submitted for this AI analysis'; submittedImage.className = 'analysis-result-image';
     nodes.push(submittedImage);
   }
   const gate = makeNode('p', '', 'result-message');
-  gate.append(makeNode('b', 'Health Gate: '), `${payload.health_status || 'unknown'} (${percent(payload.health_confidence)} raw confidence)`);
+  gate.append(makeNode('b', 'Health check: '), `${payload.health_status || 'unknown'}${payload.health_confidence == null ? '' : ` (${percent(payload.health_confidence)}, ${scoreKind})`}`);
   nodes.push(gate);
-  if (payload.health_status === 'uncertain') nodes.push(makeNode('p', 'The Health Gate was not confident whether this crop looks healthy or unhealthy.'));
+  if (payload.health_status === 'uncertain') nodes.push(makeNode('p', 'The health check was not sure whether this crop looks healthy or unhealthy.'));
   const condition = makeNode('p');
   condition.append(makeNode('b', 'Condition: '));
-  if (payload.abstained) condition.append('The model abstained: confidence was below the configured threshold, so no condition is reported.');
-  else if (payload.condition) condition.append(`${payload.condition} · ${percent(payload.confidence)} raw model confidence`);
-  else if (!payload.condition_classifier_used) condition.append(payload.health_status === 'healthy' ? 'No condition classification run; image passed the Health Gate.' : 'The condition model was not run for this image.');
+  if (payload.abstained) condition.append('The model abstained: its score was below the threshold, so no condition is reported.');
+  else if (payload.condition) condition.append(`${payload.condition} · ${percent(payload.confidence)} (${scoreKind} score)`);
+  else if (!payload.condition_classifier_used) condition.append(payload.health_status === 'healthy' ? 'The leaf passed the health check, so the condition model was not run.' : 'The condition model was not run for this image.');
   else condition.append('No condition was returned.');
   nodes.push(condition);
   const predictions = payload.top_predictions || [];
   if (predictions.length) {
     const list = makeNode('ol', '', 'prediction-list');
     predictions.forEach(item => { const row = makeNode('li'); row.append(makeNode('span', item.condition), makeNode('b', percent(item.confidence))); list.append(row); });
-    nodes.push(makeNode('h4', 'Top model scores (uncalibrated, not a diagnosis)'), list);
+    nodes.push(makeNode('h4', `Other possibilities the AI considered (${scoreKind} scores, not a diagnosis)`), list);
   }
   const cropText = cropCheckText(payload.crop_check);
   if (cropText) nodes.push(makeNode('p', cropText, payload.crop_check.matches === false ? 'form-message' : ''));
-  const model = payload.model || {};
   const latency = payload.inference_ms != null ? `${Number(payload.inference_ms).toFixed(1)} ms` : 'latency not recorded';
   const footer = makeNode('div', '', 'result-file');
-  footer.append(`${model.name || payload.model_name || 'Model unavailable'} · ${model.version || payload.model_version || 'unknown'} · ${model.device || payload.device || 'unknown'} · ${latency}`, document.createElement('br'),
-    `AI observation only, not a confirmed diagnosis. Confidence is uncalibrated and requires agronomic review. Analysis ID: ${payload.analysis_id || 'unknown'}`);
+  footer.append(`${model.name || payload.model_name || 'Model unavailable'} · ${modelVersion || 'unknown'} · ${model.device || payload.device || 'unknown'} · ${latency}`, document.createElement('br'),
+    `${aiNote(modelVersion, 'en')} Analysis ID: ${payload.analysis_id || 'unknown'}`);
   nodes.push(footer);
   // Farmers see a plain-language card first; the technical model output moves under "Details for experts".
   const headCount = previewUrl ? 2 : 1;
-  const farmerCard = completed ? farmerResultCard(payload, nodes.slice(headCount)) : null;
+  const farmerCard = completed ? farmerResultCard({ ...payload, model_version: modelVersion }, nodes.slice(headCount), { note: aiNote(modelVersion) }) : null;
   if (farmerCard) {
     analysisResult.replaceChildren(...nodes.slice(0, headCount), farmerCard);
   } else {
@@ -1048,7 +968,7 @@ analyzeButton?.addEventListener('click', async () => {
     let lastError = null;
     while (jobStatus === 'QUEUED' || jobStatus === 'RUNNING') {
       setResultState(jobStatus === 'QUEUED' ? 'Analysis queued' : 'Analyzing image',
-        jobStatus === 'QUEUED' ? 'Your image is safely stored. Waiting for an inference worker…' : 'The Health Gate and condition model are processing this image…');
+        jobStatus === 'QUEUED' ? 'Your image is safely stored. Waiting for an inference worker…' : 'The AI is checking the leaf, then looking for a disease or pest if needed…');
       if (Date.now() >= deadline) { gaveUp = true; break; }
       await sleep(failures ? Math.min(700 * 2 ** failures, 8000) : 700);
       let job;
@@ -1260,8 +1180,6 @@ function setAuthenticatedChrome(profile) {
   document.querySelector('.profile-avatar').textContent = initials(profile);
   document.querySelector('.workspace-copy b').textContent = profile.name || profile.email || 'My workspace';
   document.querySelector('.workspace-copy small').textContent = 'Personal workspace';
-  const disclaimer = document.querySelector('.upload-disclaimer');
-  if (disclaimer) disclaimer.textContent = 'This image is sent to the Health Gate and, when needed, the condition classifier. Confidence is uncalibrated; this AI observation is not a diagnosis or treatment recommendation.';
 }
 
 async function initialize({ freshSignIn = false } = {}) {

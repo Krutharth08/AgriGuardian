@@ -248,8 +248,9 @@ class RuntimeDispatchTests(unittest.TestCase):
 
 class DatabaseUrlTests(unittest.TestCase):
     def test_database_url_and_transaction_pooler_options(self):
+        from sqlalchemy import create_engine
         from sqlalchemy.engine import make_url
-        from sqlalchemy.pool import NullPool
+        from sqlalchemy.pool import QueuePool
 
         from database import session
 
@@ -259,7 +260,15 @@ class DatabaseUrlTests(unittest.TestCase):
         with env(AGRIGUARDIAN_RUNTIME="vercel", AGRIGUARDIAN_DB_TRANSACTION_POOLER=None):
             options = session.engine_options(url)
         self.assertEqual(options["connect_args"], {"prepare_threshold": None})
-        self.assertIs(options["poolclass"], NullPool)
+        self.assertNotIn("poolclass", options)  # a small reused pool, not a new connection per request
+        self.assertEqual((options["pool_size"], options["max_overflow"], options["pool_recycle"]), (1, 2, 300))
+        self.assertTrue(options["pool_pre_ping"])
+        pooled = create_engine(url, **options)
+        try:
+            self.assertIsInstance(pooled.pool, QueuePool)
+            self.assertEqual(pooled.pool.size(), 1)
+        finally:
+            pooled.dispose()
         with env(AGRIGUARDIAN_RUNTIME=None):
             local = session.engine_options(url.set(port=5432))
         self.assertEqual(local, {"pool_pre_ping": True})

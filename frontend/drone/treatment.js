@@ -1,5 +1,5 @@
 // Treatment recommendation for one analysis (§E.2) and the farmer's approval that creates an order (§C.1 step 3).
-import { doseRangeText, isVerifiedEntry, KVK_MESSAGE, OPERATOR_DOSE_SENTENCE, treatmentView, validateOrderApproval } from './logic.js';
+import { doseRangeText, isVerifiedEntry, KVK_MESSAGE, OPERATOR_DOSE_SENTENCE, perAcreDoseText, perTankDoseText, registrationRows, treatmentView, validateOrderApproval } from './logic.js';
 import { badge, checkbox, definitionList, el, inputField, loading, message, pageHead, panel, readForm, shortId, showErrors, sourceLink, t } from './dom.js';
 
 function sourcesList(sources) {
@@ -43,15 +43,21 @@ function approvalForm(ctx, lookup, entry) {
 
 function chemicalCard(ctx, lookup, entry, orderable) {
   const dose = doseRangeText(entry.label_dose);
+  const registration = registrationRows(entry);
   const card = el('article', { class: 'drone-card' },
     el('h3', { text: [lookup.crop_unknown ? entry.crop : null, entry.active_ingredient, entry.formulation].filter(Boolean).join(' · ') || entry.product_key }),
     el('div', { class: 'drone-status-line' }, isVerifiedEntry(entry) ? badge(t('treatment_verified_badge'), 'ok') : badge(t('treatment_unverified_badge'), 'warn'), entry.approved_for_drone ? badge(t('treatment_drone_approved'), 'ok') : badge(t('treatment_not_drone_approved'), 'muted')),
     definitionList([
-      [t('treatment_trade_name'), entry.trade_name ?? null],
-      [t('treatment_cibrc'), entry.cib_rc_registration_no ?? null],
+      // Only the registration details the KB has; an empty "Not provided" row looks broken (QA Q5).
+      [t('treatment_trade_name'), registration.tradeName ?? undefined],
+      [t('treatment_cibrc'), registration.cibrc ?? undefined],
       [t('treatment_label_dose'), dose || t('treatment_dose_missing')],
+      [t('treatment_dose_per_acre'), dose ? perAcreDoseText(entry.label_dose) ?? undefined : undefined],
+      [t('treatment_dose_per_tank'), dose ? perTankDoseText(entry.label_dose) ?? undefined : undefined],
       [t('treatment_phi'), entry.phi_days != null ? t('treatment_phi_days', { days: entry.phi_days }) : undefined],
     ]),
+    registration.missing ? el('p', { class: 'drone-hint', text: t('treatment_registration_missing') }) : null,
+    dose && (perAcreDoseText(entry.label_dose) || perTankDoseText(entry.label_dose)) ? el('small', { class: 'drone-hint', text: t('treatment_dose_converted_note') }) : null,
     el('p', { class: 'safety-note', text: OPERATOR_DOSE_SENTENCE, attrs: { role: 'note' } }));
   if (entry.approved_for_drone && entry.drone_approval) {
     card.append(el('div', { class: 'drone-quote' }, el('h4', { text: t('treatment_drone_evidence') }), el('blockquote', { text: entry.drone_approval.evidence || t('value_not_provided') }), sourceLink(entry.drone_approval.publisher_type ? t('treatment_drone_evidence_source', { publisher: entry.drone_approval.publisher_type }) : entry.drone_approval.source_url, entry.drone_approval.source_url)));

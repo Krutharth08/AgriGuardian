@@ -42,7 +42,9 @@ test('farm strings are merged into i18n with Hindi headings/buttons and English 
   assert.equal(translations.hi.estimate_title, farmHindi.estimate_title);
   assert.equal(translations.hi.alert_heavy_rain, 'भारी बारिश');
   assert.equal(translations.hi.estimate_disclaimer_costs, farmEnglish.estimate_disclaimer_costs, 'untranslated text falls back to English');
-  assert.equal(translations.ta.weather_title, farmEnglish.weather_title);
+  assert.equal(translations.kn.weather_title, farmEnglish.weather_title, 'languages without a table fall back to English');
+  assert.notEqual(translations.ta.weather_title, farmEnglish.weather_title, 'overview weather heading has a Tamil draft (QA Q2)');
+  assert.equal(translations.ta.estimate_title, farmEnglish.estimate_title, 'other Tamil farm text still falls back to English');
   assert.equal(translations.en.navOrders, droneEnglish.navOrders, 'drone strings preserved');
   assert.equal(translations.en.signIn, 'Sign in', 'existing strings preserved');
   for (const key of ['weather_title', 'weather_alerts_title', 'alert_dismiss', 'estimate_title', 'estimate_yield', 'estimate_price', 'estimate_income', 'estimate_risks', 'estimate_record_harvest', 'crop_record_save', 'crop_record_update', 'navWeatherAlerts']) assert.ok(farmHindi[key], `Hindi ${key}`);

@@ -1,7 +1,7 @@
 // Entry point for the drone spraying screens. app.js calls setupDrone() after sign-in and
 // showDroneRoute() whenever the hash route changes (e.g. #orders/<id>, #operator/mission/<id>).
 import { DroneApi } from './api-drone.js';
-import { droneNavVisibility, isNoProfileError } from './logic.js';
+import { droneNavVisibility, droneRouteRedirect, isNoProfileError } from './logic.js';
 import { el, message, pageHead, panel, t } from './dom.js';
 import { renderOrdersRoute } from './orders.js';
 import { renderTreatmentRoute } from './treatment.js';
@@ -38,7 +38,17 @@ function renderPartner(target) {
     panel(t('partner_regulatory_title'), el('p', { class: 'safety-note', text: t('partner_regulatory_body') })));
 }
 
+/** Admins have no store/operator profile: send #store, #operator and #partner to drone verification (QA Q6).
+ * location.replace keeps the dead-end route out of the history, so Back does not bounce. */
+function redirectFor(view) {
+  const target = droneRouteRedirect(view, ctx?.profile?.role);
+  if (!target) return false;
+  location.replace(`#${target}`);
+  return true;
+}
+
 async function render(view, params) {
+  if (redirectFor(view)) return;
   const section = document.querySelector(`[data-view="${view}"]`);
   if (!section) return;
   // Each render writes into a fresh container, so a slower earlier render can never overwrite a newer one.

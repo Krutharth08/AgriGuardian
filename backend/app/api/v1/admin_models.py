@@ -11,7 +11,10 @@ from sqlalchemy.orm import Session
 from backend.app.api.v1.admin_reviews import require_admin
 from backend.app.core.auth import AuthenticatedUser
 from backend.app.database import get_db
-from backend.app.services.ai_inference import CONDITION_CHECKPOINT, CROP_VALIDATOR_CHECKPOINT, HEALTH_CHECKPOINT, ROOT, service
+from backend.app.services import runtime, storage
+from backend.app.services.ai_inference import (
+    CONDITION_CHECKPOINT, CROP_VALIDATOR_CHECKPOINT, HEALTH_CHECKPOINT, ROOT, V4_CHECKPOINT, service,
+)
 from database.models import Analysis, AnalysisFeedback, AuditLog, BackgroundJob, ModelRegistryEntry
 
 
@@ -33,6 +36,20 @@ OFFLINE_NOTES = {
         "V3 fine-tuned model on the frozen 172-image V2 field-photo test split (see docs/ml/v3_results.md). "
         "Macro F1 is within one image of V2.1 and accuracy is lower. Not production accuracy."
     ),
+}
+
+
+# AgriGuardian v4: one BioCLIP ViT-B/16 encoder with crop / health / condition heads. ai_inference.py serves a head
+# only when evaluation.json releases it; the registry reads the same file so it never shows a number it does not have.
+V4_EVALUATION = V4_CHECKPOINT.with_name("evaluation.json")
+V4_DISPLAY = "BioCLIP v4 (ViT-B/16 multi-head)"
+V4_HEAD_METRIC = {"health": "health", "condition": "condition_all_classes", "crop": "crop_named_only"}
+V4_SPLITS = (("test_v2_frozen", "frozen V2 field-photo test split"), ("test_external", "external test set"))
+V4_CALIBRATED_NOTE = "Temperature-calibrated; abstains below threshold."
+V4_STATUS = {"disabled": "DISABLED", "disabled_below_release_bar": "NOT_RELEASED"}
+V4_STATUS_NOTE = {
+    "disabled": "Switched off with AGRIGUARDIAN_V4=off.",
+    "disabled_below_release_bar": "No v4 head passed its release rule in evaluation.json.",
 }
 
 
@@ -87,50 +104,252 @@ def _offline_evaluation(model_key: str) -> dict | None:
     }
 
 
+def _relative(path: Path) -> str:
+    """Repository-relative path for display, so the API does not publish the server's directory layout."""
+    try:
+        return path.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return path.name
+
+
+def _artifact_present(path: Path, runtime_ready: bool) -> bool:
+    """A loaded model had its artifact. Otherwise look on disk, or in the Blob download cache
+    (AGRIGUARDIAN_MODEL_SOURCE=blob: checkpoints are not in the deployment bundle)."""
+    if runtime_ready or path.is_file():
+        return True
+    if storage.model_source() != storage.BLOB:
+        return False
+    try:
+        relative = path.resolve().relative_to((ROOT / "models").resolve())
+    except ValueError:
+        return False
+    return (storage.model_cache_dir() / relative).is_file()
+
+
+def _read_v4_evaluation() -> dict | None:
+    if not V4_EVALUATION.is_file():
+        return None  # e.g. not bundled: show no v4 numbers rather than invent them
+    try:
+        evaluation = json.loads(V4_EVALUATION.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return evaluation if isinstance(evaluation, dict) else None
+
+
+def _v4_split_metrics(evaluation: dict, head: str) -> dict:
+    """{split: {accuracy, macro_f1, n}} for one v4 head, only for the splits evaluation.json records."""
+    splits = {}
+    for split, _label in V4_SPLITS:
+        try:
+            metrics = evaluation[split]["v4"][V4_HEAD_METRIC[head]]
+            accuracy, macro_f1 = float(metrics["accuracy"]), float(metrics["macro_f1"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        n = metrics.get("n")
+        splits[split] = {"accuracy": round(accuracy, 4), "macro_f1": round(macro_f1, 4), "n": int(n) if isinstance(n, int) else None}
+    return splits
+
+
+def _v4_calibrated(evaluation: dict, head: str) -> bool:
+    calibration = (evaluation.get("calibration") or {}).get(head)
+    return isinstance(calibration, dict) and isinstance(calibration.get("temperature"), (int, float))
+
+
+def _v4_offline_evaluation(evaluation: dict | None, head: str, extra_note: str | None = None, serving: bool = True) -> dict | None:
+    if evaluation is None:
+        return None
+    splits = _v4_split_metrics(evaluation, head)
+    if not splits:
+        return None
+    primary = splits.get("test_v2_frozen") or splits.get("test_external")
+    labels = dict(V4_SPLITS)
+    parts = [
+        f"{labels[split]}: accuracy {values['accuracy'] * 100:.1f}% · macro-F1 {values['macro_f1']:.3f}"
+        + (f" (n={values['n']})" if values["n"] is not None else "")
+        for split, values in splits.items()
+    ]
+    calibrated = _v4_calibrated(evaluation, head)
+    if calibrated and serving:
+        parts.append(V4_CALIBRATED_NOTE)
+    if extra_note:
+        parts.append(extra_note)
+    parts.append("Not production accuracy.")
+    return {
+        "source": _relative(V4_EVALUATION),
+        "test_accuracy": primary["accuracy"],
+        "test_macro_f1": primary["macro_f1"],
+        "splits": splits,
+        "note": " · ".join(parts),
+        "confidence_calibrated": calibrated,
+    }
+
+
+def _v4_crop_head_message(evaluation: dict) -> str:
+    try:
+        macro_f1 = float(evaluation["test_v2_frozen"]["v4"][V4_HEAD_METRIC["crop"]]["macro_f1"])
+        bar = float(evaluation["release_rules"]["crop_macro_f1"])
+    except (KeyError, TypeError, ValueError):
+        return "v4 crop head not released (see evaluation.json); farmer's crop record used"
+    if macro_f1 < bar:
+        return f"v4 crop head below release bar (macro-F1 {macro_f1:.2f} < {bar:.2f}); farmer's crop record used"
+    return "v4 crop head not released in evaluation.json; farmer's crop record used"
+
+
+def _v4_serves(head: str) -> bool:
+    return service.status.v4 == "ready" and head in service.status.v4_heads
+
+
+def _v4_entry(model_key: str, display_name: str, head: str, evaluation: dict | None, metadata: dict) -> dict:
+    """The model that answers this question in production: a released v4 head (the V2 Health Gate must still be
+    loaded, because analyze() refuses to run without it)."""
+    health_gate_loaded = service.status.health_gate == "ready"
+    return {
+        "model_key": model_key,
+        "display_name": f"{display_name} · {V4_DISPLAY}",
+        "status": "AVAILABLE" if health_gate_loaded else "NOT_LOADED",
+        "version": "V4",
+        "artifact_present": True,  # the v4 runtime loaded this checkpoint
+        "artifact_path": _relative(V4_CHECKPOINT),
+        "runtime_ready": health_gate_loaded,
+        "runtime_error": None if health_gate_loaded else "v4 is loaded, but the V2 Health Gate it still needs is not. See API startup logs.",
+        "device": service.status.device,
+        "serving": True,
+        "offline_evaluation": _v4_offline_evaluation(evaluation, head),
+        "metadata": {**metadata, "v4_head": head},
+    }
+
+
+def _legacy_entry(model_key: str, display_name: str, checkpoint: Path, ready: bool, version: str, *,
+                  serving: bool, offline: dict | None, metadata: dict, role: str | None = None) -> dict:
+    present = _artifact_present(checkpoint, ready)
+    if ready:
+        status = "AVAILABLE" if serving else "FALLBACK"
+    else:
+        status = "NOT_LOADED"
+    return {
+        "model_key": model_key,
+        "display_name": display_name,
+        "status": status,
+        "version": version,
+        "artifact_present": present,
+        "artifact_path": _relative(checkpoint),
+        "runtime_ready": ready,
+        "runtime_error": None if ready else "Not loaded in this API instance. See API startup logs.",
+        "device": service.status.device if ready else None,
+        "serving": serving and ready,
+        "offline_evaluation": offline,
+        "metadata": {**metadata, **({"role": role} if role else {})},
+    }
+
+
+def _v4_crop_entry(evaluation: dict) -> dict:
+    message = _v4_crop_head_message(evaluation)
+    return {
+        "model_key": "crop_id_v4",
+        "display_name": f"Crop identification · {V4_DISPLAY} crop head",
+        "status": "NOT_RELEASED",
+        "version": "V4",
+        "artifact_present": _artifact_present(V4_CHECKPOINT, service.status.v4 == "ready"),
+        "artifact_path": _relative(V4_CHECKPOINT),
+        "runtime_ready": False,
+        "runtime_error": message,
+        "device": None,
+        "serving": False,
+        "offline_evaluation": _v4_offline_evaluation(evaluation, "crop", extra_note=message, serving=False),
+        "metadata": {"note": message + ". Inside the v4 model a confident crop-head guess still narrows the "
+                     "condition head's candidate conditions.", "v4_head": "crop"},
+    }
+
+
+def _v4_status_entry(evaluation: dict | None) -> dict:
+    """Shown only when no v4 head is serving, so the admin sees why."""
+    state = service.status.v4
+    return {
+        "model_key": "bioclip_v4",
+        "display_name": V4_DISPLAY,
+        "status": V4_STATUS.get(state, "NOT_LOADED"),
+        "version": "V4",
+        "artifact_present": _artifact_present(V4_CHECKPOINT, False),
+        "artifact_path": _relative(V4_CHECKPOINT),
+        "runtime_ready": False,
+        "runtime_error": V4_STATUS_NOTE.get(state, "Not loaded in this API instance; the V2 / V2.1 models answer instead. See API startup logs."),
+        "device": None,
+        "serving": False,
+        "offline_evaluation": None,
+        "metadata": {"release": (evaluation or {}).get("release") if isinstance((evaluation or {}).get("release"), dict) else None},
+    }
+
+
+def _registry_entry(entry: ModelRegistryEntry) -> dict:
+    """Unchanged behaviour for every model that is not Health Gate / Condition Classifier."""
+    artifact_exists = False
+    runtime_ready = False
+    version = entry.version
+    artifact_path = entry.artifact_path
+    runtime_error = None
+    if entry.model_key == "crop_validator":
+        runtime_ready = service.status.crop_validator == "ready"
+        artifact_exists = _artifact_present(CROP_VALIDATOR_CHECKPOINT, runtime_ready)
+        version = service.crop_version or entry.version
+        artifact_path = _relative(CROP_VALIDATOR_CHECKPOINT)
+        runtime_error = None if runtime_ready else {
+            "disabled_below_release_bar": "Trained, but below its pre-registered release bar; crop checks are off.",
+        }.get(service.status.crop_validator, "Not trained yet. Run scripts/v3/train_crop_validator.py.")
+    status = "AVAILABLE" if artifact_exists and runtime_ready else entry.status
+    return {
+        "model_key": entry.model_key,
+        "display_name": entry.display_name,
+        "status": status,
+        "version": version if status == "AVAILABLE" else entry.version,
+        "artifact_present": artifact_exists,
+        "artifact_path": artifact_path,
+        "runtime_ready": runtime_ready,
+        "runtime_error": runtime_error,
+        "device": service.status.device if runtime_ready else None,
+        "serving": status == "AVAILABLE",
+        "offline_evaluation": _offline_evaluation(entry.model_key),
+        "metadata": entry.metadata_json,
+    }
+
+
+def _health_and_condition_entries(entry: ModelRegistryEntry, evaluation: dict | None) -> list[dict]:
+    metadata = dict(entry.metadata_json or {})
+    if entry.model_key == "health_gate":
+        head, checkpoint, ready, version = "health", HEALTH_CHECKPOINT, service.status.health_gate == "ready", service.health_version
+        legacy_key, arch = "health_gate_v2", "EfficientNet-B0"
+        fallback_role = ("Legacy fallback. Still loaded and required before any analysis runs; it answers the "
+                         "health question only when the v4 health head is not serving.")
+    else:
+        head, checkpoint, ready, version = "condition", CONDITION_CHECKPOINT, service.status.condition_classifier == "ready", service.condition_version
+        legacy_key, arch = "condition_classifier_v2_1", "ConvNeXt-Tiny"
+        fallback_role = "Legacy fallback. Used only when the v4 condition head is not serving."
+    offline = _offline_evaluation(entry.model_key)
+    if _v4_serves(head):
+        return [
+            _v4_entry(entry.model_key, entry.display_name, head, evaluation, metadata),
+            _legacy_entry(legacy_key, f"{entry.display_name} {version} ({arch}) · legacy fallback", checkpoint, ready, version,
+                          serving=False, offline=offline, metadata={}, role=fallback_role),
+        ]
+    return [_legacy_entry(entry.model_key, f"{entry.display_name} · {arch}", checkpoint, ready, version,
+                          serving=True, offline=offline, metadata=metadata)]
+
+
 @router.get("/models")
 def model_registry(_admin: AuthenticatedUser = Depends(require_admin), db: Session = Depends(get_db)):
+    if runtime.is_vercel():
+        service.load()  # serverless: models load lazily once per instance, exactly like /health/ready
     entries = db.scalars(select(ModelRegistryEntry).order_by(ModelRegistryEntry.display_name)).all()
+    evaluation = _read_v4_evaluation()
     result = []
     for entry in entries:
-        artifact_exists = False
-        runtime_ready = False
-        version = entry.version
-        artifact_path = entry.artifact_path
-        runtime_error = None
-        if entry.model_key == "health_gate":
-            artifact_exists = HEALTH_CHECKPOINT.is_file()
-            runtime_ready = service.status.health_gate == "ready"
-            version = service.health_version
-            artifact_path = str(HEALTH_CHECKPOINT)
-            runtime_error = None if runtime_ready else "Not loaded. See API startup logs."
-        elif entry.model_key == "condition_classifier":
-            artifact_exists = CONDITION_CHECKPOINT.is_file()
-            runtime_ready = service.status.condition_classifier == "ready"
-            version = service.condition_version
-            artifact_path = str(CONDITION_CHECKPOINT)
-            runtime_error = None if runtime_ready else "Not loaded. See API startup logs."
-        elif entry.model_key == "crop_validator":
-            artifact_exists = CROP_VALIDATOR_CHECKPOINT.is_file()
-            runtime_ready = service.status.crop_validator == "ready"
-            version = service.crop_version or entry.version
-            artifact_path = str(CROP_VALIDATOR_CHECKPOINT)
-            runtime_error = None if runtime_ready else {
-                "disabled_below_release_bar": "Trained, but below its pre-registered release bar; crop checks are off.",
-            }.get(service.status.crop_validator, "Not trained yet. Run scripts/v3/train_crop_validator.py.")
-        status = "AVAILABLE" if artifact_exists and runtime_ready else entry.status
-        result.append({
-            "model_key": entry.model_key,
-            "display_name": entry.display_name,
-            "status": status,
-            "version": version if status == "AVAILABLE" else entry.version,
-            "artifact_present": artifact_exists,
-            "artifact_path": artifact_path,
-            "runtime_ready": runtime_ready,
-            "runtime_error": runtime_error,
-            "device": service.status.device if runtime_ready else None,
-            "offline_evaluation": _offline_evaluation(entry.model_key),
-            "metadata": entry.metadata_json,
-        })
+        if entry.model_key in {"health_gate", "condition_classifier"}:
+            result.extend(_health_and_condition_entries(entry, evaluation))
+            if entry.model_key == "condition_classifier" and evaluation is not None:
+                result.append(_v4_crop_entry(evaluation))
+        else:
+            result.append(_registry_entry(entry))
+    if service.status.v4 != "ready" or not service.status.v4_heads:
+        result.insert(0, _v4_status_entry(evaluation))
     return result
 
 
@@ -167,6 +386,8 @@ def model_monitoring(_admin: AuthenticatedUser = Depends(require_admin), db: Ses
         "model_health": {
             "health_gate": service.status.health_gate,
             "condition_classifier": service.status.condition_classifier,
+            "v4": service.status.v4,
+            "v4_active_heads": list(service.status.v4_heads),
             "device": service.status.device,
         },
         "jobs": job_counts,

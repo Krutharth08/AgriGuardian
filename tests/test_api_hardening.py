@@ -200,12 +200,17 @@ class ApiHardeningTests(unittest.TestCase):
     def test_admin_model_status_reflects_runtime_and_files(self):
         self.act_as(self.admin)
         models = {entry["model_key"]: entry for entry in self.client.get("/api/v1/admin/models").json()}
-        for key in ("health_gate", "condition_classifier"):
+        for key, head in (("health_gate", "health"), ("condition_classifier", "condition")):
             entry = models[key]
-            self.assertEqual(entry["runtime_ready"], service.status.health_gate == "ready" if key == "health_gate" else service.status.condition_classifier == "ready")
+            v4_serving = service.status.v4 == "ready" and head in service.status.v4_heads
+            # The v4 entry needs the V2 Health Gate too (analyze() refuses to run without it).
+            expected_ready = service.status.health_gate == "ready" if key == "health_gate" or v4_serving else service.status.condition_classifier == "ready"
+            self.assertEqual(entry["runtime_ready"], expected_ready)
             self.assertEqual(entry["status"] == "AVAILABLE", entry["artifact_present"] and entry["runtime_ready"])
+            self.assertNotEqual(entry["status"], "NOT_DEPLOYED")
+            self.assertEqual(entry["version"] == "V4", v4_serving)
             if entry["offline_evaluation"] is not None:
-                self.assertFalse(entry["offline_evaluation"]["confidence_calibrated"])
+                self.assertEqual(entry["offline_evaluation"]["confidence_calibrated"], v4_serving)
                 self.assertIn("Not production accuracy", entry["offline_evaluation"]["note"])
         self.assertEqual(models["pest_detector"]["status"], "BLOCKED_NO_DATA")
         self.assertIn("bounding-box", models["pest_detector"]["metadata"]["blocked_reason"])

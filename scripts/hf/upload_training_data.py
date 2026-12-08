@@ -35,9 +35,33 @@ patterns = [
     "models/vision/v4/evaluation.json",
     "scripts/v4/train_v4.py",
 ]
+
+def upload_in_batches() -> None:
+    """For older huggingface_hub versions without upload_large_folder: one commit per cache sub-folder,
+    skipping sub-folders already uploaded, so a broken run can simply be started again."""
+    present = set(api.list_repo_files(repo, repo_type="dataset"))
+    small = [p for p in patterns if "cache_288" not in p]
+    print("uploading CSVs, class lists and training code ...", flush=True)
+    api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(ROOT), allow_patterns=small,
+                      commit_message="training splits and code")
+    cache = ROOT / "datasets/processed/agri_guardian_v4/cache_288"
+    folders = sorted(path for path in cache.iterdir() if path.is_dir())
+    for index, folder in enumerate(folders, 1):
+        rel = folder.relative_to(ROOT).as_posix()
+        local = {f"{rel}/{f.name}" for f in folder.iterdir() if f.is_file()}
+        if local and local <= present:
+            continue
+        print(f"[{index}/{len(folders)}] uploading {rel} ({len(local)} images) ...", flush=True)
+        api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(folder), path_in_repo=rel,
+                          commit_message=f"cache {folder.name}")
+
+
 try:
-    api.upload_large_folder(repo_id=repo, repo_type="dataset", folder_path=str(ROOT), allow_patterns=patterns, private=True)
+    if hasattr(api, "upload_large_folder"):
+        api.upload_large_folder(repo_id=repo, repo_type="dataset", folder_path=str(ROOT), allow_patterns=patterns, private=True)
+    else:
+        upload_in_batches()
 except HfHubHTTPError as error:
-    print(f"Upload failed: {error}")
+    print(f"Upload failed: {error}. Run the script again; finished parts are skipped.")
     sys.exit(1)
 print(f"Done: https://huggingface.co/datasets/{repo}")

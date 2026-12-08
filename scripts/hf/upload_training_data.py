@@ -46,15 +46,21 @@ def upload_in_batches() -> None:
                       commit_message="training splits and code")
     cache = ROOT / "datasets/processed/agri_guardian_v4/cache_288"
     folders = sorted(path for path in cache.iterdir() if path.is_dir())
-    for index, folder in enumerate(folders, 1):
+    todo = []
+    for folder in folders:
         rel = folder.relative_to(ROOT).as_posix()
         local = {f"{rel}/{f.name}" for f in folder.iterdir() if f.is_file()}
-        if local and local <= present:
-            continue
-        print(f"[{index}/{len(folders)}] uploading {rel} ({len(local)} images) ...", flush=True)
-        api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(folder), path_in_repo=rel,
-                          commit_message=f"cache {folder.name}")
-
+        if not (local and local <= present):
+            todo.append(rel)
+    # Hugging Face limits commits per hour, so many folders go into one commit.
+    batch = 32
+    for start in range(0, len(todo), batch):
+        group = todo[start:start + batch]
+        print(f"uploading {len(group)} folders ({start + len(group)}/{len(todo)} remaining folders) ...", flush=True)
+        api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(ROOT),
+                          allow_patterns=[f"{rel}/*" for rel in group],
+                          commit_message=f"cache folders {group[0].rsplit('/', 1)[-1]}-{group[-1].rsplit('/', 1)[-1]}")
+    print(f"all {len(folders)} cache folders uploaded", flush=True)
 
 try:
     if hasattr(api, "upload_large_folder"):

@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app.services import runtime, storage
-from backend.app.services.ai_inference import service as ai_inference_service
+from backend.app.services.ai_service import service as ai_inference_service
 from backend.app.services.audit import write_audit
 from backend.app.services.notifications import notify_user
 from database.models import Analysis, BackgroundJob

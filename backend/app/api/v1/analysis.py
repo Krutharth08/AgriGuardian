@@ -22,7 +22,7 @@ from backend.app.database import get_db
 from backend.app.core.auth import AuthenticatedUser, get_current_user
 from backend.app.core.ownership import ensure_field_active, get_owned_field_or_404
 from backend.app.schemas.analysis import AnalysisRecordResponse, LiveAnalysisResponse
-from backend.app.services.ai_inference import service as ai_inference_service
+from backend.app.services.ai_service import service as ai_inference_service
 from backend.app.services import runtime, storage
 from backend.app.services.audit import write_audit
 from backend.app.services.job_runner import run_analysis_job

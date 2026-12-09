@@ -17,29 +17,15 @@ from backend.app.services import storage
 from models.vision.v2_1.inference import V21ConditionClassifier
 
 
-ROOT = Path(__file__).resolve().parents[3]
+# Paths live in model_paths.py (importable without torch); re-exported here for existing callers and tests.
+from backend.app.services.model_paths import (  # noqa: E402
+    CONDITION_CHECKPOINT, CROP_VALIDATOR_CHECKPOINT, HEALTH_CHECKPOINT, ROOT, V4_CHECKPOINT, _checkpoint_path,
+)
 
-
-def _checkpoint_path(variable: str, default: str) -> Path:
-    """Checkpoint override from the environment; relative paths are resolved from the repository root."""
-    path = Path(os.getenv(variable) or default)
-    return path if path.is_absolute() else ROOT / path
-
-
-# Defaults are the production models. The fine-tuned v3 condition model can be enabled with
-# AGRIGUARDIAN_CONDITION_CHECKPOINT=models/vision/v3_finetuned/condition_classifier/best.pth
-HEALTH_CHECKPOINT = _checkpoint_path(
-    "AGRIGUARDIAN_HEALTH_CHECKPOINT", "models/vision/v2/health_gate/checkpoints/agriguardian_v2_health_gate_best.pth")
-CONDITION_CHECKPOINT = _checkpoint_path(
-    "AGRIGUARDIAN_CONDITION_CHECKPOINT", "models/vision/v2_1/D/convnext_tiny/best.pth")
-# Optional crop check. Loaded only when its evaluation file says it met the pre-registered release bar.
-CROP_VALIDATOR_CHECKPOINT = _checkpoint_path(
-    "AGRIGUARDIAN_CROP_VALIDATOR_CHECKPOINT", "models/vision/crop_validator/v1/best.pth")
 CROP_MIN_CONFIDENCE = float(os.getenv("AGRIGUARDIAN_CROP_MIN_CONFIDENCE", "0.80"))
 # AgriGuardian v4 (BioCLIP encoder with crop / health / condition heads). Each head is switched on only when
 # models/vision/v4/evaluation.json says it passed its pre-registered release rule; the others keep using V2/V2.1.
 # AGRIGUARDIAN_V4=off disables v4 completely.
-V4_CHECKPOINT = _checkpoint_path("AGRIGUARDIAN_V4_CHECKPOINT", "models/vision/v4/agriguardian_v4.pth")
 V4_ENABLED = os.getenv("AGRIGUARDIAN_V4", "on").strip().lower() not in {"off", "0", "false", "no"}
 HEALTH_VERSION = "V2"      # fallback when a checkpoint has no agriguardian_version tag
 CONDITION_VERSION = "V2.1"

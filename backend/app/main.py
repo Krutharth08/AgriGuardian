@@ -51,7 +51,7 @@ from backend.app.api.v1.treatment_reviews import router as treatment_reviews_rou
 from backend.app.core.body_limit import BodySizeLimitMiddleware
 from backend.app.database import get_db
 from backend.app.services import runtime
-from backend.app.services.ai_inference import service as ai_inference_service
+from backend.app.services.ai_service import service as ai_inference_service
 
 logger = logging.getLogger("agriguardian.api")
 

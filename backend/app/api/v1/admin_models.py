@@ -12,8 +12,9 @@ from backend.app.api.v1.admin_reviews import require_admin
 from backend.app.core.auth import AuthenticatedUser
 from backend.app.database import get_db
 from backend.app.services import runtime, storage
-from backend.app.services.ai_inference import (
-    CONDITION_CHECKPOINT, CROP_VALIDATOR_CHECKPOINT, HEALTH_CHECKPOINT, ROOT, V4_CHECKPOINT, service,
+from backend.app.services.ai_service import service
+from backend.app.services.model_paths import (
+    CONDITION_CHECKPOINT, CROP_VALIDATOR_CHECKPOINT, HEALTH_CHECKPOINT, ROOT, V4_CHECKPOINT,
 )
 from database.models import Analysis, AnalysisFeedback, AuditLog, BackgroundJob, ModelRegistryEntry
 

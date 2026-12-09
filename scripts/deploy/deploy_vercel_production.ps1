@@ -43,42 +43,30 @@ Write-Host "`n[2/7] Link this folder to the Vercel project 'agriguardian'"
 if (-not (Test-Path (Join-Path $Root ".vercel\project.json"))) { Vc link --yes --project agriguardian }
 else { Write-Host "  already linked" }
 
-Write-Host "`n[3/7] Private Blob store (Mumbai) for uploads and model files"
-$stores = VcQuiet blob list-stores
-if ($stores -notmatch "agriguardian-files") {
-    Vc blob create-store agriguardian-files --access private --region bom1 --yes --environment preview --environment production
-} else { Write-Host "  store already exists" }
+Write-Host "`n[3/7] AI model files: public Hugging Face model repo"
+# The Vercel Blob store that used to hold the checkpoints was suspended (free-plan limit), so the app now streams
+# them from Hugging Face (AGRIGUARDIAN_MODEL_SOURCE=hf). Only the three checkpoint files are published.
+$Py = Join-Path $Root ".venv\Scripts\python.exe"
+if (-not (Test-Path $Py)) { throw "Project .venv not found ($Py)." }
+& $Py -c "import huggingface_hub" 2>$null
+if ($LASTEXITCODE -ne 0) { & $Py -m pip install -q huggingface_hub }
 
-Write-Host "`n[4/7] Upload the AI models in use (160-330 MB; may take a few minutes)"
-$models = @(
-    "models/vision/v2/health_gate/checkpoints/agriguardian_v2_health_gate_best.pth",
-    "models/vision/v2_1/D/convnext_tiny/best.pth"
-)
-# AgriGuardian v4 is uploaded when it exists; the app only switches on the heads its evaluation.json released.
-$v4 = "models/vision/v4/agriguardian_v4.pth"
-if (Test-Path (Join-Path $Root ($v4 -replace "/", "\"))) { $models += $v4 }
-# Blob uploads use the store's read-write token, which Vercel added to the project when the store was
-# connected. It is pulled into this process only (temporary file, deleted at once; never printed).
-Remove-Item Env:VERCEL_OIDC_TOKEN, Env:BLOB_STORE_ID -ErrorAction SilentlyContinue
-$pull = Join-Path $env:TEMP ("ag_vc_env_" + [guid]::NewGuid().ToString("N") + ".env")
-& node $VcJs env pull $pull --environment production --yes 2>&1 | Out-Null
-$rw = $null
-if (Test-Path $pull) {
-    foreach ($line in Get-Content $pull) { if ($line -match '^BLOB_READ_WRITE_TOKEN="?([^"]*)"?$') { $rw = $Matches[1] } }
-    Remove-Item -Force $pull -ErrorAction SilentlyContinue
+Write-Host "`n[4/7] Upload the AI models (first time ~300 MB; later runs skip unchanged files)"
+$hfOut = & $Py (Join-Path $Root "scripts\hf\upload_models.py") 2>&1
+$hfExit = $LASTEXITCODE
+$hfOut | ForEach-Object { Write-Host "  $_" }
+if ($hfExit -eq 2) { throw "Not signed in to Hugging Face. Run .venv\Scripts\hf.exe auth login, then run this again." }
+if ($hfExit -ne 0) { throw "Model upload to Hugging Face failed (exit $hfExit)." }
+$hfRepo = ($hfOut | Select-String -Pattern "^HF_REPO=(.+)$" | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -Last 1)
+if (-not $hfRepo) { throw "Could not read the Hugging Face repo name from the upload step." }
+# Pin every checkpoint's SHA-256 so the app refuses a replaced file on the Hub (security review D-08).
+$pins = @()
+foreach ($m in @("vision/v2/health_gate/checkpoints/agriguardian_v2_health_gate_best.pth",
+                 "vision/v2_1/D/convnext_tiny/best.pth", "vision/v4/agriguardian_v4.pth")) {
+    $hash = (Get-FileHash -Algorithm SHA256 (Join-Path $Root ("models\" + ($m -replace "/", "\")))).Hash.ToLower()
+    $pins += "$m=$hash"
 }
-if (-not $rw) { throw "Could not get the Blob store token from Vercel (env pull)." }
-foreach ($m in $models) {
-    $local = Join-Path $Root ($m -replace "/", "\")
-    if (-not (Test-Path $local)) { throw "Model file missing: $local" }
-    Vc blob put $local --pathname $m --access private --force --rw-token $rw
-}
-$rw = $null
-if ($models -contains $v4) {
-    # Pin the v4 checkpoint's SHA-256 so the app refuses a replaced Blob object (security review D-08).
-    $hash = (Get-FileHash -Algorithm SHA256 (Join-Path $Root ($v4 -replace "/", "\"))).Hash.ToLower()
-    $pinValue = "vision/v4/agriguardian_v4.pth=$hash"
-}
+$pinValue = $pins -join ","
 
 Write-Host "`n[5/7] Production settings (non-secret)"
 $cfg = Get-Content (Join-Path $Root "frontend\config.js") -Raw
@@ -86,7 +74,9 @@ $supabaseUrl = [regex]::Match($cfg, "supabaseUrl:\s*'([^']+)'").Groups[1].Value
 $supabaseKey = [regex]::Match($cfg, "supabaseAnonKey:\s*'([^']+)'").Groups[1].Value
 if (-not $supabaseUrl -or -not $supabaseKey) { throw "Could not read the Supabase URL/public key from frontend\config.js" }
 $config = [ordered]@{
-    AGRIGUARDIAN_RUNTIME = "vercel"; AGRIGUARDIAN_STORAGE = "blob"; AGRIGUARDIAN_MODEL_SOURCE = "blob"
+    # Photo storage: "local" (per-instance /tmp) while the Blob store is suspended; set back to "blob" once it is restored.
+    AGRIGUARDIAN_RUNTIME = "vercel"; AGRIGUARDIAN_STORAGE = "local"; AGRIGUARDIAN_MODEL_SOURCE = "hf"
+    AGRIGUARDIAN_HF_MODEL_REPO = $hfRepo; AGRIGUARDIAN_HF_MODEL_REPO_TYPE = "model"
     AGRIGUARDIAN_UPLOAD_DIR = "/tmp/agriguardian/uploads/analyses"
     AGRIGUARDIAN_DRONE_UPLOAD_DIR = "/tmp/agriguardian/uploads/drone"
     AGRIGUARDIAN_MODEL_CACHE_DIR = "/tmp/agriguardian/models"

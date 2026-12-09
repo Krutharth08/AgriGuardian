@@ -117,7 +117,7 @@ def _artifact_present(path: Path, runtime_ready: bool) -> bool:
     (AGRIGUARDIAN_MODEL_SOURCE=blob: checkpoints are not in the deployment bundle)."""
     if runtime_ready or path.is_file():
         return True
-    if storage.model_source() != storage.BLOB:
+    if storage.model_source() == storage.LOCAL:
         return False
     try:
         relative = path.resolve().relative_to((ROOT / "models").resolve())

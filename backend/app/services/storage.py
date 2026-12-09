@@ -26,6 +26,7 @@ logger = logging.getLogger("agriguardian.storage")
 ROOT = Path(__file__).resolve().parents[3]
 LOCAL = "local"
 BLOB = "blob"
+HF = "hf"
 
 
 def mode() -> str:
@@ -163,9 +164,35 @@ def discard(path: Path) -> None:
 
 # --------------------------------------------------------------------------- model checkpoints
 def model_source() -> str:
-    """Where inference checkpoints come from: the deployment bundle/disk (default) or private Blob."""
+    """Where inference checkpoints come from: the deployment bundle/disk (default), private Vercel Blob,
+    or a Hugging Face Hub repository (AGRIGUARDIAN_MODEL_SOURCE=hf)."""
     value = os.getenv("AGRIGUARDIAN_MODEL_SOURCE", LOCAL).strip().lower()
-    return BLOB if value == BLOB else LOCAL
+    return value if value in (BLOB, HF) else LOCAL
+
+
+def hf_model_url(relative: str) -> str:
+    """Download URL of models/<relative> in the Hugging Face repo AGRIGUARDIAN_HF_MODEL_REPO."""
+    repo = os.getenv("AGRIGUARDIAN_HF_MODEL_REPO", "").strip().strip("/")
+    if not repo or repo.count("/") != 1:
+        raise ValueError("Set AGRIGUARDIAN_HF_MODEL_REPO to <owner>/<repo> to load models from Hugging Face")
+    kind = os.getenv("AGRIGUARDIAN_HF_MODEL_REPO_TYPE", "model").strip().lower()
+    prefix = "datasets/" if kind == "dataset" else ""
+    revision = os.getenv("AGRIGUARDIAN_HF_MODEL_REVISION", "main").strip() or "main"
+    return f"https://huggingface.co/{prefix}{repo}/resolve/{revision}/models/{relative}"
+
+
+def _stream_hf(relative: str):
+    """Yield the bytes of models/<relative> from Hugging Face. HF_TOKEN (read-only) is sent when set."""
+    import httpx
+
+    headers = {}
+    token = os.getenv("HF_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    with httpx.stream("GET", hf_model_url(relative), headers=headers, follow_redirects=True,
+                      timeout=httpx.Timeout(60.0, connect=10.0)) as response:
+        response.raise_for_status()
+        yield from response.iter_bytes(1 << 20)
 
 
 # SHA-256 of the released checkpoints, keyed by their path below models/ (security review D-08). A checkpoint
@@ -201,7 +228,8 @@ def ensure_model_file(path: Path) -> Path:
     models/ folder that is not on disk is downloaded once per instance from the private Blob object
     "models/<path below models/>" into the model cache directory."""
     path = Path(path)
-    if path.is_file() or model_source() != BLOB:
+    source = model_source()
+    if path.is_file() or source == LOCAL:
         return path
     try:
         relative = path.resolve().relative_to((ROOT / "models").resolve())
@@ -220,10 +248,16 @@ def ensure_model_file(path: Path) -> Path:
     handle = tempfile.NamedTemporaryFile(dir=target.parent, prefix=".download-", delete=False)
     digest = hashlib.sha256()
     try:
-        with handle, _blob().stream_blob(f"models/{relative.as_posix()}", access="private") as download:
-            for chunk in download:
-                digest.update(chunk)
-                handle.write(chunk)
+        with handle:
+            if source == HF:
+                for chunk in _stream_hf(relative.as_posix()):
+                    digest.update(chunk)
+                    handle.write(chunk)
+            else:
+                with _blob().stream_blob(f"models/{relative.as_posix()}", access="private") as download:
+                    for chunk in download:
+                        digest.update(chunk)
+                        handle.write(chunk)
         if expected is not None and digest.hexdigest() != expected:
             raise ModelIntegrityError(f"Checkpoint models/{relative.as_posix()} does not match its pinned SHA-256")
         os.replace(handle.name, target)

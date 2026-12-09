@@ -2,6 +2,7 @@
 // treatment follow-ups and nearby outbreak alerts. app.js calls setupWorkflows() after sign-in,
 // showWorkflowRoute() on navigation and workflowCardsSlot() while rendering the overview.
 // All server text is set with textContent via el().
+import { conditionName } from '../farmer/result.js';
 import { badge, button, checkbox, el, formatDateTime, inputField, message, pageHead, panel, readForm, selectField, showErrors, sourceLink, t } from '../drone/dom.js';
 import {
   DECISION_LABELS, DRONE_PUBLISHERS, OUTCOMES, OUTCOME_LABELS, STATUS_LABELS, canReview, daysFrom, doseLine, entryTitle,
@@ -58,7 +59,7 @@ async function renderFollowups(card) {
     el('p', { class: 'farm-muted', text: t('wf_followups_body') }))), body);
   let data;
   try { data = await req('/followups'); }
-  catch (error) { body.replaceChildren(message(`Follow-ups unavailable: ${error.message}`, 'warn')); return; }
+  catch (error) { body.replaceChildren(message(t('wf_followups_unavailable', { reason: error.message }), 'warn')); return; }
   const refresh = () => renderFollowups(card);
   const parts = [];
   if (data.due.length) for (const item of data.due) parts.push(followupRow(item, refresh));
@@ -66,13 +67,15 @@ async function renderFollowups(card) {
   if (data.upcoming.length) {
     const next = data.upcoming[0];
     const days = daysFrom(next.due_at);
-    parts.push(el('p', { class: 'farm-muted', text: `${data.upcoming.length} ${data.upcoming.length === 1 ? 'check is' : 'checks are'} scheduled; the next one (${next.condition}) is due ${days <= 0 ? 'today' : `in ${days} ${days === 1 ? 'day' : 'days'}`}.` }));
+    const when = days <= 0 ? t('wf_due_today') : days === 1 ? t('wf_due_in_one') : t('wf_due_in_many', { days });
+    const count = data.upcoming.length;
+    parts.push(el('p', { class: 'farm-muted', text: t(count === 1 ? 'wf_scheduled_one' : 'wf_scheduled_many', { count, condition: conditionName(next.condition), when }) }));
   }
   if (data.completed.length) {
     const counts = {};
     for (const item of data.completed) if (item.outcome) counts[item.outcome] = (counts[item.outcome] || 0) + 1;
     const summary = Object.entries(counts).map(([key, value]) => `${OUTCOME_LABELS[key]}: ${value}`).join(' · ');
-    if (summary) parts.push(el('p', { class: 'farm-muted', text: `Your recorded outcomes — ${summary}` }));
+    if (summary) parts.push(el('p', { class: 'farm-muted', text: t('wf_outcomes', { summary }) }));
   }
   body.replaceChildren(...parts);
 }
@@ -83,19 +86,19 @@ async function renderOutbreaks(card) {
     el('p', { class: 'farm-muted', text: t('wf_outbreaks_body') }))), body);
   let data;
   try { data = await req('/outbreaks'); }
-  catch (error) { body.replaceChildren(message(`Nearby reports unavailable: ${error.message}`, 'warn')); return; }
+  catch (error) { body.replaceChildren(message(t('wf_nearby_unavailable', { reason: error.message }), 'warn')); return; }
   const settings = data.settings || {};
-  const rule = `An alert needs ${settings.min_fields} or more fields within ${settings.radius_km} km with the same condition in the last ${settings.window_days} days (confident or farmer-confirmed results only).`;
+  const rule = t('wf_rule', { fields: settings.min_fields, km: settings.radius_km, days: settings.window_days });
   const parts = [];
   if (!data.alerts.length) parts.push(el('p', { text: t('wf_no_outbreaks') }));
   for (const alert of data.alerts) {
     parts.push(el('div', { class: 'workflow-row workflow-alert' },
-      el('div', { class: 'workflow-row-main' }, badge(`${alert.fields_affected} fields`, 'warn'), el('b', { text: alert.condition })),
-      el('p', { text: outbreakText(alert) }),
-      el('p', { class: 'farm-muted', text: `Last seen ${formatDateTime(alert.latest_seen)}${alert.crops.length ? ` · ${alert.crops.join(', ')}` : ''}. Scout this field this week and photograph any symptoms.` }),
+      el('div', { class: 'workflow-row-main' }, badge(t('wf_fields_badge', { count: alert.fields_affected }), 'warn'), el('b', { text: conditionName(alert.condition) })),
+      el('p', { text: outbreakText(alert, t, conditionName) }),
+      el('p', { class: 'farm-muted', text: t('wf_last_seen', { when: formatDateTime(alert.latest_seen), crops: alert.crops.length ? ` · ${alert.crops.join(', ')}` : '' }) }),
       el('div', { class: 'workflow-actions' }, el('a', { class: 'button button-secondary', text: t('wf_photograph'), attrs: { href: '#analysis' } }))));
   }
-  if (data.fields_without_location) parts.push(el('p', { class: 'farm-muted', text: `${data.fields_without_location} ${data.fields_without_location === 1 ? 'field has' : 'fields have'} no location, so ${data.fields_without_location === 1 ? 'it is' : 'they are'} not checked. Draw the field boundary to include ${data.fields_without_location === 1 ? 'it' : 'them'}.` }));
+  if (data.fields_without_location) parts.push(el('p', { class: 'farm-muted', text: t(data.fields_without_location === 1 ? 'wf_no_location_one' : 'wf_no_location_many', { count: data.fields_without_location }) }));
   parts.push(el('small', { class: 'farm-muted', text: rule }));
   body.replaceChildren(...parts);
 }

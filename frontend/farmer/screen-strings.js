@@ -304,3 +304,139 @@ export const WEATHER_HEADING_DRAFTS = {
 };
 
 export const SCREEN_STRINGS = { en, hi, gu, mr, te, ta, pa };
+
+// Follow-up / outbreak card sentences and the farmer-facing AI status line (drafts, same rules as above).
+const CARD_SENTENCES = {
+  en: {
+    wf_scheduled_one: '1 check is scheduled; the next one ({condition}) is {when}.', wf_scheduled_many: '{count} checks are scheduled; the next one ({condition}) is {when}.',
+    wf_due_today: 'due today', wf_due_in_one: 'due in 1 day', wf_due_in_many: 'due in {days} days',
+    wf_outcomes: 'Your recorded outcomes — {summary}', wf_followups_unavailable: 'Follow-ups unavailable: {reason}', wf_nearby_unavailable: 'Nearby reports unavailable: {reason}',
+    wf_rule: 'An alert needs {fields} or more fields within {km} km with the same condition in the last {days} days (confident or farmer-confirmed results only).',
+    wf_fields_badge: '{count} fields', wf_last_seen: 'Last seen {when}{crops}. Scout this field this week and photograph any symptoms.',
+    wf_no_location_one: '1 field has no location, so it is not checked. Add its location on the Farms page (you can use your phone\'s GPS).',
+    wf_no_location_many: '{count} fields have no location, so they are not checked. Add their location on the Farms page (you can use your phone\'s GPS).',
+    wf_outbreak_yours: '{condition} was seen on {field} and on {others} other field(s) within {km} km.', wf_outbreak_other: '{condition} was seen on {others} other field(s) within {km} km of {field}.',
+    ai_status_ready: 'AI crop check is ready.', ai_status_not_ready: 'AI crop check is not ready right now. Try again in a minute.', ai_status_checking: 'Checking the AI crop check…',
+  },
+  hi: {
+    wf_scheduled_one: '1 जाँच तय है; अगली ({condition}) {when} है।', wf_scheduled_many: '{count} जाँचें तय हैं; अगली ({condition}) {when} है।',
+    wf_due_today: 'आज', wf_due_in_one: '1 दिन में', wf_due_in_many: '{days} दिन में',
+    wf_outcomes: 'आपके दर्ज नतीजे — {summary}', wf_followups_unavailable: 'फ़ॉलो-अप अभी उपलब्ध नहीं: {reason}', wf_nearby_unavailable: 'आस-पास की रिपोर्ट अभी उपलब्ध नहीं: {reason}',
+    wf_rule: 'चेतावनी तब आती है जब {km} कि.मी. के भीतर {fields} या ज़्यादा खेतों में पिछले {days} दिनों में एक ही रोग दिखे (सिर्फ़ पक्के या किसान द्वारा पुष्टि किए नतीजे)।',
+    wf_fields_badge: '{count} खेत', wf_last_seen: 'आख़िरी बार {when}{crops} दिखा। इस हफ़्ते अपना खेत देखें और लक्षण दिखें तो फ़ोटो लें।',
+    wf_no_location_one: '1 खेत की लोकेशन नहीं है, इसलिए उसकी जाँच नहीं होती। खेत पेज पर उसकी लोकेशन जोड़ें (फ़ोन का GPS इस्तेमाल कर सकते हैं)।',
+    wf_no_location_many: '{count} खेतों की लोकेशन नहीं है, इसलिए उनकी जाँच नहीं होती। खेत पेज पर उनकी लोकेशन जोड़ें (फ़ोन का GPS इस्तेमाल कर सकते हैं)।',
+    wf_outbreak_yours: '{condition} {field} पर और {km} कि.मी. के भीतर {others} दूसरे खेतों पर दिखा।', wf_outbreak_other: '{condition} {field} से {km} कि.मी. के भीतर {others} दूसरे खेतों पर दिखा।',
+    ai_status_ready: 'AI फ़सल जाँच तैयार है।', ai_status_not_ready: 'AI फ़सल जाँच अभी तैयार नहीं है। एक मिनट बाद फिर कोशिश करें।', ai_status_checking: 'AI फ़सल जाँच देख रहे हैं…',
+  },
+  gu: {
+    wf_scheduled_one: '1 તપાસ નક્કી છે; આગલી ({condition}) {when} છે.', wf_scheduled_many: '{count} તપાસ નક્કી છે; આગલી ({condition}) {when} છે.',
+    wf_due_today: 'આજે', wf_due_in_one: '1 દિવસમાં', wf_due_in_many: '{days} દિવસમાં',
+    wf_outcomes: 'તમારા નોંધાયેલા પરિણામો — {summary}', wf_followups_unavailable: 'ફોલો-અપ હમણાં ઉપલબ્ધ નથી: {reason}', wf_nearby_unavailable: 'આસપાસના અહેવાલ હમણાં ઉપલબ્ધ નથી: {reason}',
+    wf_rule: '{km} કિ.મી.ની અંદર {fields} કે વધુ ખેતરોમાં છેલ્લા {days} દિવસમાં એક જ રોગ દેખાય ત્યારે ચેતવણી આવે છે (ફક્ત ખાતરીવાળા કે ખેડૂતે પુષ્ટિ કરેલા પરિણામ).',
+    wf_fields_badge: '{count} ખેતર', wf_last_seen: 'છેલ્લે {when}{crops} દેખાયું. આ અઠવાડિયે તમારું ખેતર તપાસો અને લક્ષણ દેખાય તો ફોટો લો.',
+    wf_no_location_one: '1 ખેતરનું સ્થાન નથી, તેથી તેની તપાસ થતી નથી. ખેતર પેજ પર તેનું સ્થાન ઉમેરો (ફોનનું GPS વાપરી શકો).',
+    wf_no_location_many: '{count} ખેતરોનું સ્થાન નથી, તેથી તેમની તપાસ થતી નથી. ખેતર પેજ પર સ્થાન ઉમેરો (ફોનનું GPS વાપરી શકો).',
+    wf_outbreak_yours: '{condition} {field} પર અને {km} કિ.મી.માં {others} બીજા ખેતરો પર દેખાયો.', wf_outbreak_other: '{condition} {field}થી {km} કિ.મી.માં {others} બીજા ખેતરો પર દેખાયો.',
+    ai_status_ready: 'AI પાક તપાસ તૈયાર છે.', ai_status_not_ready: 'AI પાક તપાસ હમણાં તૈયાર નથી. એક મિનિટ પછી ફરી પ્રયત્ન કરો.', ai_status_checking: 'AI પાક તપાસ ચકાસી રહ્યા છીએ…',
+  },
+  mr: {
+    wf_scheduled_one: '1 तपासणी ठरली आहे; पुढची ({condition}) {when} आहे.', wf_scheduled_many: '{count} तपासण्या ठरल्या आहेत; पुढची ({condition}) {when} आहे.',
+    wf_due_today: 'आज', wf_due_in_one: '1 दिवसात', wf_due_in_many: '{days} दिवसांत',
+    wf_outcomes: 'तुमचे नोंदवलेले निकाल — {summary}', wf_followups_unavailable: 'फॉलो-अप सध्या उपलब्ध नाहीत: {reason}', wf_nearby_unavailable: 'जवळपासचे अहवाल सध्या उपलब्ध नाहीत: {reason}',
+    wf_rule: '{km} कि.मी.च्या आत {fields} किंवा जास्त शेतांमध्ये मागील {days} दिवसांत एकच रोग दिसल्यास इशारा येतो (फक्त खात्रीचे किंवा शेतकऱ्याने पुष्टी केलेले निकाल).',
+    wf_fields_badge: '{count} शेते', wf_last_seen: 'शेवटचे {when}{crops} दिसले. या आठवड्यात तुमचे शेत पाहा आणि लक्षणे दिसल्यास फोटो घ्या.',
+    wf_no_location_one: '1 शेताचे ठिकाण नाही, त्यामुळे त्याची तपासणी होत नाही. शेत पानावर ठिकाण जोडा (फोनचा GPS वापरू शकता).',
+    wf_no_location_many: '{count} शेतांचे ठिकाण नाही, त्यामुळे त्यांची तपासणी होत नाही. शेत पानावर ठिकाण जोडा (फोनचा GPS वापरू शकता).',
+    wf_outbreak_yours: '{condition} {field} वर आणि {km} कि.मी.च्या आत {others} इतर शेतांवर दिसला.', wf_outbreak_other: '{condition} {field} पासून {km} कि.मी.च्या आत {others} इतर शेतांवर दिसला.',
+    ai_status_ready: 'AI पीक तपासणी तयार आहे.', ai_status_not_ready: 'AI पीक तपासणी सध्या तयार नाही. एका मिनिटाने पुन्हा प्रयत्न करा.', ai_status_checking: 'AI पीक तपासणी तपासत आहोत…',
+  },
+  te: {
+    wf_scheduled_one: '1 తనిఖీ నిర్ణయించబడింది; తదుపరిది ({condition}) {when}.', wf_scheduled_many: '{count} తనిఖీలు నిర్ణయించబడ్డాయి; తదుపరిది ({condition}) {when}.',
+    wf_due_today: 'ఈరోజు', wf_due_in_one: '1 రోజులో', wf_due_in_many: '{days} రోజుల్లో',
+    wf_outcomes: 'మీరు నమోదు చేసిన ఫలితాలు — {summary}', wf_followups_unavailable: 'ఫాలో-అప్‌లు ఇప్పుడు అందుబాటులో లేవు: {reason}', wf_nearby_unavailable: 'సమీప నివేదికలు ఇప్పుడు అందుబాటులో లేవు: {reason}',
+    wf_rule: '{km} కి.మీ. లోపల {fields} లేదా ఎక్కువ పొలాల్లో గత {days} రోజుల్లో ఒకే వ్యాధి కనిపిస్తే హెచ్చరిక వస్తుంది (ఖచ్చితమైన లేదా రైతు నిర్ధారించిన ఫలితాలు మాత్రమే).',
+    wf_fields_badge: '{count} పొలాలు', wf_last_seen: 'చివరిసారి {when}{crops} కనిపించింది. ఈ వారం మీ పొలాన్ని చూసి లక్షణాలు కనిపిస్తే ఫోటో తీయండి.',
+    wf_no_location_one: '1 పొలానికి స్థానం లేదు, కాబట్టి దాన్ని తనిఖీ చేయడం లేదు. పొలాల పేజీలో స్థానం జోడించండి (ఫోన్ GPS వాడవచ్చు).',
+    wf_no_location_many: '{count} పొలాలకు స్థానం లేదు, కాబట్టి వాటిని తనిఖీ చేయడం లేదు. పొలాల పేజీలో స్థానం జోడించండి (ఫోన్ GPS వాడవచ్చు).',
+    wf_outbreak_yours: '{condition} {field} పై మరియు {km} కి.మీ. లోపల {others} ఇతర పొలాల్లో కనిపించింది.', wf_outbreak_other: '{condition} {field} నుండి {km} కి.మీ. లోపల {others} ఇతర పొలాల్లో కనిపించింది.',
+    ai_status_ready: 'AI పంట తనిఖీ సిద్ధంగా ఉంది.', ai_status_not_ready: 'AI పంట తనిఖీ ఇప్పుడు సిద్ధంగా లేదు. ఒక నిమిషం తర్వాత మళ్లీ ప్రయత్నించండి.', ai_status_checking: 'AI పంట తనిఖీని చూస్తున్నాం…',
+  },
+  ta: {
+    wf_scheduled_one: '1 சோதனை திட்டமிடப்பட்டுள்ளது; அடுத்தது ({condition}) {when}.', wf_scheduled_many: '{count} சோதனைகள் திட்டமிடப்பட்டுள்ளன; அடுத்தது ({condition}) {when}.',
+    wf_due_today: 'இன்று', wf_due_in_one: '1 நாளில்', wf_due_in_many: '{days} நாட்களில்',
+    wf_outcomes: 'நீங்கள் பதிவு செய்த முடிவுகள் — {summary}', wf_followups_unavailable: 'பின்தொடர்வுகள் இப்போது கிடைக்கவில்லை: {reason}', wf_nearby_unavailable: 'அருகிலுள்ள அறிக்கைகள் இப்போது கிடைக்கவில்லை: {reason}',
+    wf_rule: '{km} கி.மீ.க்குள் {fields} அல்லது அதற்கு மேற்பட்ட வயல்களில் கடந்த {days} நாட்களில் ஒரே நோய் தெரிந்தால் எச்சரிக்கை வரும் (உறுதியான அல்லது விவசாயி உறுதிசெய்த முடிவுகள் மட்டும்).',
+    wf_fields_badge: '{count} வயல்கள்', wf_last_seen: 'கடைசியாக {when}{crops} தெரிந்தது. இந்த வாரம் உங்கள் வயலைப் பார்த்து அறிகுறிகள் தெரிந்தால் புகைப்படம் எடுங்கள்.',
+    wf_no_location_one: '1 வயலுக்கு இடம் இல்லை, அதனால் அது சோதிக்கப்படவில்லை. வயல்கள் பக்கத்தில் இடத்தைச் சேர்க்கவும் (போன் GPS பயன்படுத்தலாம்).',
+    wf_no_location_many: '{count} வயல்களுக்கு இடம் இல்லை, அதனால் அவை சோதிக்கப்படவில்லை. வயல்கள் பக்கத்தில் இடத்தைச் சேர்க்கவும் (போன் GPS பயன்படுத்தலாம்).',
+    wf_outbreak_yours: '{condition} {field} இலும் {km} கி.மீ.க்குள் {others} மற்ற வயல்களிலும் தெரிந்தது.', wf_outbreak_other: '{condition} {field} இலிருந்து {km} கி.மீ.க்குள் {others} மற்ற வயல்களில் தெரிந்தது.',
+    ai_status_ready: 'AI பயிர் சோதனை தயார்.', ai_status_not_ready: 'AI பயிர் சோதனை இப்போது தயாராக இல்லை. ஒரு நிமிடம் கழித்து மீண்டும் முயலவும்.', ai_status_checking: 'AI பயிர் சோதனையைப் பார்க்கிறோம்…',
+  },
+  pa: {
+    wf_scheduled_one: '1 ਜਾਂਚ ਤੈਅ ਹੈ; ਅਗਲੀ ({condition}) {when} ਹੈ।', wf_scheduled_many: '{count} ਜਾਂਚਾਂ ਤੈਅ ਹਨ; ਅਗਲੀ ({condition}) {when} ਹੈ।',
+    wf_due_today: 'ਅੱਜ', wf_due_in_one: '1 ਦਿਨ ਵਿੱਚ', wf_due_in_many: '{days} ਦਿਨਾਂ ਵਿੱਚ',
+    wf_outcomes: 'ਤੁਹਾਡੇ ਦਰਜ ਨਤੀਜੇ — {summary}', wf_followups_unavailable: 'ਫਾਲੋ-ਅੱਪ ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ: {reason}', wf_nearby_unavailable: 'ਨੇੜਲੀਆਂ ਰਿਪੋਰਟਾਂ ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ: {reason}',
+    wf_rule: '{km} ਕਿ.ਮੀ. ਅੰਦਰ {fields} ਜਾਂ ਵੱਧ ਖੇਤਾਂ ਵਿੱਚ ਪਿਛਲੇ {days} ਦਿਨਾਂ ਵਿੱਚ ਇੱਕੋ ਰੋਗ ਦਿਸੇ ਤਾਂ ਚੇਤਾਵਨੀ ਆਉਂਦੀ ਹੈ (ਸਿਰਫ਼ ਪੱਕੇ ਜਾਂ ਕਿਸਾਨ ਵੱਲੋਂ ਪੁਸ਼ਟੀ ਕੀਤੇ ਨਤੀਜੇ)।',
+    wf_fields_badge: '{count} ਖੇਤ', wf_last_seen: 'ਆਖ਼ਰੀ ਵਾਰ {when}{crops} ਦਿਸਿਆ। ਇਸ ਹਫ਼ਤੇ ਆਪਣਾ ਖੇਤ ਦੇਖੋ ਅਤੇ ਲੱਛਣ ਦਿਸਣ ਤਾਂ ਫ਼ੋਟੋ ਲਓ।',
+    wf_no_location_one: '1 ਖੇਤ ਦੀ ਲੋਕੇਸ਼ਨ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਉਸਦੀ ਜਾਂਚ ਨਹੀਂ ਹੁੰਦੀ। ਖੇਤ ਪੰਨੇ ਤੇ ਲੋਕੇਸ਼ਨ ਜੋੜੋ (ਫ਼ੋਨ ਦਾ GPS ਵਰਤ ਸਕਦੇ ਹੋ)।',
+    wf_no_location_many: '{count} ਖੇਤਾਂ ਦੀ ਲੋਕੇਸ਼ਨ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਉਹਨਾਂ ਦੀ ਜਾਂਚ ਨਹੀਂ ਹੁੰਦੀ। ਖੇਤ ਪੰਨੇ ਤੇ ਲੋਕੇਸ਼ਨ ਜੋੜੋ (ਫ਼ੋਨ ਦਾ GPS ਵਰਤ ਸਕਦੇ ਹੋ)।',
+    wf_outbreak_yours: '{condition} {field} ਤੇ ਅਤੇ {km} ਕਿ.ਮੀ. ਅੰਦਰ {others} ਹੋਰ ਖੇਤਾਂ ਤੇ ਦਿਸਿਆ।', wf_outbreak_other: '{condition} {field} ਤੋਂ {km} ਕਿ.ਮੀ. ਅੰਦਰ {others} ਹੋਰ ਖੇਤਾਂ ਤੇ ਦਿਸਿਆ।',
+    ai_status_ready: 'AI ਫ਼ਸਲ ਜਾਂਚ ਤਿਆਰ ਹੈ।', ai_status_not_ready: 'AI ਫ਼ਸਲ ਜਾਂਚ ਹੁਣ ਤਿਆਰ ਨਹੀਂ। ਇੱਕ ਮਿੰਟ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।', ai_status_checking: 'AI ਫ਼ਸਲ ਜਾਂਚ ਦੇਖ ਰਹੇ ਹਾਂ…',
+  },
+};
+for (const [code, extra] of Object.entries(CARD_SENTENCES)) Object.assign(SCREEN_STRINGS[code], extra);
+
+// Printable report (farmer/report.js). Other languages fall back to English.
+const REPORT_STRINGS = {
+  en: {
+    rp_title: 'AgriGuardian farm report', rp_generated: 'Prepared on', rp_farms: 'Farms and fields', rp_checks: 'Crop photo checks',
+    rp_none: 'Nothing recorded yet.', rp_no_fields: 'No fields yet.', rp_no_field: 'Field not linked', rp_not_finished: 'Check not finished',
+    rp_acres: 'acres', rp_col_date: 'Date', rp_col_field: 'Farm · field', rp_col_crop: 'Crop', rp_col_result: 'Result', rp_col_sureness: 'How sure',
+    rp_disclaimer: 'Each result is an AI observation, not a diagnosis. Confirm with your KVK or agriculture officer before spending on treatment.',
+    rp_print: '🖨️ Print / Save as PDF', rp_print_help: 'Opens your browser\'s print window. Choose "Save as PDF" to keep a copy or share it.',
+  },
+  hi: {
+    rp_title: 'AgriGuardian खेत रिपोर्ट', rp_generated: 'तैयार की गई', rp_farms: 'खेत और प्लॉट', rp_checks: 'फ़सल फ़ोटो जाँच',
+    rp_none: 'अभी कुछ दर्ज नहीं है।', rp_no_fields: 'अभी कोई प्लॉट नहीं।', rp_no_field: 'प्लॉट जुड़ा नहीं', rp_not_finished: 'जाँच पूरी नहीं हुई',
+    rp_acres: 'एकड़', rp_col_date: 'तारीख़', rp_col_field: 'खेत · प्लॉट', rp_col_crop: 'फ़सल', rp_col_result: 'नतीजा', rp_col_sureness: 'कितना पक्का',
+    rp_disclaimer: 'हर नतीजा AI का अवलोकन है, निदान नहीं। उपचार पर पैसा खर्च करने से पहले अपने KVK या कृषि अधिकारी से पक्का करें।',
+    rp_print: '🖨️ प्रिंट करें / PDF सहेजें', rp_print_help: 'ब्राउज़र की प्रिंट विंडो खुलेगी। कॉपी रखने या भेजने के लिए "Save as PDF" चुनें।',
+  },
+  gu: {
+    rp_title: 'AgriGuardian ખેતર અહેવાલ', rp_generated: 'તૈયાર કર્યો', rp_farms: 'ખેતર અને પ્લોટ', rp_checks: 'પાક ફોટો તપાસ',
+    rp_none: 'હજી કંઈ નોંધાયું નથી.', rp_no_fields: 'હજી કોઈ પ્લોટ નથી.', rp_no_field: 'પ્લોટ જોડાયેલ નથી', rp_not_finished: 'તપાસ પૂરી થઈ નથી',
+    rp_acres: 'એકર', rp_col_date: 'તારીખ', rp_col_field: 'ખેતર · પ્લોટ', rp_col_crop: 'પાક', rp_col_result: 'પરિણામ', rp_col_sureness: 'કેટલી ખાતરી',
+    rp_disclaimer: 'દરેક પરિણામ AI નું અવલોકન છે, નિદાન નથી. સારવાર પર ખર્ચ કરતાં પહેલાં તમારા KVK કે ખેતી અધિકારી સાથે ખાતરી કરો.',
+    rp_print: '🖨️ છાપો / PDF સાચવો', rp_print_help: 'બ્રાઉઝરની પ્રિન્ટ વિન્ડો ખુલશે. નકલ રાખવા કે મોકલવા "Save as PDF" પસંદ કરો.',
+  },
+  mr: {
+    rp_title: 'AgriGuardian शेत अहवाल', rp_generated: 'तयार केला', rp_farms: 'शेत आणि प्लॉट', rp_checks: 'पीक फोटो तपासणी',
+    rp_none: 'अजून काही नोंदवलेले नाही.', rp_no_fields: 'अजून प्लॉट नाही.', rp_no_field: 'प्लॉट जोडलेला नाही', rp_not_finished: 'तपासणी पूर्ण झाली नाही',
+    rp_acres: 'एकर', rp_col_date: 'तारीख', rp_col_field: 'शेत · प्लॉट', rp_col_crop: 'पीक', rp_col_result: 'निकाल', rp_col_sureness: 'किती खात्री',
+    rp_disclaimer: 'प्रत्येक निकाल हे AI चे निरीक्षण आहे, निदान नाही. उपचारावर खर्च करण्यापूर्वी तुमच्या KVK किंवा कृषी अधिकाऱ्याकडून खात्री करा.',
+    rp_print: '🖨️ छापा / PDF जतन करा', rp_print_help: 'ब्राउझरची प्रिंट विंडो उघडेल. प्रत ठेवण्यासाठी किंवा पाठवण्यासाठी "Save as PDF" निवडा.',
+  },
+  te: {
+    rp_title: 'AgriGuardian పొలం నివేదిక', rp_generated: 'తయారు చేసిన తేదీ', rp_farms: 'పొలాలు మరియు ప్లాట్లు', rp_checks: 'పంట ఫోటో తనిఖీలు',
+    rp_none: 'ఇంకా ఏమీ నమోదు కాలేదు.', rp_no_fields: 'ఇంకా ప్లాట్లు లేవు.', rp_no_field: 'ప్లాట్ జోడించలేదు', rp_not_finished: 'తనిఖీ పూర్తి కాలేదు',
+    rp_acres: 'ఎకరాలు', rp_col_date: 'తేదీ', rp_col_field: 'పొలం · ప్లాట్', rp_col_crop: 'పంట', rp_col_result: 'ఫలితం', rp_col_sureness: 'ఎంత ఖచ్చితం',
+    rp_disclaimer: 'ప్రతి ఫలితం AI పరిశీలన మాత్రమే, నిర్ధారణ కాదు. చికిత్సకు ఖర్చు చేసే ముందు మీ KVK లేదా వ్యవసాయ అధికారితో నిర్ధారించుకోండి.',
+    rp_print: '🖨️ ప్రింట్ / PDF సేవ్', rp_print_help: 'బ్రౌజర్ ప్రింట్ విండో తెరుచుకుంటుంది. కాపీ ఉంచడానికి లేదా పంపడానికి "Save as PDF" ఎంచుకోండి.',
+  },
+  ta: {
+    rp_title: 'AgriGuardian பண்ணை அறிக்கை', rp_generated: 'தயாரித்த தேதி', rp_farms: 'பண்ணைகள் மற்றும் வயல்கள்', rp_checks: 'பயிர் புகைப்படச் சோதனைகள்',
+    rp_none: 'இன்னும் எதுவும் பதிவாகவில்லை.', rp_no_fields: 'இன்னும் வயல்கள் இல்லை.', rp_no_field: 'வயல் இணைக்கப்படவில்லை', rp_not_finished: 'சோதனை முடியவில்லை',
+    rp_acres: 'ஏக்கர்', rp_col_date: 'தேதி', rp_col_field: 'பண்ணை · வயல்', rp_col_crop: 'பயிர்', rp_col_result: 'முடிவு', rp_col_sureness: 'எவ்வளவு உறுதி',
+    rp_disclaimer: 'ஒவ்வொரு முடிவும் AI கவனிப்பு மட்டுமே, நோயறிதல் அல்ல. சிகிச்சைக்கு செலவிடும் முன் உங்கள் KVK அல்லது வேளாண் அலுவலரிடம் உறுதிசெய்யுங்கள்.',
+    rp_print: '🖨️ அச்சிடு / PDF சேமி', rp_print_help: 'உலாவியின் அச்சு சாளரம் திறக்கும். நகல் வைக்க அல்லது அனுப்ப "Save as PDF" தேர்வுசெய்யுங்கள்.',
+  },
+  pa: {
+    rp_title: 'AgriGuardian ਖੇਤ ਰਿਪੋਰਟ', rp_generated: 'ਤਿਆਰ ਕੀਤੀ', rp_farms: 'ਖੇਤ ਅਤੇ ਪਲਾਟ', rp_checks: 'ਫ਼ਸਲ ਫ਼ੋਟੋ ਜਾਂਚ',
+    rp_none: 'ਹਾਲੇ ਕੁਝ ਦਰਜ ਨਹੀਂ।', rp_no_fields: 'ਹਾਲੇ ਕੋਈ ਪਲਾਟ ਨਹੀਂ।', rp_no_field: 'ਪਲਾਟ ਜੁੜਿਆ ਨਹੀਂ', rp_not_finished: 'ਜਾਂਚ ਪੂਰੀ ਨਹੀਂ ਹੋਈ',
+    rp_acres: 'ਏਕੜ', rp_col_date: 'ਤਾਰੀਖ਼', rp_col_field: 'ਖੇਤ · ਪਲਾਟ', rp_col_crop: 'ਫ਼ਸਲ', rp_col_result: 'ਨਤੀਜਾ', rp_col_sureness: 'ਕਿੰਨਾ ਪੱਕਾ',
+    rp_disclaimer: 'ਹਰ ਨਤੀਜਾ AI ਦਾ ਨਿਰੀਖਣ ਹੈ, ਨਿਦਾਨ ਨਹੀਂ। ਇਲਾਜ ਤੇ ਖ਼ਰਚ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੇ KVK ਜਾਂ ਖੇਤੀ ਅਧਿਕਾਰੀ ਤੋਂ ਪੱਕਾ ਕਰੋ।',
+    rp_print: '🖨️ ਪ੍ਰਿੰਟ / PDF ਸੇਵ', rp_print_help: 'ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਪ੍ਰਿੰਟ ਵਿੰਡੋ ਖੁੱਲ੍ਹੇਗੀ। ਕਾਪੀ ਰੱਖਣ ਜਾਂ ਭੇਜਣ ਲਈ "Save as PDF" ਚੁਣੋ।',
+  },
+};
+for (const [code, extra] of Object.entries(REPORT_STRINGS)) Object.assign(SCREEN_STRINGS[code], extra);

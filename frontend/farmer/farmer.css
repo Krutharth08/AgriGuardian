@@ -35,3 +35,18 @@
   .farmer-result-title{font-size:19px}
   .farmer-actions{grid-template-columns:1fr}
 }
+
+/* Printable farm report (farmer/report.js) — only visible while printing */
+.print-report { display: none; }
+@media print {
+  body.printing-report > *:not(#printReport) { display: none !important; }
+  body.printing-report #printReport { display: block; color: #000; font: 11pt/1.4 system-ui, sans-serif; padding: 0; }
+  #printReport h1 { font-size: 18pt; margin: 0 0 4px; }
+  #printReport h2 { font-size: 13pt; margin: 14px 0 6px; border-bottom: 1px solid #999; }
+  #printReport h3 { font-size: 11.5pt; margin: 8px 0 2px; }
+  #printReport .print-muted { color: #444; margin: 0 0 4px; }
+  #printReport .print-table { width: 100%; border-collapse: collapse; }
+  #printReport .print-table th, #printReport .print-table td { border: 1px solid #999; padding: 4px 6px; text-align: left; vertical-align: top; }
+  #printReport .print-table tr { break-inside: avoid; }
+  #printReport .print-note { margin-top: 12px; font-style: italic; }
+}

@@ -2,6 +2,7 @@ import { ApiClient, SIGNED_OUT_EVENT, summarizeReadiness } from './api.js?v=gps1
 import { languages, translations } from './i18n.js';
 import { DRONE_ROUTE_LABELS, setupDrone, showDroneRoute } from './drone/index.js';
 import { farmerResultCard, ft } from './farmer/result.js';
+import { renderPrintableReport, reportModel } from './farmer/report.js';
 import { aiNote, isCalibratedModel, renderHistory, renderOverview } from './farmer/screens.js';
 import { WORKFLOW_ROUTE_LABELS, decorateWorkflowNotification, setupWorkflows, showWorkflowRoute, workflowCardsSlot } from './workflows/index.js';
 import { boundaryWalker, useMyLocationButton } from './farm/gps.js';
@@ -400,7 +401,18 @@ function renderReports(records, analysesResult) {
     const anchor = document.createElement('a'); anchor.href = url; anchor.download = `agriguardian-report-${new Date().toISOString().slice(0, 10)}.json`; anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 0);
   });
-  panel.append(download); section.append(panel);
+  const print = makeButton(ft('rp_print'), 'button button-secondary');
+  print.addEventListener('click', () => {
+    const language = document.documentElement.lang || 'en';
+    let holder = document.querySelector('#printReport');
+    if (!holder) { holder = document.createElement('section'); holder.id = 'printReport'; holder.className = 'print-report'; document.body.append(holder); }
+    renderPrintableReport(holder, reportModel(records, analysesOk ? analysesResult.value : [], { language }), language);
+    document.body.classList.add('printing-report');
+    const done = () => { document.body.classList.remove('printing-report'); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    window.print();
+  });
+  panel.append(download, print, makeNode('p', ft('rp_print_help'), 'farm-muted')); section.append(panel);
 }
 
 function renderRiskAndRecommendations(records, recommendationsResult, risks) {
@@ -1162,7 +1174,8 @@ async function checkReadiness() {
   const pill = document.querySelector('#connectionStatus');
   const pillText = document.querySelector('#connectionStatusText');
   const set = (state, label, detail) => {
-    if (text) text.textContent = detail;
+    // Farmers see one plain sentence in their language; the technical detail stays in the tooltip.
+    if (text) { text.textContent = ft(state === 'ready' ? 'ai_status_ready' : state === 'checking' ? 'ai_status_checking' : 'ai_status_not_ready'); text.title = detail; }
     if (pill) { pill.hidden = false; pill.dataset.state = state; pill.title = detail; }
     if (pillText) pillText.textContent = label;
     setStatusDot(pill?.querySelector('i'), state);

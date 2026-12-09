@@ -74,9 +74,13 @@ export function groupByCrop(items) {
 }
 
 /** One-line description of an outbreak alert. Other farms are only ever a count and a distance band. */
-export function outbreakText(alert) {
+export function outbreakText(alert, translate = null, name = value => value) {
   if (!alert) return '';
   const others = alert.includes_your_field ? alert.fields_affected - 1 : alert.fields_affected;
+  if (translate) {
+    return translate(alert.includes_your_field ? 'wf_outbreak_yours' : 'wf_outbreak_other',
+      { condition: name(alert.condition), field: alert.field_name, others, km: alert.within_km });
+  }
   const where = `within ${alert.within_km} km of ${alert.field_name}`;
   const fields = `${others} other ${others === 1 ? 'field' : 'fields'}`;
   return alert.includes_your_field

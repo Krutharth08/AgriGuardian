@@ -3,7 +3,7 @@
 'use strict';
 
 // Bumped with each frontend release so browsers install the updated worker (no caches are kept).
-const SW_VERSION = '2026-12-09-qa';
+const SW_VERSION = '2026-12-09-gps';
 
 const ROUTE = /^\/?#[A-Za-z0-9/_-]{0,200}$/;
 

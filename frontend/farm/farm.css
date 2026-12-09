@@ -93,3 +93,14 @@
   .farm-range td{border:0}
   .farm-range td::before{content:attr(data-label);display:block;font-size:10px;color:var(--muted);font-weight:400}
 }
+
+/* Phone GPS: "use my location" and walk-the-boundary (farm/gps.js) */
+.gps-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; }
+.gps-button { min-height: 44px; }
+.gps-status { color: var(--muted, #5b6b5f); }
+.gps-point { display: block; font-variant-numeric: tabular-nums; color: var(--muted, #5b6b5f); }
+.gps-walker { border: 1px solid var(--line, #d9e2da); border-radius: 12px; padding: 12px; margin: 8px 0; }
+.gps-walker legend { font-weight: 600; padding: 0 6px; }
+.gps-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.gps-summary { font-weight: 600; margin: 6px 0; }
+.gps-map { height: 220px; border-radius: 10px; margin-top: 8px; }

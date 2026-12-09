@@ -1,9 +1,10 @@
-import { ApiClient, SIGNED_OUT_EVENT, summarizeReadiness } from './api.js?v=qa1209';
+import { ApiClient, SIGNED_OUT_EVENT, summarizeReadiness } from './api.js?v=gps1209';
 import { languages, translations } from './i18n.js';
 import { DRONE_ROUTE_LABELS, setupDrone, showDroneRoute } from './drone/index.js';
 import { farmerResultCard, ft } from './farmer/result.js';
 import { aiNote, isCalibratedModel, renderHistory, renderOverview } from './farmer/screens.js';
 import { WORKFLOW_ROUTE_LABELS, decorateWorkflowNotification, setupWorkflows, showWorkflowRoute, workflowCardsSlot } from './workflows/index.js';
+import { boundaryWalker, useMyLocationButton } from './farm/gps.js';
 import { FARM_ROUTE_LABELS, createCropCycleForm, cropCycleLink, decorateNotification, fieldWeatherSlot, setFarmRecords, setupFarm, showFarmRoute, weatherCardSlot, weatherSettingsSlot } from './farm/index.js';
 
 const api = new ApiClient();
@@ -588,7 +589,13 @@ function renderFarmManagement(records, profile, cropsResult) {
       const soilLabel = makeNode('label', 'Soil type'); const soilInput = document.createElement('input'); soilInput.name = 'soil_type'; soilInput.maxLength = 150; soilLabel.append(soilInput);
       const boundaryLabel = makeNode('label', 'Field boundary coordinates (longitude, latitude per line)'); const boundaryInput = document.createElement('textarea'); boundaryInput.name = 'boundary_points'; boundaryInput.rows = 3; boundaryInput.placeholder = 'One "longitude, latitude" pair per line, at least three points'; boundaryLabel.append(boundaryInput);
       boundaryInput.addEventListener('input', () => { areaInput.required = !boundaryInput.value.trim(); });
-      fieldForm.append(nameLabel, areaLabel, soilLabel, boundaryLabel);
+      // Farmers who don't know their coordinates: take the phone's position (field point) or walk the corners.
+      const latInput = document.createElement('input'); latInput.type = 'hidden'; latInput.name = 'latitude';
+      const lonInput = document.createElement('input'); lonInput.type = 'hidden'; lonInput.name = 'longitude';
+      const pointText = makeNode('small', '', 'gps-point');
+      const locateField = useMyLocationButton(point => { latInput.value = point.lat; lonInput.value = point.lon; pointText.textContent = `${point.lat}, ${point.lon}`; });
+      const walker = boundaryWalker(({ text }) => { boundaryInput.value = text; boundaryInput.dispatchEvent(new Event('input')); });
+      fieldForm.append(nameLabel, areaLabel, soilLabel, locateField, pointText, latInput, lonInput, walker, boundaryLabel);
       const saveField = makeNode('button', 'Save field', 'button button-primary'); saveField.type = 'submit'; fieldForm.append(saveField);
       const fieldMessage = makeNode('p', '', 'form-message'); fieldForm.append(fieldMessage);
       addField.addEventListener('click', () => { fieldForm.hidden = !fieldForm.hidden; });
@@ -598,6 +605,8 @@ function renderFarmManagement(records, profile, cropsResult) {
         const coordinateText = values.boundary_points.trim(); delete values.boundary_points;
         values.name = values.name.trim();
         values.soil_type = values.soil_type?.trim() || null;
+        if (values.latitude && values.longitude) { values.latitude = Number(values.latitude); values.longitude = Number(values.longitude); }
+        else { delete values.latitude; delete values.longitude; }
         if (coordinateText) {
           const parsed = parseBoundary(coordinateText);
           if (parsed.error) { fieldMessage.textContent = parsed.error; return; }

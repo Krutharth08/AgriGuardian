@@ -3,6 +3,19 @@
 // Placeholders use {name}. Hindi covers headings, buttons and alert names; the rest falls back to English.
 
 export const farmEnglish = {
+  // phone GPS (field location and walk-the-boundary)
+  gps_use_my_location: '📍 Use my phone\'s location', gps_finding: 'Finding your location… stand still in the open for a few seconds.',
+  gps_accuracy_good: 'Location found (accurate to about {metres} m).', gps_accuracy_fair: 'Location found (accurate to about {metres} m). Wait a moment and try again for a better fix.',
+  gps_accuracy_poor: 'Location is rough (about {metres} m). Move to open sky, away from trees and walls, and try again.', gps_accuracy_unknown: 'Location found.',
+  gps_error_denied: 'Location permission was refused. Allow location for this site in your browser settings, or type the coordinates.',
+  gps_error_unavailable: 'Your phone could not find its location. Turn on GPS/location and try again outdoors.',
+  gps_error_timeout: 'Finding your location took too long. Try again in the open.', gps_error_unknown: 'This browser cannot read the phone\'s location. Type the coordinates instead.',
+  gps_walk_title: '🚶 Walk the field boundary with your phone', gps_walk_help: 'Don\'t know the coordinates? Stand at one corner of the field and tap "Add this corner". Walk to the next corner and tap again, going around the whole field. At least 3 corners. Your position is read only when you tap.',
+  gps_add_corner: '📍 Add this corner', gps_undo: 'Undo last corner', gps_clear: 'Start again',
+  gps_corner_added: 'Corner {number} added.', gps_same_corner: 'That is the same spot as the last corner — walk to the next corner first.',
+  gps_walk_empty: 'No corners yet.', gps_walk_need_more: '{count} corner(s) added — add at least 3.',
+  gps_walk_area: '{count} corners · about {area} ha ({acres} acres). The boundary below is filled in — tap "Save field".',
+  gps_walk_poor_warning: 'Some corners were rough (over 30 m) — check the shape on the map or redo those corners.',
   navTreatmentReview: 'Treatment review',
   weather_rest_of_today: 'Rest of today', weather_no_gusts: 'Wind gust forecasts are not available from this source for these days.',
   navCropCycle: 'Crop record', navWeatherAlerts: 'Weather alerts',
@@ -93,6 +106,18 @@ export const farmEnglish = {
 
 // Hindi for headings, buttons and alert names; everything else falls back to English.
 export const farmHindi = {
+  gps_use_my_location: '📍 मेरे फ़ोन की लोकेशन लें', gps_finding: 'आपकी लोकेशन ढूँढ रहे हैं… खुले में कुछ सेकंड खड़े रहें।',
+  gps_accuracy_good: 'लोकेशन मिल गई (लगभग {metres} मी. सटीक)।', gps_accuracy_fair: 'लोकेशन मिल गई (लगभग {metres} मी. सटीक)। बेहतर सटीकता के लिए थोड़ा रुककर फिर कोशिश करें।',
+  gps_accuracy_poor: 'लोकेशन अंदाज़न है (लगभग {metres} मी.)। पेड़ों और दीवारों से दूर खुले आसमान में जाकर फिर कोशिश करें।', gps_accuracy_unknown: 'लोकेशन मिल गई।',
+  gps_error_denied: 'लोकेशन की अनुमति नहीं मिली। ब्राउज़र सेटिंग में इस साइट को लोकेशन की अनुमति दें, या निर्देशांक टाइप करें।',
+  gps_error_unavailable: 'फ़ोन अपनी लोकेशन नहीं ढूँढ पाया। GPS/लोकेशन चालू करें और बाहर जाकर फिर कोशिश करें।',
+  gps_error_timeout: 'लोकेशन ढूँढने में बहुत समय लगा। खुले में फिर कोशिश करें।', gps_error_unknown: 'यह ब्राउज़र फ़ोन की लोकेशन नहीं पढ़ सकता। निर्देशांक टाइप करें।',
+  gps_walk_title: '🚶 फ़ोन के साथ खेत की सीमा पर चलें', gps_walk_help: 'निर्देशांक नहीं पता? खेत के एक कोने पर खड़े होकर "यह कोना जोड़ें" दबाएँ। अगले कोने तक चलकर फिर दबाएँ, पूरे खेत के चारों ओर। कम से कम 3 कोने। लोकेशन सिर्फ़ बटन दबाने पर ली जाती है।',
+  gps_add_corner: '📍 यह कोना जोड़ें', gps_undo: 'पिछला कोना हटाएँ', gps_clear: 'फिर से शुरू करें',
+  gps_corner_added: 'कोना {number} जोड़ा गया।', gps_same_corner: 'यह पिछले कोने वाली ही जगह है — पहले अगले कोने तक चलें।',
+  gps_walk_empty: 'अभी कोई कोना नहीं।', gps_walk_need_more: '{count} कोना जोड़ा गया — कम से कम 3 जोड़ें।',
+  gps_walk_area: '{count} कोने · लगभग {area} हेक्टेयर ({acres} एकड़)। नीचे सीमा भर दी गई है — "खेत सहेजें" दबाएँ।',
+  gps_walk_poor_warning: 'कुछ कोने अंदाज़न थे (30 मी. से ज़्यादा) — नक्शे पर आकार देखें या वे कोने दोबारा लें।',
   navCropCycle: 'फसल रिकॉर्ड', navWeatherAlerts: 'मौसम चेतावनियाँ', weather_alerts_page: 'मौसम चेतावनियाँ', weather_open_page: 'सभी मौसम चेतावनियाँ', weather_history_title: 'हाल की चेतावनियाँ',
   weather_title: 'मौसम और चेतावनियाँ', weather_alerts_title: 'सक्रिय चेतावनियाँ', weather_settings_title: 'मौसम चेतावनी सेटिंग', weather_show_all: 'सभी खेत दिखाएँ',
   weather_day: 'दिन', weather_rain: 'बारिश', weather_temp: 'अधिकतम / न्यूनतम', weather_gust: 'हवा के झोंके', weather_today: 'आज',

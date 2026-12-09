@@ -1,6 +1,7 @@
 // Weather card (overview), weather alerts page (#weather-alerts) and the alert on/off setting.
 // Server text (alert rule, advice, field names) is only ever set with textContent via el().
 import { alertCodeKey, alertValueText, forecastView, formatMeasure, istToday, severityKey, sortAlerts, topSeverity, validateFieldPoint, weatherCodeInfo } from './logic.js';
+import { useMyLocationButton } from './gps.js';
 import { button, el, formatDateTime, inputField, lang, loading, message, pageHead, panel, readForm, showErrors, sourceLink, t } from '../drone/dom.js';
 
 const OVERVIEW_FIELD_LIMIT = 3;
@@ -79,7 +80,9 @@ function fieldPointForm(ctx, fieldId, onSaved) {
   const lon = inputField(t('field_longitude'), { type: 'number', name: 'longitude', min: -180, max: 180, step: 'any', inputmode: 'decimal', required: true });
   const save = el('button', { class: 'button button-primary', text: t('weather_location_save'), attrs: { type: 'submit' } });
   const status = el('div', { class: 'drone-wide', attrs: { 'aria-live': 'polite' } });
-  form.append(el('b', { class: 'drone-wide', text: t('weather_set_location') }), el('p', { class: 'drone-hint drone-wide', text: t('weather_set_location_help') }), lat.wrapper, lon.wrapper, save, status);
+  const locate = useMyLocationButton(point => { lat.input.value = point.lat; lon.input.value = point.lon; });
+  locate.classList.add('drone-wide');
+  form.append(el('b', { class: 'drone-wide', text: t('weather_set_location') }), el('p', { class: 'drone-hint drone-wide', text: t('weather_set_location_help') }), locate, lat.wrapper, lon.wrapper, save, status);
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const { errors, payload } = validateFieldPoint(readForm(form));

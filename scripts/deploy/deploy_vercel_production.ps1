@@ -115,8 +115,9 @@ if ($existing -notmatch "SUPABASE_SECRET_KEY") {
     Write-Host "  The text you paste is hidden and goes straight to Vercel. Press Enter on an empty line to skip."
     $sec = Read-Host "  SUPABASE_SECRET_KEY" -AsSecureString
     $sk = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec))
+    if ($sk) { $sk = $sk.Trim() }
     if ($sk) {
-        if ($sk -notmatch "^sb_secret_[A-Za-z0-9_\-]+$" -and $sk -notmatch "^eyJ[^.]+\.[^.]+\.[^.]+$") { throw "That does not look like a Supabase secret key. Nothing was saved." }
+        if ($sk -notmatch "^sb_secret_[A-Za-z0-9_\-]+$" -and $sk -notmatch "^eyJ[^.]+\.[^.]+\.[^.]+$") { throw "That does not look like a Supabase secret key (got $($sk.Length) characters; a real one starts with sb_secret_ and is about 40+ characters). Use the copy icon next to the key, then run this file again. Nothing was saved." }
         Set-TargetEnv "SUPABASE_SECRET_KEY" $sk -Secret
         $existing = "SUPABASE_SECRET_KEY"
     }

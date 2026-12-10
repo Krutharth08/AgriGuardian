@@ -74,8 +74,8 @@ $supabaseUrl = [regex]::Match($cfg, "supabaseUrl:\s*'([^']+)'").Groups[1].Value
 $supabaseKey = [regex]::Match($cfg, "supabaseAnonKey:\s*'([^']+)'").Groups[1].Value
 if (-not $supabaseUrl -or -not $supabaseKey) { throw "Could not read the Supabase URL/public key from frontend\config.js" }
 $config = [ordered]@{
-    # Photo storage: "local" (per-instance /tmp) while the Blob store is suspended; set back to "blob" once it is restored.
-    AGRIGUARDIAN_RUNTIME = "vercel"; AGRIGUARDIAN_STORAGE = "local"; AGRIGUARDIAN_MODEL_SOURCE = "hf"
+    # Photo storage (AGRIGUARDIAN_STORAGE) is decided in step 6: Supabase Storage when its secret key is set.
+    AGRIGUARDIAN_RUNTIME = "vercel"; AGRIGUARDIAN_MODEL_SOURCE = "hf"; SUPABASE_STORAGE_BUCKET = "agriguardian-uploads"
     AGRIGUARDIAN_HF_MODEL_REPO = $hfRepo; AGRIGUARDIAN_HF_MODEL_REPO_TYPE = "model"
     AGRIGUARDIAN_UPLOAD_DIR = "/tmp/agriguardian/uploads/analyses"
     AGRIGUARDIAN_DRONE_UPLOAD_DIR = "/tmp/agriguardian/uploads/drone"
@@ -105,6 +105,25 @@ if ($existing -notmatch "DATABASE_URL") {
     Set-TargetEnv "DATABASE_URL" $db -Secret
     $db = $null
 } else { Write-Host "  DATABASE_URL already set (change it in the Vercel dashboard if needed)" }
+
+# Farmer photos and drone files: private Supabase Storage bucket "agriguardian-uploads" (free plan, server-only key).
+# The Vercel Blob store was suspended, so without this key photos are kept only on the server's temporary disk.
+$existing = VcQuiet env ls --environment production
+if ($existing -notmatch "SUPABASE_SECRET_KEY") {
+    Write-Host "  Photo storage: paste a Supabase SECRET key (starts with sb_secret_)."
+    Write-Host "  Supabase dashboard -> project AgriGuardian -> Project Settings -> API Keys -> Secret keys -> + New secret key -> copy."
+    Write-Host "  The text you paste is hidden and goes straight to Vercel. Press Enter on an empty line to skip."
+    $sec = Read-Host "  SUPABASE_SECRET_KEY" -AsSecureString
+    $sk = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec))
+    if ($sk) {
+        if ($sk -notmatch "^sb_secret_[A-Za-z0-9_\-]+$" -and $sk -notmatch "^eyJ[^.]+\.[^.]+\.[^.]+$") { throw "That does not look like a Supabase secret key. Nothing was saved." }
+        Set-TargetEnv "SUPABASE_SECRET_KEY" $sk -Secret
+        $existing = "SUPABASE_SECRET_KEY"
+    }
+    $sk = $null; $sec = $null
+} else { Write-Host "  SUPABASE_SECRET_KEY already set" }
+if ($existing -match "SUPABASE_SECRET_KEY") { Set-TargetEnv "AGRIGUARDIAN_STORAGE" "supabase"; Write-Host "  photos: private Supabase Storage" }
+else { Set-TargetEnv "AGRIGUARDIAN_STORAGE" "local"; Write-Host "  photos: temporary server disk only (no Supabase secret key yet)" }
 
 Write-Host "`n[7/7] Build and deploy PRODUCTION (5-15 minutes)"
 # Deploy from a clean copy WITHOUT the .git folder: on the Hobby plan Vercel blocks deployments whose

@@ -1,4 +1,5 @@
-"""Upload storage: local disk (default) or Vercel Blob (AGRIGUARDIAN_STORAGE=blob).
+"""Upload storage: local disk (default), Vercel Blob (AGRIGUARDIAN_STORAGE=blob) or a private Supabase Storage
+bucket (AGRIGUARDIAN_STORAGE=supabase; same behaviour as Blob, see SupabaseStorage below).
 
 The API and the job runners keep working with local paths, so every existing path-traversal check
 (`path.resolve().relative_to(<upload root>)`) and size limit stays where it is. With Blob storage the
@@ -26,12 +27,19 @@ logger = logging.getLogger("agriguardian.storage")
 ROOT = Path(__file__).resolve().parents[3]
 LOCAL = "local"
 BLOB = "blob"
+SUPABASE = "supabase"
 HF = "hf"
 
 
 def mode() -> str:
+    """LOCAL, or BLOB for any remote object store (Vercel Blob or Supabase Storage): the local file is then
+    only a per-instance cache. remote_backend() says which store."""
     value = os.getenv("AGRIGUARDIAN_STORAGE", LOCAL).strip().lower()
-    return BLOB if value == BLOB else LOCAL
+    return BLOB if value in (BLOB, SUPABASE) else LOCAL
+
+
+def remote_backend() -> str:
+    return SUPABASE if os.getenv("AGRIGUARDIAN_STORAGE", "").strip().lower() == SUPABASE else BLOB
 
 
 def _root_from_env(variable: str, default: str) -> Path:
@@ -61,7 +69,61 @@ def blob_key(path: Path) -> str:
     raise ValueError("Path is outside the upload directories")
 
 
+class SupabaseStorage:
+    """Private Supabase Storage bucket with the same three calls the code uses from vercel.blob.sync.
+
+    Server-side only: the secret key (SUPABASE_SECRET_KEY, or a legacy service_role key) never reaches the
+    browser, objects are never exposed by URL, and object names come from blob_key() (no traversal)."""
+
+    def __init__(self):
+        url = (os.getenv("SUPABASE_URL") or "").rstrip("/")
+        key = os.getenv("SUPABASE_SECRET_KEY") or os.getenv("SUPABASE_SERVICE_ROLE_KEY") or ""
+        if not url.startswith("https://") or not key:
+            raise RuntimeError("Supabase Storage needs SUPABASE_URL and SUPABASE_SECRET_KEY")
+        self.bucket = os.getenv("SUPABASE_STORAGE_BUCKET", "agriguardian-uploads")
+        self.base = f"{url}/storage/v1/object/{self.bucket}"
+        self.headers = {"apikey": key}
+        if key.count(".") == 2:  # legacy JWT keys also go in Authorization; new sb_secret_ keys must not
+            self.headers["Authorization"] = f"Bearer {key}"
+
+    def _url(self, pathname: str) -> str:
+        from urllib.parse import quote
+
+        return f"{self.base}/{quote(pathname, safe='/')}"
+
+    def put_blob(self, pathname, body, *, access="private", content_type=None, allow_overwrite=True,
+                 add_random_suffix=False):
+        import httpx
+
+        headers = {**self.headers, "Content-Type": content_type or "application/octet-stream",
+                   "x-upsert": "true" if allow_overwrite else "false"}
+        response = httpx.post(self._url(pathname), content=body, headers=headers, timeout=60)
+        response.raise_for_status()
+
+    def stream_blob(self, pathname, *, access="private"):
+        import contextlib
+
+        import httpx
+
+        @contextlib.contextmanager
+        def opened():
+            with httpx.stream("GET", self._url(pathname), headers=self.headers, timeout=60) as response:
+                response.raise_for_status()
+                yield response.iter_bytes(1 << 16)
+
+        return opened()
+
+    def delete_blob(self, pathname):
+        import httpx
+
+        response = httpx.delete(self._url(pathname), headers=self.headers, timeout=30)
+        if response.status_code not in (200, 204, 404):
+            response.raise_for_status()
+
+
 def _blob():
+    if remote_backend() == SUPABASE:
+        return SupabaseStorage()
     from vercel.blob import sync as blob  # imported lazily: only needed when AGRIGUARDIAN_STORAGE=blob
 
     return blob

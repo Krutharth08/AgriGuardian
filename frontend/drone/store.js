@@ -2,7 +2,8 @@
 import { isNoProfileError, orderActions, orderContext, QUANTITY_UNITS, validateChemicalLoad, validateStoreProfile } from './logic.js';
 import { button, checkbox, el, inputField, loading, message, pageHead, panel, readForm, selectField, showErrors, t } from './dom.js';
 import { locationField, offerCard, offerError, readPoint, verificationPanel } from './partner-forms.js';
-import { orderList, renderOrderDetail } from './orders.js';
+import { renderOrderDetail } from './orders.js';
+import { countdownBadge, inboxCounts, newRequestBanner, orderTabs, startCountdowns, startLiveRefresh, stockSearch, summaryTiles } from './inbox.js';
 
 const LICENCE_FIELDS = ['licence_number', 'licence_issuing_authority', 'licence_valid_until', 'location'];
 
@@ -59,19 +60,23 @@ async function stockPanel(ctx) {
   catch (error) { box.append(message(error.message)); return box; }
   if (!Array.isArray(products) || !products.length) { box.append(message(t('stock_no_products'), 'info')); return box; }
   const inStock = new Map((stock || []).map(item => [item.product_key, item]));
+  // Ticks live in `state`, not in the DOM, so a search that hides some products never clears their stock.
+  const state = new Map(products.map(product => [product.product_key, Boolean(inStock.get(product.product_key)?.in_stock)]));
   const form = el('form', { class: 'drone-stock' });
-  for (const product of products) {
+  const renderGroup = items => items.map(product => {
     const current = inStock.get(product.product_key);
-    const box2 = checkbox([product.active_ingredient, product.formulation, product.trade_name].filter(Boolean).join(' · ') || product.product_key, product.product_key, Boolean(current?.in_stock));
-    box2.wrapper.append(el('small', { class: 'drone-hint', text: [product.crop, product.target_condition, current?.updated_at ? t('stock_updated', { when: new Date(current.updated_at).toLocaleDateString() }) : null].filter(Boolean).join(' · ') }));
-    form.append(box2.wrapper);
-  }
+    const box2 = checkbox([product.active_ingredient, product.formulation, product.trade_name].filter(Boolean).join(' · ') || product.product_key, product.product_key, state.get(product.product_key));
+    box2.input.addEventListener('change', () => state.set(product.product_key, box2.input.checked));
+    box2.wrapper.append(el('small', { class: 'drone-hint', text: [product.target_condition, current?.updated_at ? t('stock_updated', { when: new Date(current.updated_at).toLocaleDateString() }) : null].filter(Boolean).join(' · ') }));
+    return box2.wrapper;
+  });
+  const search = stockSearch(products, renderGroup);
   const save = el('button', { class: 'button button-primary', text: t('stock_save'), attrs: { type: 'submit' } });
   const status = el('div');
-  form.append(save, status);
+  form.append(search.input, search.list, save, status);
   form.addEventListener('submit', async event => {
     event.preventDefault(); save.disabled = true; status.replaceChildren();
-    const items = products.map(product => ({ product_key: product.product_key, in_stock: form.elements.namedItem(product.product_key)?.checked === true }));
+    const items = products.map(product => ({ product_key: product.product_key, in_stock: state.get(product.product_key) === true }));
     try { await ctx.drone.storeStockSave(items); status.replaceChildren(message(t('stock_saved'), 'info')); }
     catch (error) { status.replaceChildren(message(error.message)); }
     finally { save.disabled = false; }
@@ -80,11 +85,9 @@ async function stockPanel(ctx) {
   return box;
 }
 
-async function offersPanel(ctx, rerender) {
+function offersPanel(ctx, offers, offersError, rerender) {
   const box = panel(t('offers_title'), el('p', { class: 'drone-hint', text: t('store_offers_help') }));
-  let offers;
-  try { offers = await ctx.drone.storeOffers('OFFERED'); }
-  catch (error) { box.append(offerError(error)); return box; }
+  if (offersError) { box.append(offerError(offersError)); return box; }
   if (!offers.length) { box.append(el('p', { text: t('offers_empty') })); return box; }
   for (const offer of offers) {
     const status = el('div');
@@ -101,7 +104,7 @@ async function offersPanel(ctx, rerender) {
       try { await ctx.drone.storeDecline(offer.offer_id, reason.trim().slice(0, 300) || null); ctx.notify(t('offer_declined')); await rerender(); }
       catch (error) { status.replaceChildren(offerError(error)); accept.disabled = false; decline.disabled = false; }
     });
-    box.append(offerCard(offer, accept, decline, status));
+    box.append(offerCard(offer, countdownBadge(offer.expires_at), accept, decline, status));
   }
   return box;
 }
@@ -166,11 +169,16 @@ export async function renderStoreRoute(target, ctx, params) {
   const nodes = [head, pushSlot, verificationPanel(profile, 'store')];
   const verified = profile.verification_status === 'VERIFIED' && !profile.suspended_at;
   if (verified) {
-    nodes.push(await offersPanel(ctx, rerender));
-    const accepted = panel(t('store_accepted_title'));
-    try { accepted.append(orderList((await ctx.drone.listOrders()).filter(order => orderContext(order, 'store') === 'store'), order => `#store/order/${encodeURIComponent(order.id)}`, t('store_accepted_empty'))); }
-    catch (error) { accepted.append(message(error.message)); }
-    nodes.push(accepted);
+    let offers = []; let offersError = null; let orders = []; let ordersError = null;
+    await Promise.all([
+      ctx.drone.storeOffers('OFFERED').then(value => { offers = value || []; }, error => { offersError = error; }),
+      ctx.drone.listOrders().then(value => { orders = (value || []).filter(order => orderContext(order, 'store') === 'store'); }, error => { ordersError = error; }),
+    ]);
+    const bannerSlot = el('div');
+    nodes.push(bannerSlot, summaryTiles(inboxCounts(offers, orders, 'store')), offersPanel(ctx, offers, offersError, rerender));
+    nodes.push(ordersError ? panel(t('store_accepted_title'), message(ordersError.message)) : orderTabs(orders, 'store', order => `#store/order/${encodeURIComponent(order.id)}`));
+    startLiveRefresh('#store', () => ctx.drone.storeOffers('OFFERED'), offers.map(offer => offer.offer_id),
+      count => bannerSlot.replaceChildren(newRequestBanner(count, rerender)));
   } else nodes.push(panel(t('offers_title'), message(t('offers_after_verification'), 'info')));
   nodes.push(await stockPanel(ctx));
   const editHolder = el('div');
@@ -178,4 +186,5 @@ export async function renderStoreRoute(target, ctx, params) {
   nodes.push(panel(t('profile_title'), edit, editHolder));
   target.replaceChildren(...nodes);
   ctx.renderPushControl?.(pushSlot);
+  startCountdowns('#store');
 }

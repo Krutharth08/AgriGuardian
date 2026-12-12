@@ -3,6 +3,12 @@
 // Legal, safety and KVK texts stay English-only on purpose (§J open question 10 default).
 
 export const droneEnglish = {
+  // partner order inbox (drone/inbox.js)
+  inbox_summary: 'Order summary', inbox_requests: 'New requests', inbox_action: 'Needs your action', inbox_progress: 'In progress', inbox_done: 'Completed',
+  inbox_orders_title: 'Your orders', inbox_tab_action: 'Needs your action', inbox_tab_progress: 'In progress', inbox_tab_done: 'Completed', inbox_tab_cancelled: 'Cancelled',
+  inbox_empty_action: 'Nothing needs your action right now.', inbox_empty_progress: 'No orders in progress.', inbox_empty_done: 'No completed orders yet.', inbox_empty_cancelled: 'No cancelled orders.',
+  inbox_expires_in: '⏱ Expires in {time}', inbox_expired: '⏱ Expired', inbox_new_requests: '🔔 {count} new request(s) — tap to show',
+  inbox_stock_search: 'Search product, crop or pest…', inbox_stock_none: 'No product matches your search.',
   // navigation
   navVideo: 'Video analysis', navOrders: 'Spray orders', navTreatment: 'Treatment options', navStore: 'Store dashboard', navOperator: 'Operator dashboard', navPartner: 'Partner with us', navAdminDrone: 'Drone verification',
   // common
@@ -208,6 +214,11 @@ export const droneEnglish = {
 
 // Hindi for navigation, statuses and the main actions; everything else falls back to English.
 export const droneHindi = {
+  inbox_summary: 'ऑर्डर सारांश', inbox_requests: 'नए अनुरोध', inbox_action: 'आपकी कार्रवाई ज़रूरी', inbox_progress: 'चल रहे', inbox_done: 'पूरे हुए',
+  inbox_orders_title: 'आपके ऑर्डर', inbox_tab_action: 'आपकी कार्रवाई ज़रूरी', inbox_tab_progress: 'चल रहे', inbox_tab_done: 'पूरे हुए', inbox_tab_cancelled: 'रद्द',
+  inbox_empty_action: 'अभी आपको कुछ नहीं करना है।', inbox_empty_progress: 'कोई ऑर्डर चल नहीं रहा।', inbox_empty_done: 'अभी कोई ऑर्डर पूरा नहीं हुआ।', inbox_empty_cancelled: 'कोई रद्द ऑर्डर नहीं।',
+  inbox_expires_in: '⏱ {time} में समाप्त', inbox_expired: '⏱ समय समाप्त', inbox_new_requests: '🔔 {count} नया अनुरोध — देखने के लिए दबाएँ',
+  inbox_stock_search: 'दवा, फ़सल या कीट खोजें…', inbox_stock_none: 'खोज से कोई दवा नहीं मिली।',
   navVideo: 'वीडियो विश्लेषण', navOrders: 'छिड़काव ऑर्डर', navTreatment: 'उपचार विकल्प', navStore: 'दुकान डैशबोर्ड', navOperator: 'ऑपरेटर डैशबोर्ड', navPartner: 'हमारे साथ जुड़ें', navAdminDrone: 'ड्रोन सत्यापन',
   back: 'वापस', refresh: 'रीफ़्रेश करें', loading: 'लोड हो रहा है…', choose: 'चुनें…', saved: 'सहेजा गया।', save_changes: 'बदलाव सहेजें',
   order_status_AWAITING_STORE: 'दुकान खोजी जा रही है', order_status_NO_STORE_AVAILABLE: 'कोई दुकान उपलब्ध नहीं', order_status_AWAITING_OPERATOR: 'ड्रोन ऑपरेटर खोजा जा रहा है', order_status_NO_OPERATOR_AVAILABLE: 'कोई ऑपरेटर उपलब्ध नहीं',

@@ -3,7 +3,8 @@
 import { isNoProfileError, orderActions, orderContext, validateDrone, validateOperatorProfile } from './logic.js';
 import { badge, button, checkbox, definitionList, el, inputField, loading, message, pageHead, panel, readForm, selectField, shortId, showErrors, t } from './dom.js';
 import { locationField, offerCard, offerError, readPoint, verificationPanel, verificationTone } from './partner-forms.js';
-import { orderList, renderOrderDetail } from './orders.js';
+import { renderOrderDetail } from './orders.js';
+import { countdownBadge, inboxCounts, newRequestBanner, orderTabs, startCountdowns, startLiveRefresh, summaryTiles } from './inbox.js';
 import { knownSpotMaps, spotStatusLabel } from './mission.js';
 
 function operatorForm(ctx, profile, onSaved) {
@@ -126,12 +127,10 @@ function droneCard(ctx, drone, rerender) {
     edit, editHolder);
 }
 
-async function offersPanel(ctx, drones, rerender) {
+function offersPanel(ctx, drones, offers, offersError, rerender) {
   const box = panel(t('offers_title'), el('p', { class: 'drone-hint', text: t('operator_offers_help') }));
   const verifiedDrones = drones.filter(drone => drone.verification_status === 'VERIFIED' && !drone.suspended_at);
-  let offers;
-  try { offers = await ctx.drone.operatorOffers(); }
-  catch (error) { box.append(offerError(error)); return box; }
+  if (offersError) { box.append(offerError(offersError)); return box; }
   if (!offers.length) { box.append(el('p', { text: t('offers_empty') })); return box; }
   if (!verifiedDrones.length) box.append(message(t('operator_no_verified_drone'), 'warn'));
   for (const offer of offers) {
@@ -152,7 +151,7 @@ async function offersPanel(ctx, drones, rerender) {
       try { await ctx.drone.operatorDecline(offer.offer_id, reason.trim().slice(0, 300) || null); ctx.notify(t('offer_declined')); await rerender(); }
       catch (error) { status.replaceChildren(offerError(error)); accept.disabled = false; decline.disabled = false; }
     });
-    box.append(offerCard(offer, droneSelect.wrapper, accept, decline, status));
+    box.append(offerCard(offer, countdownBadge(offer.expires_at), droneSelect.wrapper, accept, decline, status));
   }
   return box;
 }
@@ -285,11 +284,16 @@ export async function renderOperatorRoute(target, ctx, params, { renderMission }
   const nodes = [head, pushSlot, verificationPanel(profile, 'operator')];
   const verified = profile.verification_status === 'VERIFIED' && !profile.suspended_at;
   if (verified) {
-    nodes.push(await offersPanel(ctx, drones, rerender));
-    const assigned = panel(t('operator_assigned_title'));
-    try { assigned.append(orderList((await ctx.drone.listOrders()).filter(order => orderContext(order, 'operator') === 'operator'), order => `#operator/order/${encodeURIComponent(order.id)}`, t('operator_assigned_empty'))); }
-    catch (error) { assigned.append(message(error.message)); }
-    nodes.push(assigned);
+    let offers = []; let offersError = null; let orders = []; let ordersError = null;
+    await Promise.all([
+      ctx.drone.operatorOffers().then(value => { offers = value || []; }, error => { offersError = error; }),
+      ctx.drone.listOrders().then(value => { orders = (value || []).filter(order => orderContext(order, 'operator') === 'operator'); }, error => { ordersError = error; }),
+    ]);
+    const bannerSlot = el('div');
+    nodes.push(bannerSlot, summaryTiles(inboxCounts(offers, orders, 'operator')), offersPanel(ctx, drones, offers, offersError, rerender));
+    nodes.push(ordersError ? panel(t('operator_assigned_title'), message(ordersError.message)) : orderTabs(orders, 'operator', order => `#operator/order/${encodeURIComponent(order.id)}`));
+    startLiveRefresh('#operator', () => ctx.drone.operatorOffers(), offers.map(offer => offer.offer_id),
+      count => bannerSlot.replaceChildren(newRequestBanner(count, rerender)));
   } else nodes.push(panel(t('offers_title'), message(t('offers_after_verification'), 'info')));
   const dronePanel = panel(t('drones_title'));
   if (dronesError) dronePanel.append(message(dronesError));
@@ -310,4 +314,5 @@ export async function renderOperatorRoute(target, ctx, params, { renderMission }
   ]), edit, editHolder));
   target.replaceChildren(...nodes);
   ctx.renderPushControl?.(pushSlot);
+  startCountdowns('#operator');
 }

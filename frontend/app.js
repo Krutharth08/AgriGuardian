@@ -848,6 +848,11 @@ function selectImage(file) {
   if (problem) { clearSelectedImage(); notify(problem); return; }
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   selectedFile = file;
+  // Phones (iOS especially) can drop access to a picked photo when the user switches apps before
+  // tapping "Check this photo"; the upload then fails with a network error. Keep an in-memory copy.
+  file.arrayBuffer().then(bytes => {
+    if (selectedFile === file) selectedFile = new File([bytes], file.name, { type: file.type, lastModified: file.lastModified || Date.now() });
+  }).catch(() => { /* keep the original File; prepareImageForUpload still reads it */ });
   previewUrl = URL.createObjectURL(file);
   preview.src = previewUrl;
   preview.hidden = false;
@@ -965,13 +970,20 @@ analyzeButton?.addEventListener('click', async () => {
       throw new Error(`This image is ${(uploadFile.size / (1024 * 1024)).toFixed(1)} MB and could not be made smaller in this browser. Please use a smaller photo (under 4 MB).`);
     }
     analyzeButton.textContent = 'Uploading image…';
-    payload = await api.analyze({
+    const upload = () => api.analyze({
       file: uploadFile,
       fieldId: analysisFieldSelect.value || undefined,
       cropCycleId: document.querySelector('#analysisCropCycle')?.value || undefined,
       previousAnalysisId: selectedFollowupAnalysis || undefined,
       notes: document.querySelector('.notes-label textarea').value.trim(),
     });
+    try { payload = await upload(); }
+    catch (error) {
+      // A dropped mobile connection fails before any HTTP status: retry once after a short pause.
+      if (error.status) throw error;
+      await sleep(1500);
+      payload = await upload();
+    }
     // The upload succeeded: clear the notes so they are not reused for the next photo.
     const notesBox = document.querySelector('.notes-label textarea');
     if (notesBox) notesBox.value = '';

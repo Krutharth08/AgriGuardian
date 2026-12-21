@@ -36,7 +36,7 @@ class Settings(BaseSettings):
         if not self.database_url and (not self.postgres_user or not self.postgres_password):
             import os
 
-            if os.getenv("AGRIGUARDIAN_RUNTIME", "local").strip().lower() != "vercel":
+            if os.getenv("AGRIGUARDIAN_RUNTIME", "local").strip().lower() not in ("vercel", "space"):
                 raise ValueError("Set POSTGRES_USER and POSTGRES_PASSWORD (or DATABASE_URL).")
         return self
 

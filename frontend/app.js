@@ -4,6 +4,7 @@ import { DRONE_ROUTE_LABELS, setupDrone, showDroneRoute } from './drone/index.js
 import { farmerResultCard, ft } from './farmer/result.js';
 import { renderPrintableReport, reportModel } from './farmer/report.js';
 import { aiNote, isCalibratedModel, renderHistory, renderOverview } from './farmer/screens.js';
+import { CONNECT_ROUTE_LABELS, setupConnect, showConnectRoute } from './connect/index.js';
 import { WORKFLOW_ROUTE_LABELS, decorateWorkflowNotification, setupWorkflows, showWorkflowRoute, workflowCardsSlot } from './workflows/index.js';
 import { boundaryWalker, useMyLocationButton } from './farm/gps.js';
 import { FARM_ROUTE_LABELS, createCropCycleForm, cropCycleLink, decorateNotification, fieldWeatherSlot, setFarmRecords, setupFarm, showFarmRoute, weatherCardSlot, weatherSettingsSlot } from './farm/index.js';
@@ -21,7 +22,7 @@ let toastTimer;
 let selectedFollowupAnalysis = null;
 let showArchived = false;
 let reloadingToLogin = false;
-const routeLabels = { overview:'navOverview', farms:'navFarms', health:'navHealth', analysis:'navAnalysis', recommendations:'navRecommendations', memory:'navMemory', reports:'navReports', ...DRONE_ROUTE_LABELS, ...FARM_ROUTE_LABELS, ...WORKFLOW_ROUTE_LABELS };
+const routeLabels = { overview:'navOverview', farms:'navFarms', health:'navHealth', analysis:'navAnalysis', recommendations:'navRecommendations', memory:'navMemory', reports:'navReports', ...DRONE_ROUTE_LABELS, ...FARM_ROUTE_LABELS, ...WORKFLOW_ROUTE_LABELS, ...CONNECT_ROUTE_LABELS };
 let currentRole = null;
 let requestedAdmin = false;
 
@@ -59,6 +60,7 @@ function navigate(view) {
   showDroneRoute(target, routeParams);
   showFarmRoute(target, routeParams);
   showWorkflowRoute(target, routeParams);
+  showConnectRoute(target);
 }
 
 /** Full reload to the login view so no previous user's DOM, data, or signed-in chrome survives. */
@@ -1245,6 +1247,7 @@ async function initialize({ freshSignIn = false } = {}) {
   setupDrone({ api, profile, notify, signedOutEvent: SIGNED_OUT_EVENT }).catch(error => notify(`Drone spraying screens unavailable: ${error.message}`));
   try { setupFarm({ api, profile, notify }); } catch (error) { notify(`Weather and crop planning screens unavailable: ${error.message}`); }
   try { setupWorkflows({ api, profile, notify, startFollowup: startFollowupFromWorkflow }); } catch (error) { notify(`Workflow screens unavailable: ${error.message}`); }
+  try { setupConnect({ api, profile, notify }); } catch (error) { notify(`Soil and agronomist screens unavailable: ${error.message}`); }
   const currentView = document.querySelector('.page.active-page')?.dataset.view;
   if (currentView === 'landing' || currentView === 'login') navigate('overview');
   if (requestedAdmin && currentRole === 'admin') { requestedAdmin = false; navigate('admin'); }

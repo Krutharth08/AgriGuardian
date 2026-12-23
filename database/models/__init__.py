@@ -13,6 +13,7 @@ from database.models.outcome import FarmOutcome
 from database.models.job import BackgroundJob
 from database.models.farm_planning import MarketPriceCache, WeatherAlert
 from database.models.workflow import AnalysisFollowup, TreatmentReview
+from database.models.connect import AgronomistProfile, SoilCheck
 from database.models.drone import (
     StoreProfile,
     StoreStock,
@@ -33,6 +34,8 @@ from database.models.drone import (
 
 
 __all__ = [
+    "AgronomistProfile",
+    "SoilCheck",
     "Farm",
     "Field",
     "CropCycle",

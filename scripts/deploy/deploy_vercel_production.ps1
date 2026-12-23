@@ -79,6 +79,7 @@ $config = [ordered]@{
     AGRIGUARDIAN_HF_MODEL_REPO = $hfRepo; AGRIGUARDIAN_HF_MODEL_REPO_TYPE = "model"
     AGRIGUARDIAN_UPLOAD_DIR = "/tmp/agriguardian/uploads/analyses"
     AGRIGUARDIAN_DRONE_UPLOAD_DIR = "/tmp/agriguardian/uploads/drone"
+    AGRIGUARDIAN_SOIL_UPLOAD_DIR = "/tmp/agriguardian/uploads/soil"
     AGRIGUARDIAN_MODEL_CACHE_DIR = "/tmp/agriguardian/models"
     AGRIGUARDIAN_WEATHER_MAX_PASS_SECONDS = "240"
     SUPABASE_URL = $supabaseUrl; SUPABASE_ANON_KEY = $supabaseKey

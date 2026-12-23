@@ -1,0 +1,384 @@
+{
+  "version": "2026-12-18",
+  "disclaimer": "Suggestions from published Indian guidance, not a guarantee. Confirm the crop, variety and fertiliser dose with your local KVK or agriculture officer.",
+  "sources": {
+    "ncert_soils": {
+      "title": "NCERT Class 10 Geography (Contemporary India II), Chapter 1: Resources and Development, section 'Classification of Soils'",
+      "publisher": "NCERT",
+      "url": null
+    },
+    "ncert_seasons": {
+      "title": "NCERT Class 10 Geography (Contemporary India II), Chapter 4: Agriculture, section 'Cropping Pattern'",
+      "publisher": "NCERT",
+      "url": "https://sathee.iitk.ac.in/ncert-books/class-10/social-science/contemporary-india-2/chapter-04-agriculture"
+    },
+    "ncert_rotation": {
+      "title": "NCERT Class 8 Science, Chapter 1: Crop Production and Management (crop rotation with leguminous crops)",
+      "publisher": "NCERT",
+      "url": null
+    },
+    "tnau_groundnut": {
+      "title": "TNAU Agritech: Dryland agriculture, high-yield crops - Groundnut (sandy loam, red soil and black silt lands are suitable)",
+      "publisher": "Tamil Nadu Agricultural University",
+      "url": "https://agritech.tnau.ac.in/agriculture/agri_majorareas_dryland_highyield_groundnut.html"
+    },
+    "tnau_stcr": {
+      "title": "TNAU Soil Science: STCR-IPNS fertiliser prescriptions by crop and soil series (wheat on mixed black calcareous soils)",
+      "publisher": "Tamil Nadu Agricultural University",
+      "url": "https://tnau.ac.in/site/nrmgt/?p=545"
+    },
+    "tnau_rating": {
+      "title": "TNAU Agritech: Rating chart for soil test data",
+      "publisher": "Tamil Nadu Agricultural University",
+      "url": "https://agritech.tnau.ac.in/agriculture/agri_soil_rating.html"
+    },
+    "icar_rice_fallow": {
+      "title": "Introduction of pulses and oilseeds in rice fallows (Indian Farming, May 2019)",
+      "publisher": "ICAR",
+      "url": "https://epubs.icar.org.in/index.php/IndFarm/article/download/97002/38619/250180"
+    },
+    "icar_pulses_soil": {
+      "title": "Kaur R. Increasing area under pulses and soil quality enhancement in pulse-based cropping systems (Indian Journal of Agricultural Sciences)",
+      "publisher": "ICAR-IARI",
+      "url": "https://epubs.icar.org.in/index.php/IJAgS/article/view/79543"
+    }
+  },
+  "soil_types": {
+    "alluvial": {
+      "name": "Alluvial soil",
+      "looks": "Grey to light brown, fine and soft; river plains and deltas",
+      "note": "Very fertile; drier areas can be alkaline and need treatment and irrigation.",
+      "source": "ncert_soils"
+    },
+    "black": {
+      "name": "Black (regur) soil",
+      "looks": "Dark black, sticky when wet, deep cracks when dry",
+      "note": "Clayey and holds moisture well.",
+      "source": "ncert_soils"
+    },
+    "red_yellow": {
+      "name": "Red and yellow soil",
+      "looks": "Red (or yellow when moist), gritty",
+      "note": "Red colour comes from iron; often low in nutrients.",
+      "source": "ncert_soils"
+    },
+    "laterite": {
+      "name": "Laterite soil",
+      "looks": "Brick-red, hardens when dry; high-rainfall and hilly areas",
+      "note": "Heavily leached; needs manure and fertiliser and soil conservation.",
+      "source": "ncert_soils"
+    },
+    "arid": {
+      "name": "Arid (desert) soil",
+      "looks": "Sandy, red to brown, may show white salt patches",
+      "note": "Becomes cultivable only with proper irrigation.",
+      "source": "ncert_soils"
+    }
+  },
+  "crops": {
+    "paddy": {
+      "name": "Paddy (rice)",
+      "season": "kharif",
+      "group": "cereal",
+      "season_source": "ncert_seasons"
+    },
+    "maize": {
+      "name": "Maize",
+      "season": "kharif",
+      "group": "cereal",
+      "season_source": "ncert_seasons"
+    },
+    "jowar": {
+      "name": "Jowar (sorghum)",
+      "season": "kharif",
+      "group": "cereal",
+      "season_source": "ncert_seasons"
+    },
+    "bajra": {
+      "name": "Bajra (pearl millet)",
+      "season": "kharif",
+      "group": "cereal",
+      "season_source": "ncert_seasons"
+    },
+    "tur": {
+      "name": "Tur / arhar (pigeon pea)",
+      "season": "kharif",
+      "group": "pulse",
+      "season_source": "ncert_seasons"
+    },
+    "moong": {
+      "name": "Moong (green gram)",
+      "season": "kharif",
+      "group": "pulse",
+      "season_source": "ncert_seasons"
+    },
+    "urad": {
+      "name": "Urad (black gram)",
+      "season": "kharif",
+      "group": "pulse",
+      "season_source": "ncert_seasons"
+    },
+    "cotton": {
+      "name": "Cotton",
+      "season": "kharif",
+      "group": "fibre",
+      "season_source": "ncert_seasons"
+    },
+    "jute": {
+      "name": "Jute",
+      "season": "kharif",
+      "group": "fibre",
+      "season_source": "ncert_seasons"
+    },
+    "groundnut": {
+      "name": "Groundnut",
+      "season": "kharif",
+      "group": "pulse",
+      "season_source": "ncert_seasons"
+    },
+    "soybean": {
+      "name": "Soybean",
+      "season": "kharif",
+      "group": "pulse",
+      "season_source": "ncert_seasons"
+    },
+    "wheat": {
+      "name": "Wheat",
+      "season": "rabi",
+      "group": "cereal",
+      "season_source": "ncert_seasons"
+    },
+    "barley": {
+      "name": "Barley",
+      "season": "rabi",
+      "group": "cereal",
+      "season_source": "ncert_seasons"
+    },
+    "peas": {
+      "name": "Peas",
+      "season": "rabi",
+      "group": "pulse",
+      "season_source": "ncert_seasons"
+    },
+    "gram": {
+      "name": "Gram (chickpea)",
+      "season": "rabi",
+      "group": "pulse",
+      "season_source": "ncert_seasons"
+    },
+    "mustard": {
+      "name": "Mustard",
+      "season": "rabi",
+      "group": "oilseed",
+      "season_source": "ncert_seasons"
+    },
+    "lentil": {
+      "name": "Lentil (masur)",
+      "season": "rabi",
+      "group": "pulse",
+      "season_source": "icar_rice_fallow"
+    },
+    "lathyrus": {
+      "name": "Lathyrus (khesari)",
+      "season": "rabi",
+      "group": "pulse",
+      "season_source": "icar_rice_fallow"
+    },
+    "linseed": {
+      "name": "Linseed",
+      "season": "rabi",
+      "group": "oilseed",
+      "season_source": "icar_rice_fallow"
+    },
+    "safflower": {
+      "name": "Safflower",
+      "season": "rabi",
+      "group": "oilseed",
+      "season_source": "icar_rice_fallow"
+    },
+    "watermelon": {
+      "name": "Watermelon",
+      "season": "zaid",
+      "group": "vegetable",
+      "season_source": "ncert_seasons"
+    },
+    "muskmelon": {
+      "name": "Muskmelon",
+      "season": "zaid",
+      "group": "vegetable",
+      "season_source": "ncert_seasons"
+    },
+    "cucumber": {
+      "name": "Cucumber",
+      "season": "zaid",
+      "group": "vegetable",
+      "season_source": "ncert_seasons"
+    },
+    "fodder": {
+      "name": "Fodder crops",
+      "season": "zaid",
+      "group": "fodder",
+      "season_source": "ncert_seasons"
+    },
+    "sugarcane": {
+      "name": "Sugarcane",
+      "season": "year",
+      "group": "cash",
+      "season_source": "ncert_seasons"
+    },
+    "cashew": {
+      "name": "Cashew",
+      "season": "perennial",
+      "group": "plantation",
+      "season_source": "ncert_soils"
+    },
+    "tea": {
+      "name": "Tea",
+      "season": "perennial",
+      "group": "plantation",
+      "season_source": "ncert_soils"
+    },
+    "coffee": {
+      "name": "Coffee",
+      "season": "perennial",
+      "group": "plantation",
+      "season_source": "ncert_soils"
+    }
+  },
+  "soil_crops": [
+    {
+      "soil": "alluvial",
+      "crops": [
+        "paddy",
+        "wheat",
+        "sugarcane"
+      ],
+      "why": "Alluvial soils have potash, phosphoric acid and lime, ideal for sugarcane, paddy and wheat.",
+      "source": "ncert_soils"
+    },
+    {
+      "soil": "alluvial",
+      "crops": [
+        "maize",
+        "jowar",
+        "bajra",
+        "barley",
+        "tur",
+        "moong",
+        "urad",
+        "gram",
+        "peas",
+        "lentil"
+      ],
+      "why": "Alluvial soils suit other cereal and pulse crops.",
+      "source": "ncert_soils"
+    },
+    {
+      "soil": "black",
+      "crops": [
+        "cotton"
+      ],
+      "why": "Black soil is ideal for cotton (black cotton soil).",
+      "source": "ncert_soils"
+    },
+    {
+      "soil": "black",
+      "crops": [
+        "wheat"
+      ],
+      "why": "TNAU gives soil-test fertiliser prescriptions for wheat on mixed black calcareous soils.",
+      "source": "tnau_stcr"
+    },
+    {
+      "soil": "black",
+      "crops": [
+        "groundnut"
+      ],
+      "why": "Black silt lands are suitable for groundnut.",
+      "source": "tnau_groundnut"
+    },
+    {
+      "soil": "red_yellow",
+      "crops": [
+        "groundnut"
+      ],
+      "why": "Sandy loam and red soils are suitable for groundnut.",
+      "source": "tnau_groundnut"
+    },
+    {
+      "soil": "laterite",
+      "crops": [
+        "cashew"
+      ],
+      "why": "Red laterite soils in Tamil Nadu, Andhra Pradesh and Kerala suit cashew nut.",
+      "source": "ncert_soils"
+    },
+    {
+      "soil": "laterite",
+      "crops": [
+        "tea",
+        "coffee"
+      ],
+      "why": "In hilly areas of Karnataka, Kerala and Tamil Nadu, laterite soil is useful for tea and coffee.",
+      "source": "ncert_soils"
+    }
+  ],
+  "rotation": {
+    "legume_after_cereal": {
+      "why": "Pulses (legumes) fix nitrogen from the air through root nodules and give it back to the soil, so the next cereal needs less nitrogen fertiliser. Changing crops each season stops the soil running out of the same nutrients.",
+      "source": "ncert_rotation"
+    },
+    "after_paddy": {
+      "crops": [
+        "lentil",
+        "gram",
+        "peas",
+        "lathyrus",
+        "urad",
+        "moong",
+        "mustard",
+        "linseed",
+        "safflower"
+      ],
+      "why": "ICAR recommends pulses and oilseeds after kharif rice instead of leaving the field fallow or repeating cereals; pulses restore soil health and may add 18-70 kg nitrogen per hectare.",
+      "source": "icar_rice_fallow",
+      "also": "icar_pulses_soil",
+      "wet_land_tip": "In low-lying fields that stay wet after rice, lentil is more suitable than chickpea."
+    },
+    "same_crop_again": {
+      "why": "Growing the same crop again and again makes the soil poor in the nutrients that crop uses most.",
+      "source": "ncert_rotation"
+    },
+    "cereal_after_legume": {
+      "why": "After a pulse crop, a cereal such as wheat benefits from the nitrogen the pulse left in the soil.",
+      "source": "ncert_rotation"
+    }
+  },
+  "soil_test_rating": {
+    "source": "tnau_rating",
+    "nitrogen_kg_ha": {
+      "low": 240,
+      "high": 480
+    },
+    "phosphorus_kg_ha": {
+      "low": 11,
+      "high": 22
+    },
+    "potassium_kg_ha": {
+      "low": 110,
+      "high": 280
+    },
+    "organic_carbon_pct": {
+      "low": 0.5,
+      "high": 0.75
+    },
+    "ph": {
+      "acid_below": 6.0,
+      "alkaline_above": 8.5
+    },
+    "ec_ds_m": {
+      "normal_below": 1.0,
+      "germination_risk_below": 2.0
+    }
+  }
+}

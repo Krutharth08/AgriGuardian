@@ -57,6 +57,8 @@ LIMITS = {
     # each call notifies every admin / queues a model job over up to 1000 images.
     "drone_registration": (20, DAY),
     "spot_map": (10, HOUR),
+    "soil_check": (30, HOUR),
+    "agronomist_contact": (30, HOUR),
 }
 
 

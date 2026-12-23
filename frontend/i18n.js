@@ -2,6 +2,7 @@ import { droneEnglish, droneHindi } from './drone/strings.js';
 import { farmEnglish, farmHindi } from './farm/strings.js';
 import { FARMER_STRINGS } from './farmer/strings.js';
 import { WEATHER_HEADING_DRAFTS } from './farmer/screen-strings.js';
+import { connectEnglish, connectGujarati, connectHindi } from './connect/strings.js';
 
 export const languages = [
   { code:'en', native:'English', english:'English' }, { code:'as', native:'অসমীয়া', english:'Assamese' }, { code:'bn', native:'বাংলা', english:'Bengali' },
@@ -61,6 +62,11 @@ Object.assign(copy.hi, droneHindi);
 // Farm planning screens (frontend/farm/strings.js).
 Object.assign(english, farmEnglish);
 Object.assign(copy.hi, farmHindi);
+
+// Soil check and Agronomist Connect (frontend/connect/strings.js); Hindi and Gujarati are drafts.
+Object.assign(english, connectEnglish);
+Object.assign(copy.hi, connectHindi);
+Object.assign(copy.gu, connectGujarati);
 
 // Farmer screens (frontend/farmer/strings.js): drafted translations for the main Indian languages.
 Object.assign(english, FARMER_STRINGS.en);

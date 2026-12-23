@@ -1,0 +1,44 @@
+/* Soil check and Agronomist Connect screens. */
+.connect-note { background: #f3f7ef; border-left: 3px solid #2f6b45; padding: 10px 12px; border-radius: 8px; margin: 0; }
+.connect-soil-grid, .connect-card { border: 1px solid #dde5d8; border-radius: 12px; padding: 12px; display: grid; gap: 10px; }
+.connect-soil-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.connect-card { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.connect-soil-grid legend, .connect-card legend { font-weight: 700; padding: 0 6px; }
+.connect-card > small { grid-column: 1 / -1; }
+.connect-soil-option { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: start; border: 1px solid #dde5d8; border-radius: 10px; padding: 10px; cursor: pointer; }
+.connect-soil-option input { grid-row: span 2; margin-top: 3px; }
+.connect-soil-option small { color: #5d6b60; font-size: 0.82rem; }
+.connect-soil-option:has(input:checked) { border-color: #2f6b45; background: #eef6ea; }
+.connect-soil-grid > .drone-field-error { grid-column: 1 / -1; }
+.connect-result:empty { display: none; }
+.connect-warning { background: #fff4e0; border: 1px solid #f0c36a; border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+.connect-warning p { margin: 0 0 4px; font-weight: 600; }
+.connect-crops { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+.connect-crop { border: 1px solid #dde5d8; border-radius: 12px; padding: 12px; background: #fff; }
+.connect-crop h3 { margin: 0 0 6px; }
+.connect-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.connect-reasons { margin: 6px 0 0; padding-left: 18px; }
+.connect-reasons li { margin-bottom: 6px; }
+.connect-source { display: block; color: #5d6b60; font-size: 0.8rem; margin-top: 2px; }
+.connect-avoid { border-top: 1px dashed #dde5d8; padding-top: 8px; }
+.connect-avoid p { margin: 2px 0; color: #9b2c2c; font-weight: 600; }
+.connect-ratings { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.connect-rating { border-radius: 999px; padding: 4px 10px; font-size: 0.85rem; background: #eef1ec; }
+.connect-rating-low { background: #fde8e8; color: #9b2c2c; }
+.connect-rating-medium { background: #fff4e0; color: #8a5a00; }
+.connect-rating-high { background: #e6f4ea; color: #1e6b35; }
+.connect-urgent { background: #fdecec; border: 1px solid #f2b8b8; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+.connect-urgent h2 { margin: 0 0 4px; color: #9b2c2c; }
+.connect-urgent .button { margin: 6px 0; }
+.connect-agros { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.connect-agro { border: 1px solid #dde5d8; border-radius: 12px; padding: 12px; background: #fff; }
+.connect-agro p { margin: 4px 0; }
+.connect-agro-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.connect-agro-head h3 { margin: 0; }
+.connect-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.connect-actions .button { min-height: 44px; }
+@media (max-width: 520px) {
+  .connect-soil-grid { grid-template-columns: 1fr; }
+  .connect-card { grid-template-columns: 1fr 1fr; }
+  .connect-actions .button { flex: 1 1 100%; text-align: center; }
+}

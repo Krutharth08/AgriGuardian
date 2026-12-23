@@ -48,6 +48,8 @@ from backend.app.api.v1.estimates import router as estimates_router
 from backend.app.api.v1.internal import router as internal_router
 from backend.app.api.v1.workflows import router as workflows_router
 from backend.app.api.v1.treatment_reviews import router as treatment_reviews_router
+from backend.app.api.v1.soil import router as soil_router
+from backend.app.api.v1.agronomists import router as agronomists_router, admin_router as admin_agronomists_router
 from backend.app.core.body_limit import BodySizeLimitMiddleware
 from backend.app.database import get_db
 from backend.app.services import runtime
@@ -289,3 +291,6 @@ app.include_router(estimates_router, prefix="/api/v1")
 app.include_router(workflows_router, prefix="/api/v1")
 app.include_router(treatment_reviews_router, prefix="/api/v1")
 app.include_router(internal_router, prefix="/api/v1")
+app.include_router(soil_router, prefix="/api/v1")
+app.include_router(agronomists_router, prefix="/api/v1")
+app.include_router(admin_agronomists_router, prefix="/api/v1")

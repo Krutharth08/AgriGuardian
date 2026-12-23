@@ -52,6 +52,7 @@ def upload_roots() -> dict[str, Path]:
     return {
         "analyses": _root_from_env("AGRIGUARDIAN_UPLOAD_DIR", str(ROOT / "uploads/analyses")),
         "drone": _root_from_env("AGRIGUARDIAN_DRONE_UPLOAD_DIR", "uploads/drone"),
+        "soil": _root_from_env("AGRIGUARDIAN_SOIL_UPLOAD_DIR", str(ROOT / "uploads/soil")),
     }
 
 

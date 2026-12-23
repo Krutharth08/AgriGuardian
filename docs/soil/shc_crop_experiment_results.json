@@ -1,0 +1,85 @@
+{
+ "cards": 130,
+ "crops": [
+  "Bajra",
+  "Brinjal",
+  "Cabbage",
+  "Cucumber",
+  "Grams",
+  "Groundnut",
+  "Indian Beans",
+  "Jowar",
+  "Maize",
+  "Methi",
+  "Onion",
+  "Ragi",
+  "Rice",
+  "Soybean",
+  "Spinach",
+  "Sugarcane",
+  "Wheat"
+ ],
+ "villages": [
+  "Aambade",
+  "Akole",
+  "Alandi",
+  "Amboli",
+  "Dehu",
+  "Karunj",
+  "Lohgad",
+  "Vadeshwar",
+  "unknown"
+ ],
+ "random_5fold_cards (optimistic: same villages in train and test)": {
+  "baseline_most_common": [
+   0.503,
+   0.585
+  ],
+  "logistic": [
+   0.805,
+   0.915
+  ],
+  "knn5": [
+   0.792,
+   0.892
+  ],
+  "random_forest": [
+   0.836,
+   0.931
+  ],
+  "extra_trees": [
+   0.831,
+   0.938
+  ],
+  "grad_boost": [
+   0.772,
+   0.838
+  ]
+ },
+ "leave_one_village_out (honest: new place)": {
+  "baseline_most_common": [
+   0.336,
+   0.423
+  ],
+  "logistic": [
+   0.313,
+   0.338
+  ],
+  "knn5": [
+   0.241,
+   0.262
+  ],
+  "random_forest": [
+   0.315,
+   0.315
+  ],
+  "extra_trees": [
+   0.29,
+   0.285
+  ],
+  "grad_boost": [
+   0.331,
+   0.369
+  ]
+ }
+}

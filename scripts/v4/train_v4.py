@@ -273,8 +273,11 @@ def train(args, device) -> Path:
     start_epoch, resumed = 1, None
     if args.init:
         model, checkpoint = v4.load(full_path(args.init), device)
-        if checkpoint["classes"] != classes:
+        heads = ("crop", "health", "condition")
+        if any(checkpoint["classes"].get(k) != classes.get(k) for k in heads):
             raise SystemExit("--init checkpoint classes differ from the dataset classes")
+        if checkpoint["classes"] != classes:
+            log("crop-condition pairs updated from the dataset (head classes unchanged)")
         model.train()
     elif args.resume:
         # Continue an interrupted full run from its best saved epoch (weights only; optimizer state restarts).

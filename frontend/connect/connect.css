@@ -42,3 +42,18 @@
   .connect-card { grid-template-columns: 1fr 1fr; }
   .connect-actions .button { flex: 1 1 100%; text-align: center; }
 }
+
+/* Always-visible urgent help button (signed-in pages only). */
+.agro-fab { position: fixed; right: 18px; bottom: 18px; z-index: 12; display: inline-flex; align-items: center; gap: 8px; min-height: 48px;
+  padding: 0 18px; border-radius: 999px; background: #b42318; color: #fff; text-decoration: none; font-weight: 700;
+  box-shadow: 0 6px 18px #b4231840; }
+.agro-fab span { font-size: 20px; line-height: 1; }
+.agro-fab:hover, .agro-fab:focus-visible { background: #912018; outline: 3px solid #fda29b; outline-offset: 2px; }
+.auth-view .agro-fab, body.printing-report .agro-fab, body[data-view="agronomists"] .agro-fab { display: none; }
+.connect-result-help { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px;
+  border: 1px solid #f2b8b8; border-radius: 12px; background: #fdf3f2; }
+.connect-result-help p { margin: 0; flex: 1 1 200px; }
+@media (max-width: 760px) {
+  .agro-fab { bottom: calc(76px + env(safe-area-inset-bottom)); right: 12px; padding: 0 14px; }
+}
+@media print { .agro-fab { display: none; } }

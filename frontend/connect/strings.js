@@ -2,6 +2,8 @@
 // Hindi and Gujarati are AI-drafted and not yet reviewed by native speakers; other languages fall back to English.
 
 export const connectEnglish = {
+  ag_fab: 'Talk to an agronomist',
+  ag_result_help: 'Not sure, or the crop is getting worse fast? Talk to an agronomist now.',
   soil_loading: 'Loading…',
   navSoil: 'Soil check', navAgronomists: 'Agronomist Connect',
   soil_eyebrow: 'SOIL AND NEXT CROP', soil_title: 'Soil check',

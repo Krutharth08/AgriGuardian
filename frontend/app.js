@@ -5,6 +5,7 @@ import { farmerResultCard, ft } from './farmer/result.js';
 import { renderPrintableReport, reportModel } from './farmer/report.js';
 import { aiNote, isCalibratedModel, renderHistory, renderOverview } from './farmer/screens.js';
 import { CONNECT_ROUTE_LABELS, setupConnect, showConnectRoute } from './connect/index.js';
+import { t as translate } from './drone/dom.js';
 import { WORKFLOW_ROUTE_LABELS, decorateWorkflowNotification, setupWorkflows, showWorkflowRoute, workflowCardsSlot } from './workflows/index.js';
 import { boundaryWalker, useMyLocationButton } from './farm/gps.js';
 import { FARM_ROUTE_LABELS, createCropCycleForm, cropCycleLink, decorateNotification, fieldWeatherSlot, setFarmRecords, setupFarm, showFarmRoute, weatherCardSlot, weatherSettingsSlot } from './farm/index.js';
@@ -48,6 +49,7 @@ function navigate(view) {
   for (const [name, node] of views) node.classList.toggle('active-page', name === target);
   navItems.forEach(item => item.classList.toggle('active', item.dataset.page === target));
   document.body.classList.toggle('auth-view', target === 'landing' || target === 'login');
+  document.body.dataset.view = target;
   if (target === 'landing') document.querySelector('.landing-page .landing-links')?.prepend(languageControl);
   else if (target === 'login') document.querySelector('.login-page .landing-top')?.insertBefore(languageControl, document.querySelector('.login-page .back-home'));
   else document.querySelector('.top-actions')?.insertBefore(languageControl, document.querySelector('.auth-signin'));
@@ -952,6 +954,12 @@ function renderAnalysisPayload(payload) {
     if (completed && payload.analysis_id && !payload.abstained && payload.condition) { const treatment = makeNode('a', 'See treatment options', 'button button-primary'); treatment.href = `#treatment/${encodeURIComponent(payload.analysis_id)}`; analysisResult.append(treatment); }
   }
   if (completed && payload.analysis_id) renderFeedbackForm(analysisResult, payload.analysis_id);
+  if (completed) {
+    const help = makeNode('div', '', 'connect-result-help');
+    const link = makeNode('a', translate('ag_fab'), 'button button-primary'); link.href = '#agronomists';
+    help.append(makeNode('p', translate('ag_result_help')), link);
+    analysisResult.append(help);
+  }
 }
 
 async function refreshAfterAnalysis() {
